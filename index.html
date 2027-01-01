@@ -1,0 +1,1687 @@
+<!doctype html>
+<html lang="en" data-appearance="light" data-palette="rose">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3f0">
+<title>2027 Bloom — Vision &amp; Life Planner (Instalment Tracker)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{
+ --bg:#1a1025;--bg2:#21142e;--panel:#2b1d3b;--panel2:#352447;--panel3:#402b50;
+ --line:rgba(225,190,228,.13);--line2:rgba(225,190,228,.23);
+ --text:#f7edf7;--muted:#bcaac4;--dim:#8e7c9a;
+ --pink:#e6a9ce;--pink2:#d88fbe;--lav:#bfa5e8;--lilac:#d7c3ec;
+ --peach:#efb9ae;--gold:#e4c38e;--mint:#a7d2bd;--blue:#9fc4e8;--danger:#d96b78;
+ --shadow:0 18px 46px rgba(8,3,14,.22);--r:18px;
+ --serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,rgba(106,62,132,.18),transparent 38%),radial-gradient(ellipse at 95% 55%,rgba(100,50,100,.13),transparent 35%),linear-gradient(145deg,#160e20,#1d1228 55%,#1a1024);color:var(--text);font:13px/1.55 var(--sans);letter-spacing:.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+#app{min-height:100vh}
+.topbar{height:auto;min-height:70px;display:flex;align-items:center;gap:22px;padding:13px clamp(16px,4vw,54px);border-bottom:1px solid var(--line);background:rgba(23,14,32,.88);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;min-width:176px;text-decoration:none;color:var(--text)}
+.brand-mark{height:34px;width:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#e9b5d4,#b89bdf);color:#28172f;font:600 19px var(--serif);box-shadow:0 5px 18px rgba(220,154,202,.16)}
+.brand-text{line-height:1.13}.brand-text b{display:block;font:600 15px var(--serif);letter-spacing:.03em}.brand-text small{color:var(--muted);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:5px;flex:1;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav-btn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:999px;padding:8px 12px;white-space:nowrap;font-size:11px;transition:.18s}
+.nav-btn:hover{color:var(--text);background:rgba(230,169,206,.08)}.nav-btn.active{background:rgba(230,169,206,.15);border-color:rgba(230,169,206,.2);color:var(--pink)}
+.nav-ico{margin-right:5px;opacity:.9}
+.top-actions{display:flex;align-items:center;gap:8px}.icon-btn,.soft-btn,.primary-btn,.ghost-btn,.chip,.mini-btn{border:1px solid var(--line2);background:rgba(255,255,255,.035);border-radius:999px;color:var(--text);padding:8px 12px;font-size:11px;transition:.18s}
+.icon-btn{height:34px;width:34px;padding:0;display:grid;place-items:center}.icon-btn:hover,.soft-btn:hover,.ghost-btn:hover{border-color:var(--pink);background:rgba(230,169,206,.09)}
+.primary-btn{background:linear-gradient(130deg,#e9b4d2,#c4a4e8);color:#28172f;border:0;font-weight:700;box-shadow:0 7px 20px rgba(195,145,204,.16)}.primary-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.soft-btn{background:rgba(230,169,206,.12);border-color:rgba(230,169,206,.2);color:var(--pink)}
+main{width:min(1240px,calc(100% - 44px));margin:0 auto;padding:32px 0 64px}
+.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.21em;color:var(--muted);font-weight:600}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:6px 0 23px}.page-head h1{font:500 clamp(29px,4vw,43px)/1.1 var(--serif);letter-spacing:-.03em;margin:4px 0 0}.page-head h1 em{color:var(--pink);font-weight:500}.page-head p{margin:7px 0 0;color:var(--muted);font-size:11px}
+.panel{background:linear-gradient(145deg,rgba(56,39,73,.96),rgba(40,27,56,.98));border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 19px;min-width:0}
+.panel h2,.panel h3{margin:0;font-weight:500}.panel h2{font:500 19px var(--serif)}.panel h3{font-size:12px;letter-spacing:.02em}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel-head .eyebrow{font-size:8px}
+.muted{color:var(--muted)}.dim{color:var(--dim)}.pink{color:var(--pink)}.lav{color:var(--lav)}.mint{color:var(--mint)}.danger{color:var(--danger)}.serif{font-family:var(--serif)}
+.grid{display:grid;gap:13px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:14px 15px;min-height:98px;background:linear-gradient(145deg,rgba(56,39,73,.95),rgba(43,29,59,.95));border:1px solid var(--line);border-radius:15px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-20px;top:-28px;width:76px;height:76px;border-radius:50%;background:var(--glow,rgba(230,169,206,.09));filter:blur(4px)}.stat .num{font:500 29px/1.12 var(--serif);margin:7px 0 2px;color:var(--stat,var(--pink))}.stat .label{font-size:9px;color:var(--muted)}.stat .hint{font-size:9px;color:var(--dim)}
+.home-wrap{min-height:calc(100vh - 156px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0 28px}.home-wrap .eyebrow{margin-bottom:14px}.home-title{font:500 clamp(30px,5vw,47px)/1.1 var(--serif);margin:0 0 6px}.home-title em{color:var(--pink);font-weight:500}.home-sub{font-size:10px;color:var(--muted);margin:0 0 26px;letter-spacing:.08em}
+.orbit{width:min(365px,86vw);aspect-ratio:1;position:relative;margin:0 auto 15px;filter:drop-shadow(0 14px 28px rgba(5,2,9,.2))}.orbit svg{width:100%;height:100%;overflow:visible}.orbit-seg{cursor:pointer;stroke:rgba(43,28,55,.8);stroke-width:2;transition:filter .2s,opacity .2s}.orbit-seg:hover{filter:brightness(1.2);stroke:rgba(255,239,250,.7);stroke-width:3}.orbit-label{font:600 12px var(--serif);fill:#35233e;text-anchor:middle;pointer-events:none}.orbit-small{font:500 7px var(--sans);fill:#634b6a;text-anchor:middle;letter-spacing:.13em;pointer-events:none}.orbit-center{fill:#2b1c39;stroke:rgba(244,215,240,.42);stroke-width:1.3}.orbit-center-title{font:italic 18px var(--serif);fill:#f4c9e2;text-anchor:middle}.orbit-center-year{font:500 7px var(--sans);fill:#bda9c9;text-anchor:middle;letter-spacing:.28em}.orbit-footer{font-size:10px;color:var(--muted);margin:5px 0 13px}.home-open{min-width:112px;padding:9px 23px}
+.dashboard-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:17px;gap:16px}.dashboard-intro h1{font:500 clamp(29px,4vw,42px) var(--serif);margin:4px 0}.dashboard-intro p{margin:0;color:var(--muted);font-size:11px}
+.dashboard-top{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.metric-row{display:grid;grid-template-columns:1.15fr 1.4fr .95fr;gap:12px;margin-bottom:12px}
+.chart{height:88px;width:100%;display:block}.chart-labels{display:flex;justify-content:space-between;color:var(--dim);font-size:8px;margin-top:3px}
+.bar-set{display:flex;align-items:flex-end;justify-content:space-between;height:82px;gap:6px;padding:6px 3px 0}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.bar{width:min(21px,75%);border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--pink),#966ba9);min-height:3px}.bar-col small{font-size:8px;color:var(--dim)}
+.life-grid{display:grid;grid-template-columns:1fr 180px;align-items:center;gap:12px}.weeks{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:5px}.week-cell{aspect-ratio:1;border:1px solid rgba(220,180,228,.16);background:rgba(220,180,228,.09);border-radius:4px;cursor:pointer;padding:0;min-width:0}.week-cell.done{background:linear-gradient(145deg,#e3a8ca,#a98bd1);border-color:transparent}.week-cell.current{outline:1px solid var(--pink);outline-offset:2px}.donut-wrap{display:flex;align-items:center;justify-content:center;gap:9px}.donut{width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--pink) 0 22%,var(--lav) 22% 43%,var(--mint) 43% 59%,var(--gold) 59% 77%,var(--peach) 77% 100%);position:relative;display:grid;place-items:center}.donut:before{content:"";position:absolute;inset:23px;border-radius:50%;background:#30213f}.donut span{position:relative;text-align:center;font:500 17px var(--serif)}.donut small{display:block;font:8px var(--sans);color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+.dash-bottom{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;margin-top:12px}.goal-mini{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.goal-mini:last-child{border:0}.mini-ring{height:34px;width:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink) var(--p),rgba(220,180,228,.12) 0);position:relative}.mini-ring:after{content:"";position:absolute;inset:4px;background:#30213f;border-radius:50%}.mini-ring b{position:relative;z-index:1;font-size:8px}.goal-mini strong{font-size:10px;font-weight:600;display:block}.goal-mini small{font-size:8px;color:var(--muted)}
+.field,textarea,select,input[type=text],input[type=date],input[type=number],input[type=time]{width:100%;background:rgba(17,10,26,.36);border:1px solid var(--line2);border-radius:10px;padding:9px 11px;color:var(--text);font:11px var(--sans);min-width:0}.field::placeholder,textarea::placeholder,input::placeholder{color:#8e7d99}textarea{resize:vertical;min-height:76px;line-height:1.6}select option{background:#2b1d3b;color:var(--text)}.field:focus,textarea:focus,select:focus,input:focus{border-color:rgba(230,169,206,.65);outline:none}.field.small{padding:7px 9px}.input-row{display:flex;gap:8px;align-items:center}.input-row>*{min-width:0}.input-row .field{flex:1}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}.chip{padding:6px 11px;font-size:9px;color:var(--muted);border-color:var(--line);background:rgba(255,255,255,.025)}.chip.active{color:#2c1b34;background:var(--pink);border-color:var(--pink);font-weight:700}
+.daily-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:13px;align-items:start}.left-stack,.right-stack{display:grid;gap:12px}.word-card{background:linear-gradient(145deg,rgba(230,169,206,.12),rgba(191,165,232,.08));border-color:rgba(230,169,206,.17)}.word-card .word{font:italic 24px var(--serif);color:var(--pink);margin:3px 0 7px}.affirm{font:italic 17px/1.4 var(--serif);color:#e9cae0}.energy-track{display:flex;gap:7px;align-items:center}.energy-track input{accent-color:var(--pink);flex:1}.energy-value{font:italic 17px var(--serif);color:var(--pink);min-width:52px;text-align:right}.task-group{margin-bottom:14px}.task-group:last-child{margin-bottom:0}.task-group-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.task-group-head strong{font-size:10px;font-weight:600}.task-row{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(225,190,228,.09)}.task-row:last-child{border:0}.check{appearance:none;width:15px;height:15px;flex:none;border:1px solid rgba(230,169,206,.45);border-radius:50%;background:transparent;cursor:pointer;margin:1px 0 0}.check:checked{background:var(--pink);border-color:var(--pink);box-shadow:inset 0 0 0 3px #3a2846}.task-copy{flex:1;min-width:0;font-size:10px}.task-copy.done{text-decoration:line-through;color:var(--dim)}.task-time{font-size:8px;color:var(--dim)}.remove{background:transparent;border:0;color:var(--dim);font-size:14px;padding:0 4px;line-height:1}.remove:hover{color:var(--pink)}.inline-add{display:flex;gap:6px;margin-top:8px}.inline-add input{flex:1}.mini-link{border:0;background:transparent;color:var(--pink);font-size:9px;padding:5px}.water-row{display:flex;gap:7px;flex-wrap:wrap}.water-drop{width:29px;height:34px;border:1px solid var(--line2);border-radius:8px 8px 12px 12px;background:rgba(255,255,255,.025);color:var(--dim);font-size:17px}.water-drop.filled{background:rgba(191,165,232,.28);color:var(--lilac);border-color:rgba(191,165,232,.45)}.habits-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.habit-pill{display:flex;gap:7px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);font-size:9px}.habit-pill .check{width:14px;height:14px}
+.goal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.goal-card{padding:16px;background:linear-gradient(145deg,rgba(57,40,74,.98),rgba(43,29,59,.98));border:1px solid var(--line);border-radius:17px;min-width:0}.goal-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.goal-cat{font-size:8px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}.goal-name{font:500 19px/1.2 var(--serif);margin:5px 0 5px}.goal-target{font-size:9px;color:var(--muted);min-height:28px}.progress-ring{width:52px;height:52px;flex:none;border-radius:50%;background:conic-gradient(var(--pink) var(--p),rgba(230,169,206,.13) 0);display:grid;place-items:center;position:relative}.progress-ring:before{content:"";position:absolute;inset:5px;background:#30213f;border-radius:50%}.progress-ring span{position:relative;font-size:10px;font-weight:700}.goal-progress{margin:12px 0 10px;height:4px;border-radius:5px;background:rgba(230,169,206,.13);overflow:hidden}.goal-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:5px}.goal-steps{display:grid;gap:5px}.goal-step{display:flex;gap:7px;align-items:flex-start;font-size:9px;color:#d9cddd}.goal-step .check{width:13px;height:13px;margin-top:1px}.goal-step.done span{text-decoration:line-through;color:var(--dim)}.goal-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.mini-btn{font-size:8px;padding:5px 9px}.goal-edit{color:var(--pink)}
+.week-table{display:grid;grid-template-columns:150px repeat(7,minmax(27px,1fr));gap:6px;align-items:center}.week-table .day{font-size:8px;text-align:center;color:var(--muted)}.habit-name{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.day-box{height:25px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.025);padding:0}.day-box.done{background:linear-gradient(135deg,#e4acd0,#a88ed6);border-color:transparent}.mood-row{display:flex;gap:7px;flex-wrap:wrap}.mood-btn{height:39px;width:39px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);font-size:17px}.mood-btn.active{border-color:var(--pink);background:rgba(230,169,206,.15)}
+.entry{padding:11px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry-date{font-size:8px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.entry-title{font:500 15px var(--serif);margin:3px 0}.entry-body{font-size:10px;color:#d7c9dc;white-space:pre-wrap}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-head{text-align:center;font-size:8px;color:var(--muted);padding:5px}
+.timer{font:500 47px/1 var(--serif);color:var(--pink);text-align:center;margin:15px 0 8px}.timer-ring{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--pink) var(--p),rgba(230,169,206,.12) 0);display:grid;place-items:center;margin:12px auto}.timer-inner{width:148px;height:148px;border-radius:50%;background:#2b1d3b;display:grid;place-content:center;text-align:center}.grade-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,58px) 65px;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.grade-row input{text-align:center}.grade-average{font:italic 14px var(--serif);color:var(--pink);text-align:right}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:10px;border:1px dashed var(--line2);border-radius:12px}.divider{height:1px;background:var(--line);margin:13px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);padding:9px 15px;border-radius:999px;background:#e7b6d2;color:#2d1d36;font-size:10px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:120}.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer-note{font-size:8px;color:var(--dim);text-align:center;margin:25px 0 0}.hidden{display:none!important}
+.vision-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(210px,1fr);gap:13px}.vision-tile{min-height:210px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;padding:17px;background:linear-gradient(145deg,rgba(91,63,103,.95),rgba(42,27,57,.98));background-size:cover;background-position:center;box-shadow:var(--shadow)}.vision-tile:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-54px;top:-62px;background:rgba(235,183,216,.10);filter:blur(1px)}.vision-tile:after{content:"";position:absolute;width:110px;height:110px;border:1px solid rgba(255,230,249,.12);border-radius:50%;right:22px;top:21px}.tile-1{background-color:#473252}.tile-2{background-color:#493044}.tile-3{background-color:#3b3155}.tile-4{background-color:#36463f}.tile-5{background-color:#4b3546}.vision-decoration{position:absolute;right:28px;top:23px;font:54px var(--serif);color:rgba(244,202,229,.48)}.vision-tile-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;height:100%;min-height:175px}.vision-title{font:500 21px var(--serif);color:#fff1fa;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.23);border-radius:0;padding:4px 0;width:85%;margin:16px 0 8px}.vision-caption{background:transparent;border:0;padding:0;color:#e3d4e5;min-height:58px;font-size:10px;width:100%;flex:1}.image-label{margin-top:8px;border:1px solid rgba(255,255,255,.23);border-radius:999px;padding:5px 10px;color:#f4cfe5;font-size:8px;cursor:pointer;background:rgba(20,12,28,.26)}.image-label:hover{background:rgba(230,169,206,.16)}
+.reading-hero{background:radial-gradient(circle at 85% 15%,rgba(230,169,206,.19),transparent 30%),linear-gradient(135deg,#3b294d,#261a37);border:1px solid var(--line2);border-radius:20px;padding:22px;margin-bottom:13px;position:relative;overflow:hidden}
+.reading-hero:after{content:"✧";position:absolute;right:25px;top:3px;font:90px var(--serif);color:rgba(230,169,206,.13);animation:floatStar 5s ease-in-out infinite}
+.reading-clock{font:500 clamp(42px,8vw,60px)/1 var(--serif);color:var(--pink);text-align:center;letter-spacing:.04em;margin:12px 0}
+.reading-progress{height:7px;background:rgba(230,169,206,.12);border-radius:99px;overflow:hidden;margin:12px auto;max-width:390px}
+.reading-progress span{display:block;height:100%;width:var(--read-p,0%);background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:inherit;transition:width .35s}
+.book-card{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.book-cover{width:43px;height:58px;flex:none;border-radius:5px 9px 9px 5px;background:linear-gradient(145deg,#e6a9ce,#9475b9);box-shadow:4px 5px 10px #130b1b66;display:grid;place-items:center;color:#34213d;font:italic 19px var(--serif)}
+.weekly-schedule{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.schedule-day{min-width:0}.schedule-day h4{text-align:center;margin:0 0 8px;padding:8px 3px;border-bottom:2px solid var(--line2);font-size:11px}
+.schedule-item{padding:10px 9px;border-radius:12px;margin-bottom:8px;min-height:88px;background:rgba(230,169,206,.10);border:1px solid rgba(230,169,206,.13);animation:riseIn .45s both}
+.schedule-item strong{display:block;font-size:10px;margin:3px 0}.schedule-item small{display:block;font-size:9px;color:var(--muted);line-height:1.45}
+.schedule-item .time{font-size:9px;color:var(--pink)}
+.schedule-item.blue{background:rgba(159,196,232,.13);border-color:rgba(159,196,232,.2)}.schedule-item.blue .time{color:var(--blue)}
+.schedule-item.peach{background:rgba(239,185,174,.13)}.schedule-item.peach .time{color:var(--peach)}
+.schedule-item.lav{background:rgba(191,165,232,.13)}.schedule-item.lav .time{color:var(--lav)}
+.schedule-item.mint{background:rgba(167,210,189,.13)}.schedule-item.mint .time{color:var(--mint)}
+.schedule-item.gold{background:rgba(228,195,142,.13)}.schedule-item.gold .time{color:var(--gold)}
+.schedule-item.pink{background:rgba(230,169,206,.13)}
+.shower-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(110deg,rgba(230,169,206,.15),rgba(191,165,232,.12));border:1px solid rgba(230,169,206,.25);border-radius:14px;padding:13px 15px;margin:13px 0}
+.shower-strip b{color:var(--pink);font:500 19px var(--serif)}
+@keyframes riseIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatStar{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(12deg)}}
+.orbit-seg{transform-origin:175px 175px;animation:segmentIn .7s ease both}
+@keyframes segmentIn{from{opacity:.3;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@media(max-width:850px){.weekly-schedule{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.weekly-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}.schedule-item{min-height:75px;padding:8px}.shower-strip{align-items:flex-start;flex-direction:column}}
+
+/* BLOOM LIGHT EDITION & SIDEBAR */
+:root{
+ --bg:#f7f3f0;--bg2:#f2eae8;--panel:#fffdfb;--panel2:#f8efef;--panel3:#f0e2e6;
+ --line:rgba(91,55,72,.12);--line2:rgba(91,55,72,.22);
+ --text:#302532;--muted:#786b75;--dim:#a0939c;
+ --pink:#a85f7c;--pink2:#c27d98;--lav:#9580b5;--lilac:#d9c9e8;
+ --peach:#d58b7c;--gold:#bd9650;--mint:#6e9a83;--blue:#6f91b6;--danger:#b83b4c;
+ --shadow:0 12px 32px rgba(67,43,54,.075);--r:19px;
+ color-scheme:light;
+}
+html{scroll-padding-top:28px}
+.topbar{position:fixed;inset:0 auto 0 0;width:238px;height:100vh;min-height:100vh;display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:24px 16px;background:rgba(255,251,248,.94);border-right:1px solid var(--line);border-bottom:0;backdrop-filter:blur(18px);z-index:30}
+.brand{padding:4px 8px 18px;border-bottom:1px solid var(--line);min-width:0}
+.brand-mark{background:linear-gradient(140deg,#d9a6b8,#c9b8df);color:#4b3040;box-shadow:none}
+.brand-text b{color:#382b35}.brand-text small{color:#998894}
+.nav{display:flex;flex-direction:column;align-items:stretch;gap:4px;overflow-y:auto;overflow-x:hidden;flex:1}
+.nav-btn{text-align:left;border-radius:12px;padding:11px 13px;font-size:12px;color:#786b75}
+.nav-btn:hover{color:#563747;background:#f7edf0}
+.nav-btn.active{background:#f1e2e8;border-color:#ead3dc;color:#87445f;font-weight:700}
+.nav-ico{display:inline-block;width:22px;margin-right:8px;text-align:center}
+.top-actions{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+.top-actions .soft-btn{font-size:10px}
+main{width:min(1320px,calc(100% - 286px));margin:0 26px 0 260px;padding:34px 0 64px}
+.panel,.stat{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
+.panel{background:linear-gradient(145deg,#fffdfb,#fbf6f4)}
+.stat{background:linear-gradient(145deg,#fffdfb,#f9f0f1)}
+.stat .num{color:var(--stat,var(--pink))}
+.soft-btn,.ghost-btn,.chip,.mini-btn,.icon-btn{background:#fffaf8;color:#65485a;border-color:#e8dce1}
+.primary-btn{background:linear-gradient(130deg,#d9a6b8,#c8b3df);color:#392b39;box-shadow:0 7px 18px rgba(164,105,131,.14)}
+.home-wrap{min-height:calc(100vh - 100px)}
+.orbit-center{fill:#fffaf8;stroke:#d9c1cb}.orbit-center-title{fill:#87526b}.orbit-center-year{fill:#8c7a86}.orbit-seg{stroke:#fffaf8}
+.donut:before{background:#fffdfb}
+.reading-hero{background:linear-gradient(135deg,#fff8f5,#f1e3e9);border-color:#e7d6de}.reading-clock{color:#98516e}.reading-progress{background:#eadde3}.reading-progress span{background:linear-gradient(90deg,#bd7f99,#a997c7)}
+.schedule-item{color:#493b45}.schedule-item small{color:#786b75}
+.schedule-item.blue{background:#e2edf9;border-color:#d0dfef}.schedule-item.blue .time{color:#5278a4}
+.schedule-item.peach{background:#fae7df;border-color:#f0d7cb}.schedule-item.peach .time{color:#b66b54}
+.schedule-item.lav{background:#eee7f8;border-color:#e0d5ef}.schedule-item.lav .time{color:#8066a8}
+.schedule-item.mint{background:#e2f0e7;border-color:#d0e6d9}.schedule-item.mint .time{color:#528369}
+.schedule-item.gold{background:#fbf0d1;border-color:#f1e3b8}.schedule-item.gold .time{color:#9a762b}
+.schedule-item.pink{background:#f7e4eb;border-color:#ecd0dc}.schedule-item.pink .time{color:#a85f7c}
+.week-cell{background:#f1e8ed;border-color:#e5d7df}.week-cell.done{background:linear-gradient(145deg,#d9a6b8,#b9a5d4)}.week-cell.current{outline-color:#a85f7c}
+.donut{background:conic-gradient(#c17f99 0 22%,#b5a2d0 22% 43%,#8fb39d 43% 59%,#d4b77a 59% 77%,#d99a8d 77% 100%)}
+.toast{background:#44323f;color:#fff}
+.vision-tile{box-shadow:0 10px 24px rgba(60,40,52,.12)}
+@media(max-width:900px){
+ .topbar{position:sticky;inset:auto;width:auto;height:auto;min-height:0;display:flex;flex-direction:row;align-items:center;gap:10px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{min-width:112px;padding:0;border:0}.brand-text b{font-size:13px}.brand-text small{font-size:7px}
+ .nav{flex-direction:row;align-items:center;gap:3px;overflow-x:auto;overflow-y:hidden;flex:1}
+ .nav-btn{padding:8px 10px;font-size:10px}.nav-ico{width:auto;margin-right:4px}
+ .top-actions{border:0;padding:0}.top-actions .soft-btn{display:none}
+ main{width:calc(100% - 28px);margin:0 auto;padding:24px 0 56px}
+}
+@media(max-width:560px){
+ .brand{min-width:auto}.brand-text small{display:none}.brand-mark{width:30px;height:30px}
+ .nav-btn{font-size:0;padding:9px 10px}.nav-ico{font-size:15px;margin:0}
+ .page-head{align-items:flex-start;flex-direction:column}
+ .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+ .weekly-schedule{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* BOOKSHELF & SCHOOL */
+.bookshelf-scene{position:relative;overflow:hidden;padding:18px 16px 21px;border-radius:17px;border:1px solid #5b4c4d;background:radial-gradient(ellipse at 50% 0%,#494047 0%,#29252b 44%,#19171b 100%);box-shadow:inset 0 0 45px #090709aa;margin:14px 0 4px}
+.bookshelf-scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 42px,#ffffff04 43px,#00000010 45px);pointer-events:none}
+.bookshelf-row.stackable-shelf{position:relative;z-index:1;display:flex;align-items:flex-end;align-content:flex-end;flex-wrap:nowrap;gap:8px;min-height:174px;padding:13px 10px 16px;margin:0 0 8px;border:0;border-bottom:13px solid #4d3025;border-radius:1px;background:linear-gradient(180deg,transparent 0 91%,#9a6844 91% 95%,#2c1b15 95%);box-shadow:0 9px 10px #0008;overflow-x:auto;scrollbar-width:thin}
+.bookshelf-row.stackable-shelf:last-child{margin-bottom:0}.shelf-book{position:relative;flex:0 0 clamp(50px,7vw,76px);width:clamp(50px,7vw,76px);height:132px;border-radius:3px 4px 2px 2px;box-shadow:4px 6px 12px #000a;overflow:hidden;cursor:grab;background:linear-gradient(145deg,#81526a,#342b42);transition:transform .2s,filter .2s}.shelf-book:nth-child(3n){height:146px}.shelf-book:nth-child(4n){height:119px}.shelf-book:nth-child(5n){height:155px}.shelf-book:before{content:"";position:absolute;z-index:2;inset:0 auto 0 4px;width:3px;background:#fff3;box-shadow:1px 0 3px #0006}.shelf-book img{width:100%;height:100%;object-fit:cover;display:block}.shelf-book .shelf-fallback{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:#fdf4f7;font:italic 13px var(--serif);background:linear-gradient(155deg,#9a647b,#393044)}.shelf-book .shelf-meta{position:absolute;inset:auto 0 0;padding:17px 5px 5px;background:linear-gradient(transparent,#09080bef);color:#fff;font-size:8px;line-height:1.2}.shelf-book:hover{transform:translateY(-9px) rotate(-1deg);filter:brightness(1.12)}.shelf-book.dragging{opacity:.35;transform:scale(.94)}.shelf-empty{align-self:center;color:#e3d6df;text-align:center;padding:18px;font:italic 14px var(--serif)}.shelf-vine{position:absolute;z-index:0;font-size:44px;opacity:.38;filter:drop-shadow(0 5px 7px #000);pointer-events:none}.vine-left{left:4px;top:2px}.vine-right{right:4px;bottom:6px;transform:rotate(180deg)}.shelf-candle{position:absolute;z-index:0;right:20px;top:45%;font-size:25px;color:#f2d89c;text-shadow:0 0 13px #ffe4a8;opacity:.6;pointer-events:none}
+.book-search-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-top:12px}
+.book-search-result{background:#fff;border:1px solid #eadfe4;border-radius:13px;padding:9px;text-align:left;box-shadow:0 5px 14px #4830400b;min-width:0}
+.book-search-result img{display:block;width:72px;height:105px;object-fit:cover;margin:0 auto 8px;box-shadow:3px 4px 9px #24172233}
+.book-search-result b{display:block;font:600 11px/1.35 var(--sans);color:#3b3038}.book-search-result small{display:block;color:#847580;font-size:9px;margin:4px 0 7px}.book-search-result button{width:100%;font-size:9px;padding:7px 5px}
+.book-record{background:#fffaf8;border:1px solid #eadfe4;border-radius:14px;padding:10px;display:flex;gap:11px;margin:9px 0;align-items:flex-start}
+.book-record-cover{width:62px;height:91px;object-fit:cover;flex:none;border-radius:4px;box-shadow:3px 4px 9px #24172222;background:#e8dce1}.book-record-cover.fallback{display:grid;place-items:center;color:#8c5870;font:italic 20px var(--serif)}
+.school-event{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.school-event:last-child{border-bottom:0}
+.school-date{width:54px;flex:none;text-align:center;border-radius:11px;background:#f1e3e9;color:#87506a;padding:6px 4px}.school-date b{display:block;font:600 17px var(--serif);line-height:1.2}.school-date small{font-size:8px;text-transform:uppercase;letter-spacing:.1em}
+.book-shelf-select{max-width:92px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);color:var(--text);font:9px var(--sans);padding:6px 5px}
+
+/* THEMES & PALETTES */
+:root[data-appearance="light"]{color-scheme:light;--bg:#f8f3f1;--bg2:#f0e7e8;--panel:#fffdfa;--panel2:#f8eff0;--panel3:#efe2e7;--text:#332833;--muted:#776a75;--dim:#9c8e98;--line:rgba(83,55,72,.13);--line2:rgba(83,55,72,.23);--shadow:0 12px 34px rgba(73,47,63,.075)}
+:root[data-appearance="dark"]{color-scheme:dark;--bg:#17121b;--bg2:#211a26;--panel:#29222e;--panel2:#342a39;--panel3:#403346;--text:#f7eff6;--muted:#c0b2c0;--dim:#938596;--line:rgba(235,215,235,.14);--line2:rgba(235,215,235,.25);--shadow:0 18px 46px rgba(0,0,0,.26)}
+:root[data-palette="rose"]{--pink:#b66e89;--pink2:#cb8da4;--lav:#a997c8;--lilac:#e4d7ed;--peach:#d99482;--gold:#bf9b58;--mint:#83a991;--blue:#8ba9ca}
+:root[data-palette="lavender"]{--pink:#8970b4;--pink2:#a38bca;--lav:#b8a5d9;--lilac:#ded3ef;--peach:#d9a6bd;--gold:#c7a86c;--mint:#83a995;--blue:#8ba9ca}
+:root[data-palette="sage"]{--pink:#6f927c;--pink2:#88aa92;--lav:#9aa98b;--lilac:#d3dfd1;--peach:#c69a7c;--gold:#b69b61;--mint:#79a58c;--blue:#83a8a5}
+:root[data-palette="blue"]{--pink:#6689b8;--pink2:#85a6cf;--lav:#9a91c6;--lilac:#d3d9ef;--peach:#d5a5a0;--gold:#c1a66e;--mint:#83ad9d;--blue:#709ac8}
+:root[data-palette="peach"]{--pink:#c47e68;--pink2:#d99b82;--lav:#b69ab5;--lilac:#e7d4e4;--peach:#d78c75;--gold:#c3a15e;--mint:#91a98c;--blue:#91a9bd}
+:root[data-palette="midnight"]{--pink:#d5a1c8;--pink2:#c58bb9;--lav:#a99bce;--lilac:#d8c8ec;--peach:#d69d98;--gold:#d4b77a;--mint:#8fb9a4;--blue:#8eaccb}
+:root[data-appearance="light"] body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--pink) 11%,transparent),transparent 38%),linear-gradient(145deg,#fbf8f6,#f3eeec 65%,#faf6f4);color:var(--text)}
+:root[data-appearance="dark"] body{background:radial-gradient(ellipse at 18% 0%,color-mix(in srgb,var(--pink) 14%,transparent),transparent 40%),linear-gradient(145deg,#17131c,#211a26);color:var(--text)}
+:root[data-appearance="light"] .topbar{background:rgba(255,251,248,.94);border-color:var(--line)}
+:root[data-appearance="dark"] .topbar{background:rgba(28,22,32,.94);border-color:var(--line)}
+:root[data-appearance="light"] .brand-text b,:root[data-appearance="light"] .panel h2,:root[data-appearance="light"] .panel h3{color:#3a2d37}
+:root[data-appearance="dark"] .brand-text b,:root[data-appearance="dark"] .panel h2,:root[data-appearance="dark"] .panel h3{color:var(--text)}
+:root[data-appearance="light"] .panel{background:linear-gradient(145deg,#fffdfa,#fbf5f4);border-color:var(--line);box-shadow:var(--shadow)}
+:root[data-appearance="dark"] .panel,:root[data-appearance="dark"] .stat{background:linear-gradient(145deg,#302735,#241e2a);border-color:var(--line)}
+:root[data-appearance="light"] .stat{background:linear-gradient(145deg,#fffdfa,#f7eff0);border-color:var(--line)}
+:root[data-appearance="light"] .field,:root[data-appearance="light"] input.field,:root[data-appearance="light"] textarea.field,:root[data-appearance="light"] select.field,:root[data-appearance="light"] input[type=text],:root[data-appearance="light"] input[type=date],:root[data-appearance="light"] input[type=number],:root[data-appearance="light"] input[type=time]{background:#fffdfa!important;color:#382d37!important;border-color:#e8dce2!important}
+:root[data-appearance="dark"] .field,:root[data-appearance="dark"] input.field,:root[data-appearance="dark"] textarea.field,:root[data-appearance="dark"] select.field{background:#211b26!important;color:var(--text)!important;border-color:var(--line2)!important}
+:root[data-appearance="light"] select option{background:#fffdfa;color:#382d37}
+:root[data-appearance="light"] .icon-btn,:root[data-appearance="light"] .soft-btn,:root[data-appearance="light"] .ghost-btn,:root[data-appearance="light"] .chip,:root[data-appearance="light"] .mini-btn{background:#fffaf8;color:#65485a;border-color:#e8dce1}
+:root[data-appearance="light"] .nav-btn{color:#776a75}:root[data-appearance="light"] .nav-btn.active{background:#f1e2e8;border-color:#ead3dc;color:#87445f}
+:root[data-appearance="light"] .orbit-center{fill:#fffaf8;stroke:#d9c1cb}:root[data-appearance="light"] .orbit-center-title{fill:#87526b}:root[data-appearance="light"] .orbit-center-year{fill:#8c7a86}
+:root[data-appearance="light"] .donut:before,:root[data-appearance="light"] .mini-ring:after{background:#fffdfa}
+:root[data-appearance="dark"] .donut:before,:root[data-appearance="dark"] .mini-ring:after{background:#302735}
+:root[data-appearance="light"] .reading-hero{background:linear-gradient(135deg,#fff8f5,#f1e3e9);border-color:#e7d6de;color:#382d37}
+:root[data-appearance="light"] .book-search-result,:root[data-appearance="light"] .book-record{background:#fffaf8;color:#3b3038;border-color:#eadfe4}
+:root[data-appearance="dark"] .book-search-result,:root[data-appearance="dark"] .book-record{background:#302735;color:var(--text);border-color:var(--line)}
+:root[data-appearance="light"] .cal-day{background:#fffdfa;color:var(--text);border-color:var(--line)}:root[data-appearance="light"] .cal-day:hover{background:#fbf0f3}
+:root[data-appearance="dark"] .cal-day{background:var(--panel2);color:var(--text)}
+:root[data-appearance="light"] .week-cell{background:#f1e8ed;border-color:#e5d7df}
+:root[data-appearance="light"] .shower-strip{background:linear-gradient(110deg,#f6e8ed,#f8f1f0);border-color:#ead7df;color:#483541}
+:root[data-appearance="light"] .lesson{filter:none}:root[data-appearance="dark"] .lesson{filter:saturate(.75) brightness(.78)}
+
+/* APPEARANCE / WEEKLY / TIMETABLE / CALENDAR */
+.appearance-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.appearance-choice,.palette-choice{border:1px solid var(--line2);border-radius:13px;padding:10px 13px;background:var(--panel2);color:var(--text);font-size:10px}
+.palette-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.palette-choice{display:flex;align-items:center;gap:8px;text-align:left}.swatch{width:24px;height:24px;border-radius:50%;display:block;flex:none}.swatch.rose{background:linear-gradient(135deg,#d9a6b8,#8e526e)}.swatch.lavender{background:linear-gradient(135deg,#ded3ef,#8970b4)}.swatch.sage{background:linear-gradient(135deg,#d3dfd1,#6f927c)}.swatch.blue{background:linear-gradient(135deg,#d3d9ef,#6689b8)}.swatch.peach{background:linear-gradient(135deg,#f3d9c9,#c47e68)}.swatch.midnight{background:linear-gradient(135deg,#45314e,#d5a1c8)}
+.weekly-planner-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:13px 0}.week-plan-day{padding:12px!important}.week-task{display:flex;gap:7px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:10px}.week-task span{min-width:0}.week-task small{display:block;color:var(--muted);font-size:8px;margin-top:2px}.week-task.done span{text-decoration:line-through;color:var(--muted)}
+.table-scroll{overflow:auto}.school-timetable{border-collapse:separate;border-spacing:5px;width:100%;min-width:780px}.school-timetable th{font-size:10px;color:var(--muted);padding:8px}.school-timetable td{vertical-align:top;padding:3px;min-width:132px}.lesson{min-height:65px;border-radius:10px;padding:9px 8px;text-align:left;font-size:10px;line-height:1.35;background:#e2edf9;color:#3b587b}.lesson small{display:block;font-size:8px;opacity:.8;margin-top:5px}.lesson.blue{background:#e2edf9;color:#3b587b}.lesson.lav{background:#eee7f8;color:#654f8c}.lesson.pink{background:#f7e4eb;color:#924e6b}.lesson.gold{background:#fbf0d1;color:#86651f}.lesson.peach{background:#fae7df;color:#97543f}.lesson.mint{background:#e2f0e7;color:#416d53}.timetable-foot{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:9px;color:var(--muted)}.timetable-foot b{color:var(--pink)}
+.cal-day{position:relative;text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:94px;padding:7px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);cursor:pointer;overflow:hidden}.cal-day:hover{border-color:var(--pink);transform:translateY(-2px)}.cal-day small{font-weight:700;font-size:11px}.cal-day.today{outline:2px solid var(--pink);outline-offset:-2px}.cal-note{font-size:8px;color:var(--muted);overflow-wrap:anywhere}.cal-open{font-size:7px;color:var(--pink);margin-top:auto}.holiday-link{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--text)}
+.month-actions{display:flex;align-items:center;gap:7px}.add-event-btn{height:38px;width:38px;border:0;border-radius:50%;font-size:24px;line-height:1;background:linear-gradient(140deg,var(--pink2),var(--lav));color:white;box-shadow:0 7px 18px color-mix(in srgb,var(--pink) 28%,transparent)}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px;color:var(--muted);font-size:9px}.calendar-legend span{display:flex;align-items:center;gap:5px}.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.legend-dot.exam{background:#c66d8b}.legend-dot.school{background:#d0a956}.legend-dot.personal{background:#8c7abb}
+.cal-event-chip{display:block;max-width:100%;padding:2px 4px;border-radius:5px;font-size:7px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;background:#eee3f2;color:#684a75;text-align:left}.cal-event-chip.school{background:#f7edcf;color:#80621c}.cal-event-chip.exam{background:#f5dce6;color:#91445e}.cal-event-chip.cambridge{background:#e2eaf8;color:#45648d}.cal-event-chip.birthday{background:#f8e6d9;color:#996045}.cal-event-chip.personal,.cal-event-chip.reminder{background:#e9e2f5;color:#67518a}.cal-more{font-size:7px;color:var(--pink)}.cambridge-undated{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;margin-top:12px;border:1px dashed var(--line2);border-radius:12px;font-size:10px}.cambridge-undated span:first-child{font-weight:700;color:var(--pink);flex:1}.calendar-fab{position:fixed;right:24px;bottom:24px;z-index:18;width:58px;height:58px;border:0;border-radius:50%;font-size:34px;line-height:1;background:linear-gradient(145deg,var(--pink2),var(--lav));color:white;box-shadow:0 12px 30px color-mix(in srgb,var(--pink) 30%,transparent)}.calendar-day-event{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:10px}.calendar-day-event:last-child{border:0}
+dialog.event-dialog{width:min(440px,calc(100vw - 28px));border:1px solid var(--line2);border-radius:20px;padding:24px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #21142655}dialog.event-dialog::backdrop{background:#1b102b88;backdrop-filter:blur(4px)}
+@media(max-width:1050px){.weekly-planner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.weekly-planner-grid{grid-template-columns:1fr}.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-day{min-height:72px;padding:5px}.cal-open{display:none}.school-timetable{min-width:760px}.calendar-fab{right:16px;bottom:18px;width:54px;height:54px}.cal-event-chip{font-size:6px}}
+
+/* TRAVEL STUDIO */
+.travel-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,4vw,38px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(115deg,#f6e8ed,#eee8f5 58%,#e7edf3);box-shadow:var(--shadow);min-height:210px;color:#403344}
+.travel-hero-copy{position:relative;z-index:1;max-width:500px}.travel-hero h2{font-size:clamp(29px,4vw,46px);line-height:1.04;font-weight:500;margin:10px 0}.travel-hero h2 em{color:#a65d7a}.travel-hero p{font-size:11px;line-height:1.7;color:#766a76;max-width:390px;margin:0 0 15px}
+.travel-globe{width:160px;height:160px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:56px;color:#986a89;background:radial-gradient(circle at 35% 30%,#fff9,#fff2 45%,transparent 46%),linear-gradient(145deg,#d9c3df,#e9c5cf);box-shadow:inset -13px -15px 25px #8f6c8425,0 18px 35px #76566a20;transform:rotate(-12deg)}
+.travel-globe span{position:absolute;font-size:24px;transform:translate(48px,-50px)}.travel-globe i{position:absolute;font-style:normal;font-size:88px;opacity:.17}
+.sync-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-radius:15px;border:1px solid var(--line2);background:color-mix(in srgb,var(--lav) 12%,var(--panel));margin-bottom:13px;font-size:10px;box-shadow:var(--shadow)}
+.sync-banner b{color:var(--pink)}
+.travel-trip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}
+.travel-trip-card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:var(--shadow);transition:transform .2s,border-color .2s;cursor:pointer}
+.travel-trip-card:hover{transform:translateY(-3px);border-color:var(--pink)}
+.travel-trip-card.over-budget{border-color:color-mix(in srgb,var(--danger) 65%,var(--line))}
+.travel-trip-art{height:98px;display:flex;align-items:center;justify-content:space-between;padding:15px;background:linear-gradient(135deg,#d8c6e7,#e9c8d2 55%,#e9d8bd);color:#4b3546}
+.travel-stamp{width:40px;height:40px;border:1px solid #ffffffa8;border-radius:50%;display:grid;place-items:center;font-size:19px}
+.travel-trip-country{font:italic 16px var(--serif);text-shadow:0 1px 5px #fff8}
+.travel-trip-body{padding:14px}.travel-trip-body h3{margin:0;font:500 19px var(--serif);color:var(--text)}
+.travel-trip-meta{display:flex;justify-content:space-between;margin-top:11px;color:var(--muted);font-size:9.5px}
+.travel-progress{height:6px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:7px}
+.travel-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));border-radius:8px;transition:width .25s}
+.travel-progress.over span{background:linear-gradient(90deg,#d96b78,#b83b4c)}
+.travel-budget-status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:9px;flex-wrap:wrap}
+.pct-pill{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--lav) 18%,transparent);color:var(--text);font-weight:700}
+.pct-pill.over{background:color-mix(in srgb,var(--danger) 18%,transparent);color:var(--danger)}
+.over-badge{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger);font-weight:700}
+.ok-badge{padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--mint) 18%,transparent);color:var(--mint);font-weight:700}
+.provider-chip{display:inline-block;padding:2px 7px;border-radius:999px;font-size:8px;font-weight:700;background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+.travel-empty{text-align:center;padding:28px 14px;color:var(--muted)}.travel-empty>span{display:block;font:36px var(--serif);color:var(--pink)}.travel-empty b{display:block;color:var(--text);font:italic 18px var(--serif);margin:7px}.travel-empty p{font-size:10px;margin:4px 0 13px}
+.travel-pack-item{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);font-size:10px;color:var(--text)}.travel-pack-item:last-child{border-bottom:0}
+.travel-footnote{margin-top:14px;text-align:center;color:var(--muted);font:italic 12px var(--serif)}
+
+/* TRIP EDITOR MODAL / DRAWER */
+dialog.trip-dialog{width:min(820px,calc(100vw - 24px));max-height:calc(100vh - 32px);border:1px solid var(--line2);border-radius:22px;padding:0;background:var(--panel);color:var(--text);box-shadow:0 28px 90px rgba(20,10,28,.45);overflow:hidden}
+dialog.trip-dialog::backdrop{background:rgba(24,14,32,.62);backdrop-filter:blur(5px)}
+.trip-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.trip-dialog-head h2{margin:2px 0 0;font:500 24px var(--serif)}
+.trip-dialog-body{padding:20px 22px 26px;overflow-y:auto;max-height:calc(100vh - 115px);display:grid;gap:16px}
+.trip-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.trip-sum-card{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel2)}
+.trip-sum-card .val{font:600 20px/1.15 var(--serif);margin:4px 0 2px}
+.trip-sum-card small{display:block;font-size:8.5px;color:var(--muted)}
+.expense-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel2)}
+.expense-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.expense-card-left b{font-size:12px;display:block}
+.expense-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px;font-size:8.5px;color:var(--muted)}
+.cat-badge{padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pink);font-weight:700}
+.rata-chip{padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--lav) 22%,transparent);color:var(--lav);font-weight:700}
+.interest-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:8px;font-weight:700;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold)}
+.expense-card-right{text-align:right;flex:none}
+.expense-card-right .amt{font:600 15px var(--serif);color:var(--text)}
+.expense-card-right small{display:block;font-size:8.5px;color:var(--muted)}
+.expense-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.rata-box{margin-top:10px;padding:12px;border-radius:12px;border:1px dashed var(--line2);background:color-mix(in srgb,var(--pink) 5%,var(--panel))}
+.rata-toggle-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;cursor:pointer;color:var(--text)}
+.rata-count-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:5px}
+.rata-pill-btn{border:1px solid var(--line2);background:var(--panel2);color:var(--text);border-radius:10px;padding:7px 4px;font-size:11px;font-weight:600;transition:.18s}
+.rata-pill-btn:hover{border-color:var(--pink)}
+.rata-pill-btn.active{background:linear-gradient(130deg,var(--pink2),var(--lav));color:#28172f;border-color:transparent;font-weight:700}
+.rata-preview-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);display:grid;gap:5px;font-size:10px}
+.rata-preview-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rata-preview-row.total{padding-top:5px;margin-top:2px;border-top:1px solid var(--line);font-weight:700;font-size:11px;color:var(--text)}
+.rata-schedule{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:6px}
+.rata-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-size:9px}
+.rata-row label{display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0}
+.rata-row.paid{border-color:color-mix(in srgb,var(--mint) 55%,var(--line));background:color-mix(in srgb,var(--mint) 10%,var(--panel))}
+.rata-row.paid span{text-decoration:line-through;color:var(--muted)}
+.rata-amt{font-weight:700;white-space:nowrap}
+
+
+.savings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
+.savings-card{padding:14px;border-radius:15px;border:1px solid var(--line);background:var(--panel2);display:grid;gap:8px}
+.savings-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.savings-card b{font:500 17px var(--serif);display:block}
+.savings-bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.savings-bar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--mint),var(--pink))}
+.savings-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.savings-log{font-size:8.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;display:grid;gap:3px}
+
+/* MONTHLY MONEY VIEW */
+.money-bar-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.money-month-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.money-month-title{font:600 19px var(--serif);min-width:168px;text-align:center}
+.money-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:13px}
+.money-charts-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:13px;margin-bottom:13px}
+.money-chart-box{position:relative;height:250px;width:100%}
+.money-form-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:end}
+.money-form-grid .span-2{grid-column:span 2}
+.money-split-item{padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);margin-bottom:9px}
+.money-split-item:last-child{margin-bottom:0}
+.money-split-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10.5px;font-weight:600}
+.money-meter{height:7px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:6px}
+.money-meter span{display:block;height:100%;border-radius:999px;transition:width .25s}
+.ch-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:8px;font-weight:700}
+.ch-badge.bank{background:color-mix(in srgb,var(--mint) 18%,transparent);color:var(--mint)}
+.ch-badge.paypal{background:color-mix(in srgb,var(--blue) 20%,transparent);color:var(--blue)}
+.ch-badge.scalapay{background:color-mix(in srgb,var(--pink) 20%,transparent);color:var(--pink)}
+.sp-plan{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);margin-bottom:10px}
+.sp-plan:last-child{margin-bottom:0}
+.sp-slices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.sp-slice{display:flex;align-items:flex-start;gap:7px;padding:9px 10px;border-radius:11px;border:1px solid var(--line);background:var(--panel);font-size:9.5px;cursor:pointer}
+.sp-slice.paid{border-color:color-mix(in srgb,var(--mint) 60%,var(--line));background:color-mix(in srgb,var(--mint) 11%,var(--panel))}
+.sp-slice.paid .sp-slice-lbl{text-decoration:line-through;color:var(--muted)}
+.ledger-item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ledger-item:last-child{border-bottom:0}
+.ledger-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:8.5px;color:var(--muted)}
+.reset-confirm-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--danger) 55%,var(--line));background:color-mix(in srgb,var(--danger) 12%,var(--panel));font-size:9.5px}
+@media(max-width:980px){.money-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.money-form-grid .span-2{grid-column:span 2}.money-charts-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.money-grid-2{grid-template-columns:1fr}.sp-slices{grid-template-columns:1fr}.trip-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-hero{min-height:185px}.travel-globe{width:95px;height:95px;font-size:36px}.travel-globe i{font-size:55px}.travel-globe span{font-size:16px;transform:translate(28px,-28px)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header class="topbar">
+  <a class="brand" href="#home" data-page="home"><span class="brand-mark">b.</span><span class="brand-text"><b id="brand-name">2027 Bloom</b><small>your year, intentionally</small></span></a>
+  <nav class="nav" id="nav" aria-label="Main navigation"></nav>
+  <div class="top-actions"><button class="soft-btn" data-page="home">✦ Your year</button><button class="icon-btn" data-quick-add aria-label="Quick add">＋</button><button class="icon-btn" data-page="settings" aria-label="Settings">⚙</button></div>
+ </header>
+ <main id="view" aria-live="polite"></main>
+ <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+'use strict';
+const KEY='bloom_2027_planner_v1';
+const subjects=['Economia Aziendale','Italiano','Storia','Diritto','Economia Politica','Matematica','Inglese','Francese','Scienze motorie'];
+const EXPENSE_CATEGORIES=['Flights','Stay','Transport','Food','Activities','Shopping','Taxes & fees','Other'];
+const seedGoals=[
+ {id:'maturita',name:'Finish school strong',category:'Mind',target:'Feel confident and prepared for my final exams.',steps:['Build a revision plan for every subject','Keep a list of topics I want to revisit','Practise timed exam questions','Finish my exams and celebrate how far I have come'],done:[]},
+ {id:'cambridge',name:'Cambridge English',category:'Work',target:'Keep building my English and sit my Cambridge exam.',steps:['Attend my lessons and note the exam date','Complete one practice paper','Try two timed mock papers','Sit the exam feeling prepared'],done:[]},
+ {id:'illustration',name:'Illustration portfolio',category:'Joy',target:'Create a collection of 12 pieces I am proud of.',steps:['Finish my first three pieces','Reach six pieces and choose my favourites','Reach nine pieces and organise the layout','Complete all 12 pieces'],done:[]},
+ {id:'wellbeing',name:'A more balanced everyday life',category:'Body',target:'Build routines that help me feel rested, nourished and present.',steps:['Make space for regular meals and water','Find movement I genuinely enjoy','Protect time for rest and hobbies','Create a routine that feels sustainable'],done:[]}
+];
+const defaultState={
+ title:'2027 Bloom',word:'Bloom',vision:'I’m building a soft, strong, abundant life.',affirmation:'Good things are on their way to me. I can take this year one step at a time.',theme:'plum',
+ boardTiles:[
+  {title:'Education & growth',caption:'Keep learning, finish strong and make room for what comes next.'},
+  {title:'Creative life',caption:'Keep drawing. Let ideas become finished pieces.'},
+  {title:'New experiences',caption:'Say yes to new places, people and possibilities.'},
+  {title:'Independence',caption:'Save steadily and build confidence in my own choices.'},
+  {title:'Wellbeing',caption:'Protect rest, nourishing routines and joyful movement.'},
+  {title:'Everyday joy',caption:'Books, music, little rituals and memories worth keeping.'}
+ ],
+ boardImages:{},goals:seedGoals,
+ habits:['Morning reset','Drink water regularly','Move in a way I enjoy','Study focus block','Creative time','Evening wind-down'],
+ tasks:{},dailyHabits:{},weeklyMarks:{},journal:[],events:{},grades:{},expenses:[],moneyMonths:{},
+ savings:[{name:'Something I’m saving for',target:0,saved:0}],
+ moods:{},energy:{},water:{},top3:{},weekNotes:{},flashcards:[],studyHours:0,tests:[],books:[],readingSessions:[],
+ settings:{examDate:'2027-06-16',cambridgeDate:'',showerReminder:'19:30',appearance:'light',palette:'rose'},
+ calendarEvents:[],trips:[],
+ travelPacking:['Passport / ID','Travel documents','Tickets and bookings','Phone + charger','Medication / essentials','Everyday clothes','Toiletries'],
+ travelWishlist:[],travelDocs:{},travelNotes:'',schoolNotes:''
+};
+let S=loadState();
+let bookSearchResults=[];
+let selectedDate=todayKey();
+let page='home',goalFilter='All',monthCursor=new Date(2027,0,1),timer={left:25*60,running:false,end:0,mode:'Focus'},timerHandle=null,readingTimer={left:20*60,running:false,end:0,total:20*60},readingHandle=null,cardIndex=0,cardFlipped=false;
+let activeTripIndex=null,editingExpenseId=null;
+let moneyMonthCursor='2027-01',moneyChannelFilter='all',moneyResetArmed=false,moneyChartInstances={bar:null,donut:null};
+
+const RATA_PRESETS={
+ paypal:{3:0,6:14.99,12:14.99,24:14.99,feeMonthly:0},
+ scalapay:{3:0,4:0,6:12.9,12:14.9,24:16.9,feeMonthly:0,feeOnFirst:true}
+};
+
+const INSTALMENT_OPTIONS = [
+ {id:'paypal_3',  label:'PayPal in 3 instalments',  provider:'paypal',   count:3,  defaultRate:0},
+ {id:'paypal_6',  label:'PayPal in 6 instalments',  provider:'paypal',   count:6,  defaultRate:14.99},
+ {id:'paypal_12', label:'PayPal in 12 instalments', provider:'paypal',   count:12, defaultRate:14.99},
+ {id:'paypal_24', label:'PayPal in 24 instalments', provider:'paypal',   count:24, defaultRate:14.99},
+ {id:'scalapay_3',label:'Scalapay in 3 instalments',provider:'scalapay', count:3,  defaultRate:0},
+ {id:'scalapay_4',label:'Scalapay in 4 instalments',provider:'scalapay', count:4,  defaultRate:1.65, feeOnFirst:true}
+];
+function getInstalmentOption(planId){
+ return INSTALMENT_OPTIONS.find(o=>o.id===planId) || INSTALMENT_OPTIONS[0];
+}
+function calcInstalmentPlan(principal, planId, ratePct=0, startDate=todayKey()){
+ const opt = getInstalmentOption(planId);
+ const n = opt.count;
+ const orig = Math.max(0, Number(principal||0));
+ const rate = Math.max(0, Number(ratePct||0));
+ const feeOnFirst = (opt.provider === 'scalapay' && n === 4) || !!opt.feeOnFirst;
+ const interestAmount = feeOnFirst
+  ? Number((orig * (rate/100)).toFixed(2))
+  : Number((orig * (rate/100) * (n/12)).toFixed(2));
+ const totalToRepay = Number((orig + interestAmount).toFixed(2));
+ const slices = [];
+ if (feeOnFirst && n > 0) {
+  const basePrincipalSlice = Number((orig / n).toFixed(2));
+  let runningOrig = 0;
+  for (let i = 0; i < n; i++) {
+   const pSlice = (i === n - 1) ? Math.max(0, Number((orig - runningOrig).toFixed(2))) : basePrincipalSlice;
+   runningOrig = Number((runningOrig + pSlice).toFixed(2));
+   const amt = i === 0 ? Number((pSlice + interestAmount).toFixed(2)) : pSlice;
+   slices.push({
+    number: i + 1,
+    dueDate: addMonthsISO(startDate || todayKey(), i),
+    amount: amt,
+    paid: false
+   });
+  }
+ } else {
+  const baseSlice = n > 0 ? Number((totalToRepay / n).toFixed(2)) : 0;
+  let running = 0;
+  for (let i = 0; i < n; i++) {
+   const amt = (i === n - 1) ? Math.max(0, Number((totalToRepay - running).toFixed(2))) : baseSlice;
+   running = Number((running + amt).toFixed(2));
+   slices.push({
+    number: i + 1,
+    dueDate: addMonthsISO(startDate || todayKey(), i),
+    amount: amt,
+    paid: false
+   });
+  }
+ }
+ return {
+  planId: opt.id,
+  planLabel: opt.label,
+  provider: opt.provider,
+  instalmentCount: n,
+  interestRate: rate,
+  feeOnFirst,
+  originalAmount: Number(orig.toFixed(2)),
+  interestAmount,
+  totalToRepay,
+  amountPerInstalment: slices.length ? slices[0].amount : 0,
+  slices
+ };
+}
+function calcPlanSummary(plan){
+ const slices = Array.isArray(plan.slices) ? plan.slices : [];
+ const n = Number(plan.instalmentCount || slices.length || 3);
+ const orig = Number(plan.originalAmount ?? plan.amount ?? 0);
+ const interest = Number(plan.interestAmount ?? 0);
+ const total = Number(plan.totalToRepay ?? (orig + interest));
+ const perInst = slices.length ? Number(slices[0].amount||0) : (n ? Number((total/n).toFixed(2)) : 0);
+ const paidAmt = slices.filter(s=>s.paid).reduce((a,s)=>a+Number(s.amount||0),0);
+ const remaining = Math.max(0, Number((total - paidAmt).toFixed(2)));
+ const upcomingDates = slices.filter(s=>!s.paid).map(s=>s.dueDate).filter(Boolean);
+ const paidCount = slices.filter(s=>s.paid).length;
+ return {originalAmount:orig,interestAmount:interest,totalToRepay:total,amountPerInstalment:perInst,instalmentCount:n,remainingBalance:remaining,paidAmount:Number(paidAmt.toFixed(2)),paidCount,upcomingDates};
+}
+
+
+function cloneDefaultState(){
+ return JSON.parse(JSON.stringify(defaultState));
+}
+
+function loadState(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   const base=cloneDefaultState();
+   const state={...base,...parsed,settings:{...base.settings,...(parsed.settings||{})}};
+   state.calendarEvents=Array.isArray(state.calendarEvents)?state.calendarEvents:[];
+   state.books=Array.isArray(state.books)?state.books:[];
+   state.trips=Array.isArray(state.trips)?state.trips.map(migrateTrip):[];
+   state.expenses=Array.isArray(state.expenses)?state.expenses:[];
+   state.moneyMonths=(state.moneyMonths && typeof state.moneyMonths==='object')?state.moneyMonths:{};
+   state.travelPacking=Array.isArray(state.travelPacking)?state.travelPacking:base.travelPacking;
+   state.books.forEach((b,i)=>{if(!Number.isInteger(b.shelf))b.shelf=i%3});
+   return state;
+  }
+ }catch(e){}
+ return cloneDefaultState();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Storage is full. Export a backup to keep your changes.')}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtEuro(n){return '€'+Number(n||0).toFixed(2)}
+function todayKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function addMonthsISO(iso,months){
+ const d=iso?new Date(iso+'T00:00:00'):new Date();
+ if(isNaN(d.getTime()))return todayKey();
+ const day=d.getDate();
+ d.setMonth(d.getMonth()+months);
+ if(d.getDate()!==day)d.setDate(0);
+ return todayKey(d);
+}
+function addDaysISO(date,days){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()+days);return todayKey(d)}
+function weekStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return todayKey(x)}
+function dateLabel(d=new Date(),opts={weekday:'long',month:'long',day:'numeric'}){return d.toLocaleDateString('en-GB',opts)}
+function doy(){const n=new Date();return Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(2027,0,1))/86400000)+1}
+function dayDiff(date){return Math.ceil((new Date(date+'T00:00:00')-new Date(todayKey()+'T00:00:00'))/86400000)}
+function toast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400)}
+function pct(done,total){return total?Math.round(done/total*100):0}
+function countHabits(){return Object.values(S.dailyHabits).reduce((a,v)=>a+Object.values(v||{}).filter(Boolean).length,0)}
+function daysShown(){return Object.values(S.dailyHabits).filter(v=>Object.values(v||{}).some(Boolean)).length}
+function journalCount(){return S.journal.length}
+function goalProgress(g){return pct((g.done||[]).filter(Boolean).length,(g.steps||[]).length)}
+
+function shiftYM(ym,delta){
+ const [y,m]=String(ym||'2027-01').split('-').map(Number);
+ const d=new Date((y||2027),(m||1)-1+delta,1);
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+function formatYM(ym){
+ const [y,m]=String(ym||'2027-01').split('-').map(Number);
+ const d=new Date((y||2027),(m||1)-1,1);
+ return d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+}
+function ensureMoneyMonth(ym=moneyMonthCursor){
+ S.moneyMonths=S.moneyMonths||{};
+ if(!S.moneyMonths[ym]){
+  S.moneyMonths[ym]={income:{bank:[],paypal:[]},expenses:{standard:[],paypal:[],scalapay:[]}};
+ }
+ const mm=S.moneyMonths[ym];
+ mm.income=mm.income||{};
+ mm.income.bank=Array.isArray(mm.income.bank)?mm.income.bank:[];
+ mm.income.paypal=Array.isArray(mm.income.paypal)?mm.income.paypal:[];
+ mm.expenses=mm.expenses||{};
+ mm.expenses.standard=Array.isArray(mm.expenses.standard)?mm.expenses.standard:[];
+ mm.expenses.paypal=Array.isArray(mm.expenses.paypal)?mm.expenses.paypal:[];
+ mm.expenses.scalapay=Array.isArray(mm.expenses.scalapay)?mm.expenses.scalapay:[];
+ return mm;
+}
+function makeScalapaySlices(total,startDate,count=3){
+ const n=count===4?4:3;
+ const amt=Math.max(0,Number(total||0));
+ const part=Number((amt/n).toFixed(2));
+ const last=Number((amt-part*(n-1)).toFixed(2));
+ return Array.from({length:n},(_,i)=>({
+  number:i+1,
+  dueDate:addMonthsISO(startDate||todayKey(),i),
+  amount:i===n-1?last:part,
+  paid:false
+ }));
+}
+
+function nav(){
+ const items=[['home','◉','Your 2027'],['dashboard','▦','Dashboard'],['today','☼','Today'],['goals','✧','Goals'],['habits','◌','Habits'],['plans','☷','Weekly'],['timetable','▤','Timetable'],['month','▦','Month'],['vision','✦','Vision'],['journal','✎','Journal'],['study','⌁','Study'],['reading','♡','Reading'],['travel','✈','Travel'],['money','◇','Money']];
+ document.getElementById('nav').innerHTML=items.map(([id,ico,label])=>`<button class="nav-btn ${page===id?'active':''}" data-page="${id}"><span class="nav-ico">${ico}</span>${label}</button>`).join('');
+}
+function head(kicker,title,sub='',right=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${right}</div>`}
+function panel(title,body,sub=''){return `<section class="panel"><div class="panel-head"><div><h3>${title}</h3>${sub?`<div class="eyebrow" style="margin-top:4px">${sub}</div>`:''}</div></div>${body}</section>`}
+function stat(value,label,hint='',color='var(--pink)'){return `<div class="stat" style="--stat:${color}"><div class="eyebrow">${label}</div><div class="num">${value}</div><div class="hint">${hint}</div></div>`}
+function check(checked,attrs=''){return `<input class="check" type="checkbox" ${checked?'checked':''} ${attrs}>`}
+function arcPath(cx,cy,r1,r2,a1,a2){const p=a=>[cx+Math.cos(a)*r2,cy+Math.sin(a)*r2],q=a=>[cx+Math.cos(a)*r1,cy+Math.sin(a)*r1];const [x1,y1]=p(a1),[x2,y2]=p(a2),[x3,y3]=q(a2),[x4,y4]=q(a1);const large=a2-a1>Math.PI?1:0;return `M${x1},${y1} A${r2},${r2} 0 ${large} 1 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 ${large} 0 ${x4},${y4} Z`}
+function wheel(){const slices=[['journal','Journal','WRITE','#e7b5d5'],['vision','Vision','DREAM','#cbb0e8'],['today','Today','LIVE','#efc2b9'],['habits','Habits','REPEAT','#d4b8e4'],['goals','Goals','GROW','#e9b7cb'],['plans','To-do','OPEN','#b9a8df']];let svg='';slices.forEach((s,i)=>{const a1=-Math.PI/2+i*Math.PI/3+.018,a2=-Math.PI/2+(i+1)*Math.PI/3-.018,mid=(a1+a2)/2,rr=109;const x=175+Math.cos(mid)*rr,y=175+Math.sin(mid)*rr;svg+=`<path class="orbit-seg" data-page="${s[0]}" fill="${s[3]}" d="${arcPath(175,175,65,151,a1,a2)}"/><text class="orbit-label" x="${x}" y="${y-2}">${s[1]}</text><text class="orbit-small" x="${x}" y="${y+12}">${s[2]}</text>`});return `<div class="home-wrap"><div class="eyebrow">A new chapter begins</div><h1 class="home-title">Your <em>2027</em></h1><p class="home-sub">A year to grow into the life you imagine</p><div class="orbit"><svg viewBox="0 0 350 350" role="group" aria-label="Choose a part of your year">${svg}<circle class="orbit-center" cx="175" cy="175" r="62"/><text class="orbit-center-title" x="175" y="172">${esc(S.word||'Bloom')}</text><text class="orbit-center-year" x="175" y="190">2 0 2 7</text></svg></div><div class="orbit-footer">Tap a part of your year</div><button class="primary-btn home-open" data-page="today">Open today →</button></div>`}
+function dashboard(){const goals=S.goals||[],hab=countHabits(),journal=journalCount(),show=daysShown(),n=Math.max(0,Math.min(365,doy()));const d=new Date();const days30=[];for(let i=29;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const v=S.dailyHabits[todayKey(x)]||{};days30.push({label:x.getDate(),n:Object.values(v).filter(Boolean).length,total:S.habits.length})}const kept=days30.reduce((a,x)=>a+(x.total?x.n/x.total:0),0)/30;const pts=days30.map((x,i)=>[4+i*9.1,74-(x.total?x.n/x.total:0)*55]);const lineD=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');const areaD=lineD+` L${pts[pts.length-1][0].toFixed(1)},78 L4,78 Z`;const bars=`<svg viewBox="0 0 278 82" class="chart" preserveAspectRatio="none"><defs><linearGradient id="habitFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e6a9ce" stop-opacity=".28"/><stop offset="1" stop-color="#e6a9ce" stop-opacity="0"/></linearGradient></defs><path d="${areaD}" fill="url(#habitFill)"/><path d="${lineD}" fill="none" stroke="#e6a9ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;const energyDays=[];for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);energyDays.push({d:x.toLocaleDateString('en',{weekday:'short'}),v:+(S.energy[todayKey(x)]||0)})}const energyBars=energyDays.map(x=>`<div class="bar-col"><div class="bar" style="height:${Math.max(3,x.v/5*57)}px;background:linear-gradient(180deg,var(--lav),#876ca7)"></div><small>${x.d.slice(0,1)}</small></div>`).join('');const doneGoals=goals.filter(g=>goalProgress(g)===100).length;const list=goals.slice(0,4).map(g=>`<div class="goal-mini"><div class="mini-ring" style="--p:${goalProgress(g)*1}%"><b>${goalProgress(g)}%</b></div><div><strong>${esc(g.name)}</strong><small>${esc(g.category)} · ${g.steps.filter(Boolean).length} milestones</small></div></div>`).join('')||'<div class="empty">Your goals will appear here.</div>';const all=goals.length?goals.reduce((a,g)=>a+goalProgress(g),0)/goals.length:0;return `<div class="dashboard-intro"><div><div class="eyebrow">Your year at a glance</div><h1>${esc(S.title||'2027 Bloom')}</h1><p>${esc(S.vision)}</p></div><div class="muted" style="font:italic 13px var(--serif)">${dateLabel(d)}</div></div><div class="dashboard-top">${stat(n,'Days into 2027','One day at a time','var(--pink)')}${stat(hab,'Habit check-ins','Little promises kept','var(--lav)')}${stat(show,'Days you showed up','Progress, not perfection','var(--mint)')}${stat(journal,'Journal days','Thoughts saved','var(--gold)')}${stat(`${doneGoals}/${goals.length}`,'Goals completed','Your year is taking shape','var(--peach)')}</div><div class="metric-row">${panel('HABITS · LAST 30 DAYS',`<div class="pink serif" style="font-size:20px;margin-top:-3px">${Math.round(kept*100)}% <span class="muted" style="font:9px var(--sans)">kept</span></div>${bars}<div class="chart-labels"><span>30 days ago</span><span>Today</span></div>`)}${panel('YOUR ENERGY · THIS WEEK',`<div class="bar-set">${energyBars}</div><div class="chart-labels"><span>Mon</span><span>Today</span></div>`)}${panel('YEARLY GOAL PROGRESS',`<div class="donut-wrap"><div class="donut" style="background:conic-gradient(var(--pink) 0 ${all}%,var(--lav) ${all}% 100%)"><span>${Math.round(all)}%<small>in bloom</small></span></div></div>`)}</div><div class="panel"><div class="panel-head"><div><h3>YOUR 32-WEEK PROMISE</h3><div class="eyebrow" style="margin-top:4px">Mark a week when you showed up for yourself</div></div><span class="pink serif">${Object.values(S.weeklyMarks).filter(Boolean).length} / 32</span></div><div class="life-grid"><div class="weeks">${Array.from({length:32},(_,i)=>`<button class="week-cell ${S.weeklyMarks[i]?'done':''} ${i===Math.min(31,Math.max(0,Math.floor((n-1)/7)))?'current':''}" data-week="${i}" title="Week ${i+1}" aria-label="Toggle week ${i+1}"></button>`).join('')}</div><div class="donut-wrap"><div class="donut"><span>My life<small>in balance</small></span></div></div></div><div class="eyebrow" style="margin-top:9px">Small steps still count. Every week is another chance to begin.</div></div><div class="dash-bottom">${panel('GOALS OF THE YEAR',list,`${goals.length} dreams in progress`)}${panel('A NOTE TO YOUR FUTURE SELF',`<div class="affirm" style="font-size:19px;margin:5px 0 13px">“${esc(S.affirmation)}”</div><button class="soft-btn" data-page="journal">Write a little more →</button><div class="divider"></div><div class="eyebrow">THIS WEEK</div><p style="font:italic 15px var(--serif);margin:7px 0;color:var(--pink)">${Object.values(S.top3[weekStart()]||{}).filter(Boolean).length} priorities set</p><button class="mini-btn" data-page="plans">Open weekly plan</button>`)}</div>`}
+function getTasks(day=todayKey(),part){S.tasks[day]=S.tasks[day]||{Morning:[],Afternoon:[],Evening:[]};if(part)return S.tasks[day][part]||(S.tasks[day][part]=[]);return S.tasks[day]}
+function dailyTaskGroup(part,day){const arr=getTasks(day,part);return `<div class="task-group"><div class="task-group-head"><strong>${part==='Morning'?'☼':part==='Afternoon'?'☀':'☾'} ${part}</strong><button class="mini-link" data-add-task="${part}">+ Add task</button></div>${arr.length?arr.map((t,i)=>`<div class="task-row">${check(t.done,`data-task-check="${part}" data-index="${i}"`)}<div class="task-copy ${t.done?'done':''}">${esc(t.text)}${t.time?` <span class="task-time">· ${esc(t.time)}</span>`:''}</div><button class="remove" data-del-task="${part}" data-index="${i}" aria-label="Delete task">×</button></div>`).join(''):'<div class="muted" style="font-size:9px;padding:4px 0 7px">Nothing planned yet. Leave room for life.</div>'}</div>`}
+function todayPage(){const k=selectedDate||todayKey(),mood=S.moods[k]||'',energy=+(S.energy[k]||3),done=Object.values(S.dailyHabits[k]||{}).filter(Boolean).length;const exam=S.settings.examDate?dayDiff(S.settings.examDate):null;return `${head('A little space for today',`<span>${dateLabel(new Date(k+'T00:00:00'))}</span>`,`You don’t have to do everything. Just begin where you are.`,`<button class="soft-btn" data-page="plans">Plan my week →</button>`)}<div class="daily-grid"><div class="left-stack"><section class="panel word-card"><div class="eyebrow">WORD OF THE YEAR</div><div class="word">${esc(S.word)}</div><div class="muted" style="font-size:10px">${esc(S.vision)}</div></section>${panel('TODAY’S AFFIRMATION',`<div class="affirm">${esc(S.affirmation)}</div><button class="mini-link" data-page="settings">Edit affirmation ↗</button>`)}${panel('YOUR ENERGY',`<div class="energy-track"><input type="range" min="1" max="5" value="${energy}" data-energy><span class="energy-value">${['','Low','Gentle','Okay','Good','Great'][energy]}</span></div><div class="eyebrow" style="margin-top:7px">No right or wrong answer. Just notice how you feel.</div>`)}${panel('A MOMENT TO CHECK IN',`<div class="mood-row">${['🌸','😊','😐','😴','🌧️'].map(e=>`<button class="mood-btn ${mood===e?'active':''}" data-mood="${e}" aria-label="Mood ${e}">${e}</button>`).join('')}</div><div class="divider"></div><textarea class="field" rows="3" data-journal-quick placeholder="What’s on your mind today?">${esc(S.quickNotes?.[k]||'')}</textarea><div style="text-align:right;margin-top:7px"><button class="mini-btn" data-save-quick>Save to journal</button></div>`)}${panel('WATER CHECK-IN',`<div class="water-row">${Array.from({length:8},(_,i)=>`<button class="water-drop ${(S.water[k]||0)>i?'filled':''}" data-water="${i+1}" aria-label="Water glass ${i+1}">♧</button>`).join('')}</div><div class="eyebrow" style="margin-top:7px">${S.water[k]||0} of 8 check-ins · no pressure, just a reminder</div>`)}${panel('HABITS TODAY',`<div class="habits-list">${S.habits.map((h,i)=>`<label class="habit-pill">${check(!!S.dailyHabits[k]?.[i],`data-daily-habit="${i}"`)}<span>${esc(h)}</span></label>`).join('')}</div>`,`${done} of ${S.habits.length} checked in`)}</div><div class="right-stack">${calendarItemsFor(k).length?panel('ON THE CALENDAR',calendarItemsFor(k).map(x=>`<div class="calendar-day-event"><b>${esc(x.title)}</b><span class="muted">${esc(x.detail||'')}</span></div>`).join('')):''}<div class="shower-strip"><div><div class="eyebrow">Daily evening reset</div><b>19:30 · Shower time</b><div class="muted" style="font-size:9px">A gentle reminder to pause and get ready for the evening.</div></div><button class="mini-btn" data-shower-notify>Enable alert</button></div><section class="panel"><div class="panel-head"><div><div class="eyebrow">TODAY’S PLAN</div><h2 style="margin-top:3px">Make room for what matters</h2></div><button class="mini-btn" data-add-task="Morning">+ Task</button></div>${dailyTaskGroup('Morning',k)}${dailyTaskGroup('Afternoon',k)}${dailyTaskGroup('Evening',k)}</section>${panel('NEXT MILESTONE',exam!==null&&exam>=0?`<div class="word" style="font-size:22px">${exam} days</div><div class="muted" style="font-size:10px">until your exam date · ${esc(S.settings.examDate)}</div><button class="mini-link" data-page="study">Open study space →</button>`:`<div class="muted" style="font-size:10px">Set an important date in your study space to see a countdown here.</div><button class="mini-link" data-page="study">Add a date →</button>`)}</div></div>`}
+function visionPage(){const tiles=S.boardTiles||[];return `${head('Collect the things you are moving towards','Your <em>vision board</em>','A little reminder of what you want your year to feel like.',`<button class="soft-btn" data-page="goals">Connect to my goals →</button>`)}<div class="vision-board">${tiles.map((t,i)=>`<article class="vision-tile tile-${i%6}" style="${S.boardImages?.[i]?`background-image:linear-gradient(180deg,rgba(24,14,34,.10),rgba(24,14,34,.86)),url('${S.boardImages[i]}')`:''}"><div class="vision-decoration">${['✧','❀','☼','◇','✦','♡'][i%6]}</div><div class="vision-tile-content"><div class="eyebrow">2027 · ${['MIND','CREATE','EXPLORE','MONEY','WELLBEING','JOY'][i%6]}</div><input class="vision-title" data-board-title="${i}" value="${esc(t.title)}" aria-label="Vision board title"><textarea class="vision-caption" data-board-caption="${i}" aria-label="Vision board note">${esc(t.caption)}</textarea><label class="image-label">＋ Add a picture<input type="file" accept="image/*" data-board-image="${i}" hidden></label></div></article>`).join('')}</div><p class="footer-note">You can change every title and note, and add your own pictures to make the board yours.</p>`}
+function goalsPage(){const cats=['All','Body','Mind','Love','Work','Money','Joy'];const filtered=goalFilter==='All'?S.goals:S.goals.filter(g=>g.category===goalFilter);return `${head('Dream it, then give it a place to grow','The year you’re <em>building</em>','Every goal begins with a small, doable next step.',`<button class="primary-btn" data-add-goal>＋ New goal</button>`)}<div class="chip-row">${cats.map(c=>`<button class="chip ${goalFilter===c?'active':''}" data-filter="${c}">${c} ${c==='All'?`· ${S.goals.length}`:''}</button>`).join('')}</div><div class="goal-grid">${filtered.map(g=>{const p=goalProgress(g);return `<article class="goal-card"><div class="goal-card-top"><div><div class="goal-cat">${esc(g.category)}</div><h2 class="goal-name">${esc(g.name)}</h2><div class="goal-target">${esc(g.target||'A goal worth making space for.')}</div></div><div class="progress-ring" style="--p:${p}%"><span>${p}%</span></div></div><div class="goal-progress"><span style="width:${p}%"></span></div><div class="goal-steps">${g.steps.map((s,i)=>`<label class="goal-step ${g.done[i]?'done':''}">${check(!!g.done[i],`data-goal-step="${esc(g.id)}" data-step="${i}"`)}<span>${esc(s)}</span></label>`).join('')}</div><div class="goal-actions"><button class="mini-btn" data-goal-add-step="${esc(g.id)}">＋ Add a step</button><button class="mini-btn goal-edit" data-goal-edit="${esc(g.id)}">Edit goal</button></div></article>`}).join('')||'<div class="empty">No goals in this category yet.</div>'}</div>`}
+function habitsPage(){const habits=S.habits,w=weekStart(),start=new Date(w+'T00:00:00');let labels='';for(let j=0;j<7;j++){const d=new Date(start);d.setDate(d.getDate()+j);labels+=`<div class="day">${d.toLocaleDateString('en',{weekday:'short'})}</div>`}let rows=habits.map((h,i)=>`<div class="habit-name">${esc(h)}</div>`+Array.from({length:7},(_,j)=>{const d=new Date(start);d.setDate(d.getDate()+j);const dk=todayKey(d);return `<button class="day-box ${S.dailyHabits[dk]?.[i]?'done':''}" data-habit-day="${dk}" data-habit-index="${i}" aria-label="${esc(h)} ${dk}"></button>`}).join('')).join('');return `${head('Little promises, kept gently','Your <em>habits</em>','Build a rhythm that supports your real life.',`<button class="primary-btn" data-add-habit>＋ New habit</button>`)}<div class="grid grid-2"><section class="panel"><div class="panel-head"><div><h3>THIS WEEK</h3><div class="eyebrow" style="margin-top:4px">Tap a square when you’ve done it</div></div><span class="pink serif">${dateLabel(start,{month:'short',day:'numeric'})}</span></div><div class="week-table"><div></div>${labels}${rows}</div><div class="divider"></div><div class="muted" style="font-size:9px">A checked day is a little promise you kept. Missed days are not failures.</div></section><div class="left-stack">${panel('YOUR HABIT LIST',habits.map((h,i)=>`<div class="task-row"><span class="task-copy">${esc(h)}</span><button class="remove" data-remove-habit="${i}" aria-label="Remove ${esc(h)}">×</button></div>`).join('')||'<div class="empty">Add your first habit.</div>')}${panel('YOUR CHECK-INS',`<div class="word" style="font-size:28px">${countHabits()}</div><div class="muted" style="font-size:10px">total habit check-ins saved</div><div class="divider"></div><div class="word" style="font-size:28px">${daysShown()}</div><div class="muted" style="font-size:10px">days you showed up</div>`)}</div></div>`}
+function journalPage(){const prompts=['What am I proud of myself for today?','What do I want to make more room for?','What did I learn about myself this week?','What would I tell the version of me from one year ago?'];return `${head('A quiet place for your thoughts','Dear <em>journal</em>','Write freely. It doesn’t have to sound perfect.',`<button class="soft-btn" data-journal-prompt>Give me a prompt ↗</button>`)}<div class="grid grid-2"><section class="panel"><div class="eyebrow">NEW ENTRY · ${dateLabel()}</div><input class="field" id="journal-title" placeholder="A little title for today" style="margin:11px 0 8px"><textarea id="journal-body" rows="9" placeholder="Start wherever you are…"></textarea><div class="input-row" style="justify-content:space-between;margin-top:9px"><span class="muted" id="prompt-text" style="font:italic 12px var(--serif)">${esc(prompts[Math.floor(Math.random()*prompts.length)])}</span><button class="primary-btn" data-journal-save>Save entry</button></div></section><section class="panel"><div class="panel-head"><h3>YOUR RECENT PAGES</h3><span class="pink serif">${S.journal.length} entries</span></div>${S.journal.length?S.journal.slice().reverse().slice(0,12).map((e,i)=>`<div class="entry"><div class="entry-date">${esc(e.date)}</div><div class="entry-title">${esc(e.title||'Untitled entry')}</div><div class="entry-body">${esc(e.body)}</div><button class="mini-link" data-journal-delete="${S.journal.length-1-i}">Delete entry</button></div>`).join(''):'<div class="empty">Your pages will appear here when you save your first entry.</div>'}</section></div>`}
+const schoolDates={
+ '2026-12-07':['School closed','Dagomari bridge day'],'2026-12-23':['Lectio brevis','Lessons finish 11:00'],'2026-12-24':['Christmas holidays','No lessons'],'2026-12-25':['Christmas holidays','No lessons'],'2026-12-26':['Christmas holidays','No lessons'],'2026-12-27':['Christmas holidays','No lessons'],'2026-12-28':['Christmas holidays','No lessons'],'2026-12-29':['Christmas holidays','No lessons'],'2026-12-30':['Christmas holidays','No lessons'],'2026-12-31':['Christmas holidays','No lessons'],
+ '2027-01-01':['New Year','Public holiday'],'2027-01-02':['Christmas holidays','No lessons'],'2027-01-03':['Christmas holidays','No lessons'],'2027-01-04':['Christmas holidays','No lessons'],'2027-01-05':['Christmas holidays','No lessons'],'2027-01-06':['Epiphany','Public holiday'],'2027-01-07':['Back to school','Lessons resume'],'2027-03-23':['Lectio brevis','Lessons finish 11:00'],'2027-03-24':['School closed','Dagomari bridge day'],'2027-03-25':['Easter holidays','No lessons'],'2027-03-26':['Easter holidays','No lessons'],'2027-03-27':['Easter holidays','No lessons'],'2027-03-28':['Easter holidays','No lessons'],'2027-03-29':['Easter holidays','No lessons'],'2027-03-30':['Easter holidays','No lessons'],'2027-03-31':['School closed','Dagomari bridge day'],'2027-04-01':['Back to school','Lessons resume'],'2027-04-23':['School closed','Dagomari bridge day'],'2027-04-25':['Liberation Day','Public holiday'],'2027-04-26':['School closed','Dagomari bridge day'],'2027-05-01':['Labour Day','Public holiday'],'2027-06-02':['Republic Day','Public holiday'],'2027-06-10':['End of lessons','Tuscany school calendar']
+};
+function calendarItemsFor(date){
+ const items=[];
+ if(schoolDates[date])items.push({title:schoolDates[date][0],detail:schoolDates[date][1],kind:'school'});
+ const maturita=S.settings.examDate||'2027-06-16';
+ if(date===maturita)items.push({title:'Maturità · Prima prova',detail:'Esame di Stato',kind:'exam'});
+ if(date===addDaysISO(maturita,1))items.push({title:'Maturità · Seconda prova',detail:'Esame di Stato',kind:'exam'});
+ if(S.settings.cambridgeDate && date===S.settings.cambridgeDate)items.push({title:'Cambridge English exam',detail:'English certification',kind:'cambridge'});
+ (S.calendarEvents||[]).filter(x=>x.date===date).forEach(x=>items.push(x));
+ return items;
+}
+function openCalendarEventDialog(){
+ const existing=document.getElementById('calendar-event-dialog');if(existing)existing.remove();
+ const y=monthCursor.getFullYear(),m=monthCursor.getMonth();
+ const suggested=selectedDate && selectedDate.slice(0,7)===`${y}-${String(m+1).padStart(2,'0')}`?selectedDate:todayKey(new Date(y,m,1));
+ document.body.insertAdjacentHTML('beforeend',`<dialog id="calendar-event-dialog" class="event-dialog"><form method="dialog" id="calendar-event-form"><div class="eyebrow">MAKE A LITTLE PLAN</div><h2 class="serif" style="font-size:25px;margin:6px 0 14px">Add to my calendar</h2><label class="eyebrow" for="event-title">WHAT IS HAPPENING?</label><input id="event-title" class="field" maxlength="90" required placeholder="Appointment, exam, birthday…" style="margin:5px 0 12px"><div class="grid grid-2"><div><label class="eyebrow" for="event-date">DATE</label><input id="event-date" class="field" type="date" required value="${suggested}" style="margin-top:5px"></div><div><label class="eyebrow" for="event-kind">CATEGORY</label><select id="event-kind" class="field" style="margin-top:5px"><option value="personal">Personal</option><option value="school">School</option><option value="exam">Exam</option><option value="birthday">Birthday</option><option value="reminder">Reminder</option></select></div></div><label class="eyebrow" for="event-note" style="display:block;margin:12px 0 5px">NOTE (OPTIONAL)</label><textarea id="event-note" class="field" rows="3" placeholder="Time, place, what to bring…"></textarea><div class="input-row" style="justify-content:flex-end;margin-top:14px"><button type="button" class="soft-btn" id="event-cancel">Cancel</button><button type="submit" class="primary-btn">＋ Save event</button></div></form></dialog>`);
+ const dlg=document.getElementById('calendar-event-dialog');dlg.showModal();
+ document.getElementById('event-cancel').addEventListener('click',()=>dlg.close());
+ document.getElementById('calendar-event-form').addEventListener('submit',e=>{
+  e.preventDefault();const title=document.getElementById('event-title').value.trim(),date=document.getElementById('event-date').value;
+  if(!title||!date)return;
+  S.calendarEvents=S.calendarEvents||[];S.calendarEvents.push({id:'ev'+Date.now(),title,date,kind:document.getElementById('event-kind').value,detail:document.getElementById('event-note').value.trim()});
+  save();dlg.close();dlg.remove();monthCursor=new Date(date+'T00:00:00');selectedDate=date;
+
+
+document.addEventListener('input',e=>{
+ if(['m-channel','m-amount','m-interest-rate','m-date'].includes(e.target?.id)){
+  const box=document.getElementById('m-instalment-preview');
+  if(!box)return;
+  const ch=document.getElementById('m-channel')?.value||'bank';
+  const match=ch.match(/^(paypal|scalapay)_(3|4|6|12|24)$/);
+  const amt=Number(document.getElementById('m-amount')?.value||0);
+  const rate=Number(document.getElementById('m-interest-rate')?.value||0);
+  const dt=document.getElementById('m-date')?.value||todayKey();
+  if(!match){box.textContent='One-time payment — no instalment schedule required.';return;}
+  const calc=calcInstalmentPlan(amt,ch,rate,dt);
+  const dates=calc.slices.map(s=>s.dueDate).join(', ');
+  const note=calc.feeOnFirst?' (fee added to 1st payment)':'';box.innerHTML=`<b>${esc(calc.planLabel)}</b> · Original: <b>${fmtEuro(calc.originalAmount)}</b> · Interest: <b>${fmtEuro(calc.interestAmount)}</b>${note} · Total: <b>${fmtEuro(calc.totalToRepay)}</b> · 1st/Per instalment: <b>${fmtEuro(calc.amountPerInstalment)}</b> · Dates: ${esc(dates)}`;
+ }
+});
+
+render();toast('Your date has been added to the calendar.');
+ });
+ dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+}
+function monthPage(){
+ const y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;let cells='';
+ for(let i=0;i<off;i++)cells+='<div class="cal-blank"></div>';
+ for(let d=1;d<=n;d++){
+  const k=todayKey(new Date(y,m,d)),items=calendarItemsFor(k),custom=(S.events[k]||'').trim();
+  const chips=items.slice(0,3).map(ev=>`<span class="cal-event-chip ${esc(ev.kind||'personal')}">${esc(ev.title)}</span>`).join('');
+  cells+=`<button class="cal-day ${k===todayKey()?'today':''}" data-open-date="${k}" aria-label="Open ${k}"><small>${d}</small>${chips}${items.length>3?`<span class="cal-more">+${items.length-3} more</span>`:''}${custom?`<span class="cal-note">${esc(custom.slice(0,42))}</span>`:''}<span class="cal-open">Open day ↗</span></button>`;
+ }
+ const schoolList=Object.entries(schoolDates).filter(([k])=>k.startsWith(String(y)+'-')).map(([k,v])=>({date:k,title:v[0],detail:v[1],kind:'school'}));
+ const maturita=S.settings.examDate||'2027-06-16';
+ const important=[{date:maturita,title:'Maturità · Prima prova',detail:'Esame di Stato',kind:'exam'},{date:addDaysISO(maturita,1),title:'Maturità · Seconda prova',detail:'Esame di Stato',kind:'exam'}];
+ if(S.settings.cambridgeDate)important.push({date:S.settings.cambridgeDate,title:'Cambridge English exam',detail:'English certification',kind:'cambridge'});
+ const customEvents=(S.calendarEvents||[]).filter(x=>x.date.startsWith(String(y)+'-'));
+ const list=[...important,...schoolList,...customEvents].sort((a,b)=>a.date.localeCompare(b.date));
+ return `${head('A wider view','The <em>month</em>','Tap a date to open its day planner. Holidays, exams, trips and rata due dates appear here.',`<div class="month-actions"><button class="icon-btn" data-month="-1" aria-label="Previous month">‹</button><span class="serif" style="font-size:16px;min-width:112px;text-align:center">${monthCursor.toLocaleDateString('en',{month:'long',year:'numeric'})}</span><button class="icon-btn" data-month="1" aria-label="Next month">›</button><button class="add-event-btn" data-calendar-add aria-label="Add calendar event">＋</button></div>`)}
+ <section class="panel calendar-panel"><div class="calendar-legend"><span><i class="legend-dot exam"></i> Exams</span><span><i class="legend-dot school"></i> School dates</span><span><i class="legend-dot personal"></i> My events &amp; rata</span></div><div class="calendar">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="cal-head">${d}</div>`).join('')}${cells}</div></section>
+ <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h3>IMPORTANT DATES &amp; SCHOOL CALENDAR</h3><div class="eyebrow" style="margin-top:4px">Tap any item to open that day</div></div><button class="soft-btn" data-calendar-add>＋ Add date</button></div>${list.length?list.map(x=>`<button class="school-event holiday-link" data-open-date="${x.date}"><span class="school-date"><b>${x.date.slice(-2)}</b><small>${new Date(x.date+'T00:00:00').toLocaleDateString('en',{month:'short'})}</small></span><span><b>${esc(x.title)}</b><span class="muted" style="display:block;font-size:9px">${esc(x.detail||'')} · ${x.date}</span></span></button>`).join(''):'<p class="muted">No dates listed for this year yet.</p>'}
+ ${!S.settings.cambridgeDate?`<div class="cambridge-undated"><span>✦ Cambridge English exam</span><span class="muted">Date not entered yet</span><button class="mini-btn" data-page="study">Set exam date →</button></div>`:''}</section>
+ <button class="calendar-fab" data-calendar-add aria-label="Add event">＋</button>`;
+}
+function fmtTime(n){return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`}
+function studyPage(){const date=S.settings.examDate||'2027-06-16',diff=dayDiff(date);const avg=(vals)=>vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;const gradeRows=subjects.map((s,i)=>{const a=S.grades[i]||[];const marks=a.map(Number).filter(x=>x>=3&&x<=10);const av=avg(marks);return `<div class="grade-row"><span style="font-size:9px">${esc(s)}</span>${Array.from({length:4},(_,j)=>`<input class="field" type="number" min="3" max="10" step=".25" data-grade="${i}" data-grade-index="${j}" placeholder="–" value="${esc(a[j]??'')}">`).join('')}<span class="grade-average">${av===null?'—':av.toFixed(2)}</span></div>`}).join('');const all=subjects.flatMap((s,i)=>(S.grades[i]||[]).map(Number).filter(x=>x>=3&&x<=10));const overall=avg(all);return `${head('A calm study space','Study &amp; <em>progress</em>','Make progress visible, without needing every day to be perfect.')}<div class="grid grid-2" style="margin-bottom:13px"><section class="panel"><div class="eyebrow">MATURITÀ COUNTDOWN</div><div class="word" style="font-size:34px;margin:7px 0">${diff>=0?diff:'—'} <span style="font:11px var(--sans);color:var(--muted)">days to go</span></div><div class="muted" style="font-size:9px">Your exam date</div><input type="date" class="field" data-exam-date value="${esc(date)}" style="margin-top:7px"><div class="eyebrow" style="margin:12px 0 5px">CAMBRIDGE ENGLISH EXAM</div><input type="date" class="field" data-cambridge-date value="${esc(S.settings.cambridgeDate||'')}"><div class="muted" style="font-size:8px;margin-top:5px">Add the date when it is confirmed. It will appear in your monthly calendar.</div></section><section class="panel"><div class="eyebrow">STUDY TIMER</div><div class="timer-ring" style="--p:${timer.left/1500*100}%"><div class="timer-inner"><div class="timer" id="timer-display">${fmtTime(timer.left)}</div><div class="eyebrow">${timer.mode}</div></div></div><div class="input-row" style="justify-content:center"><button class="soft-btn" data-timer-mode="Focus">25 min</button><button class="soft-btn" data-timer-mode="Short break">5 min</button><button class="primary-btn" data-timer-toggle>${timer.running?'Pause':'Start'}</button><button class="icon-btn" data-timer-reset aria-label="Reset timer">↻</button></div></section></div><section class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h3>GRADES REGISTER</h3><div class="eyebrow" style="margin-top:4px">Your subject marks · add up to four marks per subject</div></div><div class="serif pink" style="font-size:19px">${overall===null?'—':overall.toFixed(2)}<small class="muted" style="display:block;font:8px var(--sans);text-align:right">overall average</small></div></div><div class="grade-row" style="color:var(--muted);font-size:8px"><span>SUBJECT</span><span style="grid-column:span 4;text-align:center">MARKS</span><span style="text-align:right">AVERAGE</span></div>${gradeRows}</section><div class="grid grid-2"><section class="panel"><div class="panel-head"><h3>TESTS &amp; DEADLINES</h3><button class="mini-link" data-add-test>＋ Add</button></div>${S.tests.map((t,i)=>`<div class="task-row"><div class="task-copy"><b>${esc(t.subject)}</b><div class="muted">${esc(t.name)} · ${esc(t.date)}</div></div><button class="remove" data-test-delete="${i}">×</button></div>`).join('')||'<div class="empty">No tests added yet.</div>'}</section><section class="panel"><div class="panel-head"><h3>FLASHCARDS</h3><span class="pink serif">${S.flashcards.length} cards</span></div>${S.flashcards.length?`<button class="card" data-flash-flip style="width:100%;padding:20px;border-radius:12px;background:rgba(230,169,206,.1);border:1px solid var(--line);font:italic 17px var(--serif);min-height:100px">${esc(S.flashcards[cardIndex%S.flashcards.length][cardFlipped?1:0])}<small class="eyebrow" style="display:block;margin-top:10px">${cardFlipped?'ANSWER':'TAP TO REVEAL'}</small></button><div class="input-row" style="justify-content:space-between;margin-top:8px"><button class="mini-btn" data-flash-prev>← Previous</button><button class="mini-btn" data-flash-next>Next →</button><button class="mini-btn" data-flash-delete>Delete</button></div>`:'<div class="empty">Add your first flashcard below.</div>'}<div class="divider"></div><input class="field" id="flash-q" placeholder="Question"><input class="field" id="flash-a" placeholder="Answer" style="margin-top:6px"><button class="soft-btn" data-flash-add style="margin-top:7px">＋ Save flashcard</button></section></div>${schoolCalendarPanel()}`}
+function schoolCalendarPanel(){
+ const entries=[['2026-12-07','No lessons','School bridge day · Consiglio d’Istituto'],['2026-12-23','Early finish','Lectio brevis · lessons finish at 11:00 (day course)'],['2026-12-24','Christmas break begins','No lessons · through 6 January'],['2027-01-06','Epiphany','Public holiday'],['2027-01-07','Back to school','Lessons resume regularly'],['2027-03-23','Early finish','Lectio brevis · lessons finish at 11:00 (day course)'],['2027-03-24','No lessons','School bridge day · Consiglio d’Istituto'],['2027-03-25','Easter break begins','No lessons · through 30 March'],['2027-03-31','No lessons','School bridge day · Consiglio d’Istituto'],['2027-04-01','Back to school','Lessons resume regularly'],['2027-04-23','No lessons','School bridge day · Consiglio d’Istituto'],['2027-04-25','Liberation Day','Public holiday'],['2027-04-26','No lessons','School bridge day · Consiglio d’Istituto'],['2027-05-01','Labour Day','Public holiday'],['2027-06-02','Republic Day','Public holiday'],['2027-06-10','End of lessons','Regional school calendar']];
+ return `<section class="panel" style="margin-top:13px"><div class="panel-head"><div><h3>PAOLO DAGOMARI · SCHOOL CALENDAR</h3><div class="eyebrow" style="margin-top:4px">Your school circular, combined with the Tuscany regional dates</div></div><span class="pink serif">2026–27</span></div><div class="grid grid-2"><div>${entries.slice(0,8).map(([date,title,note])=>{const d=new Date(date+'T00:00:00');return `<div class="school-event"><div class="school-date"><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB',{month:'short'})}</small></div><div><b style="font-size:10px">${title}</b><div class="muted" style="font-size:9px">${note}</div></div></div>`}).join('')}</div><div>${entries.slice(8).map(([date,title,note])=>{const d=new Date(date+'T00:00:00');return `<div class="school-event"><div class="school-date"><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB',{month:'short'})}</small></div><div><b style="font-size:10px">${title}</b><div class="muted" style="font-size:9px">${note}</div></div></div>`}).join('')}</div></div></section>`;
+}
+const weeklyPlan=[
+ ['Monday',[['16:00–19:00','Illustration','From about 11 January','pink'],['19:30','Shower + reset','After illustration; dinner and a proper pause afterwards.','lav'],['20:30–21:15','Economia Aziendale','Redo today’s exercises without notes','blue']]],
+ ['Tuesday',[['15:30–16:15','Economia Aziendale','Review entries and formulas','blue'],['16:25–17:10','Diritto / Ec. Politica','Summarise a topic, then say it aloud','lav'],['17:20–18:05','Francese','10 new words + read a short text','pink'],['18:15–19:00','Inglese','Reading + 5 new words','gold']]],
+ ['Wednesday',[['15:30–17:30','Cambridge','Extra course','pink'],['18:30–19:15','Matematica','Solve 4 problems, then check','mint']]],
+ ['Thursday',[['16:30–17:15','Italiano / Storia','Make a timeline or concept map','peach'],['17:25–18:10','Economia Aziendale','Prepare Friday’s lesson','blue'],['18:20–19:05','Francese','Grammar drill + say it aloud','pink']]],
+ ['Friday',[['15:30–16:15','Diritto / Ec. Politica','Quiz yourself with flashcards','lav'],['16:25–17:10','Matematica','Retry the problems you got wrong','mint'],['17:20–18:05','Italiano / Storia','Answer 2 open questions in writing','peach'],['18:15–19:00','Inglese','Speak for 3 minutes on a topic','gold']]],
+ ['Saturday',[['10:00–11:30','Economia Aziendale','Seconda prova practice','blue'],['11:40–12:25','Italiano / Storia','Prima prova: outline + write a part','peach'],['12:35–13:20','Diritto / Ec. Politica','Link a topic to another subject, aloud','lav']]],
+ ['Sunday',[['','Rest day','Sunday off. Rest, read for pleasure and recharge.','mint']]]
+];
+function studyPlanPage(){const cols=weeklyPlan.map(([day,items])=>`<div class="schedule-day"><h4>${day}</h4>${items.map(([time,name,desc,color])=>`<div class="schedule-item ${color}"><span class="time">${time||'REST'}</span><strong>${name}</strong><small>${desc}</small></div>`).join('')}</div>`).join('');return `${head('A realistic rhythm','My weekly <em>study plan</em>','Maturità 2027 · 10-minute breaks · Sunday off')}<div class="grid grid-3" style="margin-bottom:13px">${stat('8 h','Economia Aziendale','5 sessions','var(--blue)')}${stat('6 h','Italiano / Storia','3 sessions','var(--peach)')}${stat('6 h','Diritto / Ec. Politica','3 sessions','var(--lav)')}${stat('3 h','Matematica','2 sessions','var(--mint)')}${stat('3 h','Inglese','2 sessions','var(--gold)')}${stat('3 h','Francese','2 sessions','var(--pink)')}</div><section class="panel"><div class="weekly-schedule">${cols}</div><div class="shower-strip"><div><div class="eyebrow">Daily evening reminder</div><b>19:30 · Shower time</b><div class="muted" style="font-size:10px">On Monday, illustration ends at 19:00, leaving a 30-minute transition. Shower at 19:30, then dinner/rest before the 20:30 study session.</div></div><button class="soft-btn" data-shower-notify>Enable reminder</button></div></section>`}
+function plansPage(){const monday=new Date(weekStart()+'T00:00:00'),names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];return `${head('Plan your week','The <em>weekly planner</em>','A clear overview of your tasks, unpaid rata reminders, study blocks and breathing room.',`<button class="soft-btn" data-page="timetable">School timetable →</button>`)}<div class="grid grid-2" style="margin-bottom:13px"><section class="panel"><h3>THIS WEEK’S TOP THREE</h3>${[0,1,2].map(i=>`<input class="field" data-top3="${i}" placeholder="Priority ${i+1}" value="${esc((S.top3[weekStart()]||{})[i]||'')}" style="margin-top:8px">`).join('')}</section><section class="panel"><h3>WEEKLY REFLECTION</h3><textarea class="field" data-week-note placeholder="What would make this week feel good and balanced?" style="margin-top:8px">${esc(S.weekNotes[weekStart()]||'')}</textarea></section></div><div class="weekly-planner-grid">${names.map((name,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);const k=todayKey(d),tasks=['Morning','Afternoon','Evening'].flatMap(part=>getTasks(k,part).map((t,j)=>({part,t,j})));return `<section class="panel week-plan-day"><div class="panel-head"><div><h3>${name}</h3><div class="eyebrow">${dateLabel(d,{month:'short',day:'numeric'})}</div></div><button class="primary-btn" data-week-add="${k}">＋ Add</button></div>${tasks.map(({part,t,j})=>`<label class="week-task ${t.done?'done':''}">${check(t.done,`data-task-check="${part}" data-task-day="${k}" data-index="${j}"`)}<span>${esc(t.text)}<small>${part}</small></span></label>`).join('')||'<p class="muted" style="font-size:10px">Nothing planned yet. Keep some space open.</p>'}</section>`}).join('')}</div>${studyPlanPage()}`}
+const schoolTimetable=[['8:00',['Economia Aziendale','Diritto / Economia Politica','Francese','Religione / Alternativa','Economia Aziendale']],['9:00',['Economia Aziendale','Diritto / Economia Politica','Inglese','Economia Aziendale','Economia Aziendale']],['10:00',['Italiano / Storia','Inglese','Matematica','Scienze Motorie e Sportive','Inglese']],['11:00',['Italiano / Storia','Francese','Italiano / Storia','Scienze Motorie e Sportive','Matematica']],['12:00',['Diritto / Economia Politica','Economia Aziendale','Italiano / Storia','Francese','Diritto / Economia Politica']],['13:00',['Matematica','Economia Aziendale','Economia Aziendale','Italiano / Storia','Diritto / Economia Politica']],['14:00',['—','—','Diritto / Economia Politica','Italiano / Storia','—']]];
+const teacherMap={'Economia Aziendale':'Contento M. · B03 Sede','Diritto / Economia Politica':'Caforio L. · B03 Sede','Francese':'Martini P. · B03 Sede','Inglese':'Limone M. · B03 Sede','Italiano / Storia':'Nati K. · B03 Sede','Matematica':'Evangelisti P. · B03 Sede','Scienze Motorie e Sportive':'Nacchia A. · Pal1–Pal2 rotazione','Religione / Alternativa':'Mastropasqua L. · B03 Sede'};
+function timetablePage(){const days=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì'];const colors={'Economia Aziendale':'blue','Diritto / Economia Politica':'lav','Francese':'pink','Inglese':'gold','Italiano / Storia':'peach','Matematica':'mint','Scienze Motorie e Sportive':'mint','Religione / Alternativa':'peach'};return `${head('IIS Paolo Dagomari · 5B AFM','My <em>school timetable</em>','5B AFM · Orario definitivo 2026/2027 · Docente coordinatore: Nacchia Alessandra')}<section class="panel"><div class="table-scroll"><table class="school-timetable"><thead><tr><th>Ora</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${schoolTimetable.map(([time,lessons],i)=>`<tr><th>${time}<small style="display:block;font-size:8px;font-weight:400;color:var(--muted)">${String(8+i).padStart(2,'0')}:00–${String(9+i).padStart(2,'0')}:00</small></th>${lessons.map(subject=>`<td>${subject==='—'?'<span class="muted">—</span>':`<div class="lesson ${colors[subject]||''}"><b>${subject}</b><small>${teacherMap[subject]}</small></div>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="timetable-foot"><b>5B AFM</b><span>Docente coordinatore · Nacchia Alessandra</span><span>Orario definitivo · 2026/2027</span></div></section><section class="panel" style="margin-top:13px"><h3>QUICK NOTES</h3><textarea class="field" data-school-notes placeholder="Room changes, homework reminders, things to remember…">${esc(S.schoolNotes||'')}</textarea></section>`}
+function readingPage(){
+ const books=S.books||[],sessions=S.readingSessions||[],finished=books.filter(b=>b.end).length;
+ const fmt=sec=>`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+ const cover=(b)=>b.cover?`https://covers.openlibrary.org/b/id/${Number(b.cover)}-M.jpg`:'';
+ const shelves=[['Currently reading',books.filter(b=>!b.end)],['Finished stories',books.filter(b=>b.end)]];
+ const shelfHtml=shelves.map(([label,arr])=>{const tierHtml=[0,1,2].map(tier=>{const items=arr.filter((b,i)=>(Number.isInteger(b.shelf)?b.shelf:i%3)===tier);return `<div class="bookshelf-row stackable-shelf" data-shelf-drop="${label==='Currently reading'?'active':'finished'}|${tier}">${items.length?items.map(b=>`<div class="shelf-book" draggable="true" data-book-index="${books.indexOf(b)}" title="${esc(b.title)}">${b.cover?`<img loading="lazy" src="${cover(b)}" alt="Cover of ${esc(b.title)}" onerror="this.style.display='none'">`:`<div class="shelf-fallback">${esc(b.title)}</div>`}<div class="shelf-meta">${esc(b.title)}</div></div>`).join(''):`<div class="shelf-empty">${tier===0?'Place your next story here':'Drag books here to arrange your shelves'}</div>`}</div>`}).join('');return `<div class="panel-head" style="margin:18px 0 6px"><h3>${label.toUpperCase()}</h3><span class="pink serif">${arr.length}</span></div><div class="bookshelf-scene"><div class="shelf-vine vine-left">🌿</div><div class="shelf-vine vine-right">🌿</div>${tierHtml}<div class="shelf-candle">✦</div></div>`}).join('');
+ const logs=sessions.slice().reverse().slice(0,12).map(x=>`<div class="task-row"><div class="task-copy"><b>${esc(x.book)}</b><div class="muted" style="font-size:9px">${esc(x.date)} · ${x.minutes} min</div></div><span class="pink serif">+${x.minutes}m</span></div>`).join('')||'<div class="empty">Your reading sessions will appear here.</div>';
+ const searchResults=bookSearchResults.length?`<div class="book-search-grid">${bookSearchResults.map((b,i)=>`<div class="book-search-result">${b.cover_i?`<img loading="lazy" src="https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg" alt="Book cover">`:`<div class="book-record-cover fallback" style="margin:0 auto 8px">✧</div>`}<b>${esc(b.title||'Untitled')}</b><small>${esc((b.author_name||[]).slice(0,2).join(', ')||'Author unknown')}${b.first_publish_year?' · '+b.first_publish_year:''}</small><button class="soft-btn" data-add-search-book="${i}">＋ Add to shelf</button></div>`).join('')}</div>`:'<div class="muted" style="font-size:10px;margin-top:10px">Search a title or author to find real book covers and editions.</div>';
+ return `${head('A little corner for stories','The reading <em>room</em>','A cosy library for the books you love, the stories you finish and the time you make to read.')}<div class="reading-hero"><div class="eyebrow">Your reading ritual</div><h2 class="serif" style="font-size:27px;font-weight:500;margin:5px 0">Just one more chapter.</h2><p class="muted" style="font-size:10px">Pick a book, set your timer and disappear into a story for a little while.</p><div style="max-width:360px;margin:12px auto 0"><label class="eyebrow" for="reading-book-select">I'M READING</label><select class="field" id="reading-book-select" style="width:100%;margin-top:5px"><option value="">Choose from my bookshelf</option>${books.filter(b=>!b.end).map(b=>`<option value="${esc(b.title)}">${esc(b.title)}</option>`).join('')}</select></div><div class="reading-clock" id="reading-clock">${fmt(readingTimer.left)}</div><div class="reading-progress" style="--read-p:${100-readingTimer.left/readingTimer.total*100}%"><span id="reading-bar"></span></div><div class="input-row" style="justify-content:center;flex-wrap:wrap"><button class="chip" data-read-min="15">15 min</button><button class="chip" data-read-min="20">20 min</button><button class="chip" data-read-min="30">30 min</button><button class="chip" data-read-min="45">45 min</button><button class="primary-btn" data-read-toggle>${readingTimer.running?'Pause reading':'Start reading'}</button><button class="soft-btn" data-read-reset>↻ Reset</button></div></div><div class="grid grid-2" style="margin-bottom:13px">${stat(books.length,'Books on your shelf','Every story has a place','var(--lav)')}${stat(finished,'Books finished','A little reading history','var(--mint)')}</div><section class="panel"><div class="panel-head"><div><h3>YOUR LITTLE LIBRARY</h3><div class="eyebrow" style="margin-top:4px">Three tiers · drag books between shelves to arrange your library</div></div><span class="pink serif">${books.length} books</span></div>${shelfHtml}</section><section class="panel" style="margin-top:13px"><div class="panel-head"><div><h3>FIND YOUR NEXT BOOK</h3></div><span class="muted" style="font-size:9px">Open Library</span></div><div class="input-row"><input class="field" id="book-search" placeholder="Search by book title or author…"><button class="primary-btn" data-search-books>Search</button></div><div id="book-search-results">${searchResults}</div><div class="divider"></div><div class="grid grid-2"><input class="field" id="book-title" placeholder="Book title"><input class="field" id="book-author" placeholder="Author"></div><div class="input-row" style="margin-top:8px"><label class="muted" style="font-size:9px;flex:1">Started reading on</label><input class="field" id="book-start" type="date" value="${todayKey()}"></div><button class="soft-btn" data-book-add style="margin-top:8px">＋ Add manually</button></section><div class="grid grid-2" style="margin-top:13px"><section class="panel"><div class="panel-head"><h3>READING JOURNEY</h3><span class="pink serif">${sessions.reduce((a,x)=>a+x.minutes,0)} min</span></div>${logs}<div class="divider"></div><input class="field" id="manual-read-book" placeholder="Book title"><div class="input-row" style="margin-top:7px"><input class="field" id="manual-read-date" type="date" value="${todayKey()}"><input class="field" id="manual-read-min" type="number" min="1" max="600" placeholder="Minutes"></div><button class="soft-btn" data-read-log style="margin-top:8px">Save session</button></section><section class="panel"><div class="panel-head"><h3>BOOK DETAILS</h3></div>${books.map((b,i)=>`<div class="book-record">${b.cover?`<img class="book-record-cover" loading="lazy" src="${cover(b)}" alt="Cover of ${esc(b.title)}">`:`<div class="book-record-cover fallback">✧</div>`}<div style="flex:1;min-width:0"><b>${esc(b.title)}</b><div class="muted" style="font-size:9px">${esc(b.author||'')}</div><div class="muted" style="font-size:9px;margin:5px 0">Started: ${esc(b.start||'—')}<br>${b.end?'Finished: '+esc(b.end):'Still reading'}</div><div class="input-row"><select class="book-shelf-select" data-book-shelf="${i}"><option value="0" ${b.shelf===0?'selected':''}>Shelf 1</option><option value="1" ${b.shelf===1?'selected':''}>Shelf 2</option><option value="2" ${b.shelf===2?'selected':''}>Shelf 3</option></select><button class="mini-btn" data-book-finish="${i}">${b.end?'Edit finish date':'Mark finished'}</button><button class="remove" data-book-delete="${i}">×</button></div></div></div>`).join('')||'<div class="empty">Add your first book to start your library.</div>'}</section></div>`;
+}
+async function searchBooks(){
+ const input=document.getElementById('book-search'),q=input?.value.trim();
+ if(!q)return toast('Type a book title or author to search.');
+ const box=document.getElementById('book-search-results');if(box)box.innerHTML='<div class="muted" style="padding:14px">Looking through the library…</div>';
+ try{
+  const url='https://openlibrary.org/search.json?q='+encodeURIComponent(q)+'&limit=12&fields=key,title,author_name,first_publish_year,cover_i';
+  const res=await fetch(url);if(!res.ok)throw new Error('Search unavailable');
+  const data=await res.json();bookSearchResults=(data.docs||[]).slice(0,12);
+  if(!box)return;
+  box.innerHTML=bookSearchResults.length?`<div class="book-search-grid">${bookSearchResults.map((b,i)=>`<div class="book-search-result">${b.cover_i?`<img loading="lazy" src="https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg" alt="Book cover">`:`<div class="book-record-cover fallback" style="margin:0 auto 8px">✧</div>`}<b>${esc(b.title||'Untitled')}</b><small>${esc((b.author_name||[]).slice(0,2).join(', ')||'Author unknown')}${b.first_publish_year?' · '+b.first_publish_year:''}</small><button class="soft-btn" data-add-search-book="${i}">＋ Add to shelf</button></div>`).join('')}</div>`:'<div class="empty">No matching books found.</div>';
+ }catch(e){if(box)box.innerHTML='<div class="empty">Book search is unavailable right now.</div>'}
+}
+function showerNotify(){
+ if(!('Notification' in window))return toast('Notifications are not supported in this browser.');
+ if(Notification.permission==='granted')return toast('Shower reminder enabled for 19:30 while this planner is open.');
+ Notification.requestPermission().then(x=>toast(x==='granted'?'Shower reminder enabled.':'Notifications were not enabled.'));
+}
+let lastShowerNotice='';
+function checkShowerReminder(){const d=new Date(),key=todayKey();if(d.getHours()===19&&d.getMinutes()===30&&lastShowerNotice!==key){lastShowerNotice=key;if('Notification'in window&&Notification.permission==='granted')new Notification('A gentle reminder',{body:'It’s 19:30 — time for your shower and evening reset.'});else toast('It’s 19:30 — time for your shower and evening reset.');}}
+
+/* ===== TRAVEL STUDIO: MIGRATION, AMORTIZATION, SYNC & BUDGET ===== */
+function migrateTrip(t){
+ if(!t||typeof t!=='object')return {destination:'Trip',country:'',start:'',end:'',budget:0,spent:0,done:false,notes:'',itinerary:[],expenses:[]};
+ if(!Array.isArray(t.expenses)){
+  t.expenses=[];
+  const oldSpent=Number(t.spent||0);
+  if(oldSpent>0){
+   t.expenses.push({id:'exp_mig_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),name:'Previous expenses',category:'Other',amount:oldSpent,principal:oldSpent,date:t.start||todayKey(),provider:'none',isRata:false,syncToMoney:true,installments:[]});
+  }
+ }
+ t.expenses=t.expenses.map(exp=>{
+  const principal=Number(exp.principal??exp.amount??0);
+  const provider=exp.provider||(exp.isRata?'paypal':'none');
+  const syncToMoney=exp.syncToMoney!==false;
+  const installments=Array.isArray(exp.installments)?exp.installments.map((r,idx)=>({
+   number:r.number??(idx+1),
+   dueDate:r.dueDate||addMonthsISO(exp.date||todayKey(),idx),
+   principal:Number(r.principal??r.amount??0),
+   interest:Number(r.interest??0),
+   fee:Number(r.fee??0),
+   amount:Number(r.amount??0),
+   paid:!!r.paid
+  })):[];
+  const totalInterest=Number(exp.totalInterest??installments.reduce((a,r)=>a+Number(r.interest||0),0));
+  const totalFees=Number(exp.totalFees??installments.reduce((a,r)=>a+Number(r.fee||0),0));
+  const totalWithInterest=Number(exp.totalWithInterest??(installments.length?installments.reduce((a,r)=>a+Number(r.amount||0),0):exp.amount??principal));
+  return {...exp,principal,provider,syncToMoney,totalInterest,totalFees,totalWithInterest,amount:totalWithInterest,installments};
+ });
+ return t;
+}
+
+function calcRataSchedule(amount,count,aprPct=0,monthlyFee=0,startDate=todayKey()){
+ const n=[3,6,12,24].includes(Number(count))?Number(count):3;
+ const principal=Math.max(0,Number(amount||0));
+ const apr=Math.max(0,Number(aprPct||0));
+ const fee=Math.max(0,Number(monthlyFee||0));
+ const r=(apr/100)/12;
+
+ let baseInstallment=principal/n;
+ if(r>0 && principal>0){
+  baseInstallment=(principal*r)/(1-Math.pow(1+r,-n));
+ }
+
+ let balance=principal;
+ let totalInterest=0;
+ const installments=[];
+ for(let i=0;i<n;i++){
+  const interestPart=r>0?balance*r:0;
+  let principalPart=baseInstallment-interestPart;
+  if(i===n-1 || principalPart>balance)principalPart=balance;
+  balance=Math.max(0,balance-principalPart);
+  totalInterest+=interestPart;
+  const dueDate=addMonthsISO(startDate,i);
+  const rawTotal=principalPart+interestPart+fee;
+  installments.push({
+   number:i+1,
+   dueDate,
+   principal:Number(principalPart.toFixed(2)),
+   interest:Number(interestPart.toFixed(2)),
+   fee:Number(fee.toFixed(2)),
+   amount:Number(rawTotal.toFixed(2)),
+   paid:false
+  });
+ }
+
+ const totalFees=Number((fee*n).toFixed(2));
+ const totalInterestRounded=Number(totalInterest.toFixed(2));
+ const totalPayable=Number((principal+totalInterestRounded+totalFees).toFixed(2));
+
+ if(installments.length){
+  const sumExceptLast=installments.slice(0,-1).reduce((a,x)=>a+x.amount,0);
+  installments[installments.length-1].amount=Math.max(0,Number((totalPayable-sumExceptLast).toFixed(2)));
+ }
+
+ return {
+  count:n,
+  aprPct:Number(apr.toFixed(2)),
+  monthlyFee:Number(fee.toFixed(2)),
+  principal:Number(principal.toFixed(2)),
+  totalInterest:totalInterestRounded,
+  totalFees,
+  totalPayable,
+  monthlyPayment:installments.length?installments[0].amount:0,
+  installments
+ };
+}
+
+function calcTripStats(t){
+ migrateTrip(t);
+ const budget=Number(t.budget||0);
+ let totalPrincipal=0,paidTotal=0,committedTotal=0,totalInterest=0,totalFees=0,hasRata=false,unpaidRataCount=0;
+ (t.expenses||[]).forEach(exp=>{
+  const principal=Number(exp.principal??exp.amount??0);
+  const amt=Number(exp.totalWithInterest??exp.amount??principal);
+  totalPrincipal+=principal;
+  committedTotal+=amt;
+  if(exp.isRata && Array.isArray(exp.installments) && exp.installments.length){
+   hasRata=true;
+   totalInterest+=Number(exp.totalInterest||0);
+   totalFees+=Number(exp.totalFees||0);
+   exp.installments.forEach(r=>{
+    if(r.paid)paidTotal+=Number(r.amount||0);
+    else unpaidRataCount++;
+   });
+  }else{
+   paidTotal+=amt;
+  }
+ });
+ totalPrincipal=Number(totalPrincipal.toFixed(2));
+ paidTotal=Number(paidTotal.toFixed(2));
+ committedTotal=Number(committedTotal.toFixed(2));
+ totalInterest=Number(totalInterest.toFixed(2));
+ totalFees=Number(totalFees.toFixed(2));
+ const interestAndFees=Number((totalInterest+totalFees).toFixed(2));
+ t.spent=paidTotal;
+ const diff=Number((budget-paidTotal).toFixed(2));
+ const isOver=paidTotal>budget && (budget>0 || paidTotal>0);
+ const overBy=isOver?Number((paidTotal-budget).toFixed(2)):0;
+ const remaining=diff>=0?diff:0;
+ const pctUsed=budget>0?Math.round((paidTotal/budget)*100):(paidTotal>0?100:0);
+ const unpaidRataTotal=Number(Math.max(0,committedTotal-paidTotal).toFixed(2));
+ return {budget,totalPrincipal,interestAndFees,totalInterest,totalFees,paidTotal,committedTotal,remaining,overBy,isOver,pctUsed,hasRata,unpaidRataCount,unpaidRataTotal};
+}
+
+function syncTripToMoneyAndPlans(trip,{pushUnpaidToTasks=true}={}){
+ if(!trip)return;
+ migrateTrip(trip);
+ const tag=`[Trip: ${trip.destination}]`;
+ S.expenses=(S.expenses||[]).filter(e=>e.tripTag!==tag);
+ Object.keys(S.moneyMonths||{}).forEach(ym=>{
+  const mm=ensureMoneyMonth(ym);
+  mm.expenses.standard=mm.expenses.standard.filter(e=>e.tripTag!==tag);
+  mm.expenses.paypal=mm.expenses.paypal.filter(e=>e.tripTag!==tag);
+  mm.expenses.scalapay=mm.expenses.scalapay.filter(e=>e.tripTag!==tag);
+ });
+ const calPrefix=`rata_${trip.destination}_`;
+ S.calendarEvents=(S.calendarEvents||[]).filter(ev=>!String(ev.id||'').startsWith(calPrefix));
+
+ (trip.expenses||[]).forEach(exp=>{
+  if(exp.syncToMoney===false)return;
+  const prov=exp.provider||'none';
+  const provLabel=prov==='paypal'?'PayPal':prov==='scalapay'?'Scalapay':'';
+  if(exp.isRata && Array.isArray(exp.installments) && exp.installments.length){
+   const n=exp.installments.length;
+   exp.installments.forEach(item=>{
+    if(item.paid){
+     const due=item.dueDate||exp.date||todayKey();
+     const rec={
+      id:'trip_'+exp.id+'_'+item.number,
+      name:`${exp.name||'Trip expense'} (rata ${item.number}/${n}${provLabel?' · '+provLabel:''})`,
+      category:exp.category||'Travel',
+      amount:Number(item.amount||0),
+      type:'out',
+      date:due,
+      tripTag:tag
+     };
+     S.expenses.push(rec);
+     const mm=ensureMoneyMonth(due.slice(0,7));
+     (prov==='paypal'?mm.expenses.paypal:mm.expenses.standard).push(rec);
+    }else if(pushUnpaidToTasks){
+     const day=item.dueDate||todayKey();
+     const tasks=getTasks(day,'Afternoon');
+     const label=`Pay ${exp.name||'trip expense'} rata ${item.number}/${n} (${fmtEuro(item.amount)}) ${tag}`;
+     if(!tasks.some(t=>t.text===label))tasks.push({text:label,done:false,time:''});
+     const calId=`${calPrefix}${exp.id}_${item.number}`;
+     if(!S.calendarEvents.some(ev=>ev.id===calId)){
+      S.calendarEvents.push({
+       id:calId,
+       title:`Rata ${item.number}/${n}: ${exp.name||'Trip'} (${fmtEuro(item.amount)})`,
+       date:day,
+       kind:'reminder',
+       detail:`${provLabel||'Installment'} · ${trip.destination}`
+      });
+     }
+    }
+   });
+  }else{
+   const due=exp.date||todayKey();
+   const rec={
+    id:'trip_'+exp.id,
+    name:`${exp.name||'Trip expense'}${provLabel?' · '+provLabel:''}`,
+    category:exp.category||'Travel',
+    amount:Number(exp.totalWithInterest??exp.amount??0),
+    type:'out',
+    date:due,
+    tripTag:tag
+   };
+   S.expenses.push(rec);
+   const mm=ensureMoneyMonth(due.slice(0,7));
+   (prov==='paypal'?mm.expenses.paypal:mm.expenses.standard).push(rec);
+  }
+ });
+
+ Object.keys(S.tasks||{}).forEach(day=>{
+  const parts=S.tasks[day];
+  if(!parts||!Array.isArray(parts.Afternoon))return;
+  parts.Afternoon=parts.Afternoon.filter(t=>{
+   if(!String(t.text||'').includes(tag))return true;
+   return (trip.expenses||[]).some(exp=>{
+    if(exp.syncToMoney===false||!exp.isRata)return false;
+    const n=(exp.installments||[]).length;
+    return (exp.installments||[]).some(item=>!item.paid && t.text.includes(`Pay ${exp.name||'trip expense'} rata ${item.number}/${n}`));
+   });
+  });
+ });
+ save();
+}
+
+function syncTripCalendarDates(trip){
+ if(!trip)return;
+ const baseId=`trip_dates_${trip.destination}`;
+ S.calendarEvents=(S.calendarEvents||[]).filter(ev=>!String(ev.id||'').startsWith(baseId));
+ if(trip.start)S.calendarEvents.push({id:`${baseId}_start`,title:'Trip: '+trip.destination,date:trip.start,kind:'personal',detail:'Departure'});
+ if(trip.end && trip.end!==trip.start)S.calendarEvents.push({id:`${baseId}_end`,title:'Return from '+trip.destination,date:trip.end,kind:'personal',detail:'Return'});
+}
+
+function openTripDialog(tripIndex,focusExpense=false){
+ const trips=S.trips||[];
+ if(!trips[tripIndex])return;
+ activeTripIndex=tripIndex;
+ editingExpenseId=null;
+ let dlg=document.getElementById('trip-editor-dialog');
+ if(dlg)dlg.remove();
+ dlg=document.createElement('dialog');
+ dlg.id='trip-editor-dialog';
+ dlg.className='trip-dialog';
+ document.body.appendChild(dlg);
+ renderTripDialogContent(focusExpense);
+ dlg.showModal();
+ dlg.addEventListener('close',()=>{activeTripIndex=null;editingExpenseId=null;dlg.remove();},{once:true});
+}
+
+function renderTripDialogContent(focusExpense=false){
+ const dlg=document.getElementById('trip-editor-dialog');
+ if(!dlg || activeTripIndex===null || !S.trips[activeTripIndex])return;
+ const t=migrateTrip(S.trips[activeTripIndex]);
+ const st=calcTripStats(t);
+ const barWidth=Math.min(100,Math.max(0,st.pctUsed));
+ const editExp=editingExpenseId?(t.expenses||[]).find(e=>e.id===editingExpenseId):null;
+ const isRataChecked=editExp?!!editExp.isRata:false;
+ const providerVal=editExp?.provider||(isRataChecked?'paypal':'none');
+ const rawCount=editExp&&editExp.installments?.length?editExp.installments.length:3;
+ const rataCountVal=[3,6,12,24].includes(rawCount)?rawCount:3;
+ const presetMap=RATA_PRESETS[providerVal==='scalapay'?'scalapay':'paypal'];
+ const rataRateVal=editExp&&editExp.isRata?Number(editExp.aprPct??editExp.interestRate??presetMap[rataCountVal]??0):(presetMap[rataCountVal]??0);
+ const rataFeeVal=editExp&&editExp.isRata?Number(editExp.monthlyFee??presetMap.feeMonthly??0):(presetMap.feeMonthly??0);
+ const rataPaidVal=editExp&&editExp.installments?.length?editExp.installments.filter(r=>r.paid).length:0;
+ const rataStartVal=editExp&&editExp.installments?.[0]?.dueDate?editExp.installments[0].dueDate:(editExp?.date||todayKey());
+ const syncChecked=editExp?(editExp.syncToMoney!==false):true;
+
+ const expensesHtml=(t.expenses||[]).length?(t.expenses||[]).map(exp=>{
+  const totalAmt=Number(exp.totalWithInterest??exp.amount??0);
+  const origAmt=Number(exp.principal??exp.amount??0);
+  const intFeeAmt=Number(((exp.totalInterest||0)+(exp.totalFees||0)).toFixed(2));
+  const prov=exp.provider||'none';
+  const provText=prov==='paypal'?'PayPal':prov==='scalapay'?'Scalapay':'Cash / Card';
+  const paidForExp=exp.isRata&&Array.isArray(exp.installments)?exp.installments.filter(r=>r.paid).reduce((a,r)=>a+Number(r.amount||0),0):totalAmt;
+  const paidCount=exp.isRata&&Array.isArray(exp.installments)?exp.installments.filter(r=>r.paid).length:0;
+  const totalCount=exp.isRata&&Array.isArray(exp.installments)?exp.installments.length:0;
+  const rataHtml=exp.isRata&&Array.isArray(exp.installments)?`<div class="rata-schedule">${exp.installments.map((r,ri)=>`<div class="rata-row ${r.paid?'paid':''}"><label>${check(!!r.paid,`data-trip-rata-toggle="${esc(exp.id)}" data-rata-index="${ri}"`)}<span><b>Rata ${r.number}/${totalCount}</b> · due ${esc(r.dueDate||'—')}</span></label><span class="rata-amt">${fmtEuro(r.amount)} ${r.paid?'✓':''}</span></div>`).join('')}</div>`:'';
+  return `<div class="expense-card"><div class="expense-card-top"><div class="expense-card-left"><b>${esc(exp.name)}</b><div class="expense-meta"><span class="cat-badge">${esc(exp.category||'Other')}</span><span class="provider-chip">${esc(provText)}</span><span>${esc(exp.date||'—')}</span>${exp.syncToMoney===false?'<span class="muted">Not synced</span>':'<span class="ok-badge">Synced</span>'}${exp.isRata?`<span class="rata-chip">${totalCount} rata · ${paidCount}/${totalCount} paid</span>`:''}${exp.isRata&&intFeeAmt>0?`<span class="interest-badge">${totalCount} rata · +${fmtEuro(intFeeAmt)} int/fees</span>`:''}</div></div><div class="expense-card-right"><div class="amt">${fmtEuro(totalAmt)}</div>${exp.isRata?`<small>${intFeeAmt>0?`Principal ${fmtEuro(origAmt)} · `:''}${fmtEuro(paidForExp)} paid</small>`:'<small>One-time</small>'}<div class="expense-actions"><button type="button" class="mini-btn" data-trip-exp-edit="${esc(exp.id)}">Edit</button><button type="button" class="remove" data-trip-exp-del="${esc(exp.id)}" title="Delete expense">×</button></div></div></div>${rataHtml}</div>`;
+ }).join(''):'<div class="empty">No expenses logged yet. Add your first expense below.</div>';
+
+ dlg.innerHTML=`
+  <div class="trip-dialog-head">
+   <div><div class="eyebrow">TRIP DETAIL &amp; BUDGET EDITOR</div><h2>${esc(t.destination)}</h2></div>
+   <button type="button" class="icon-btn" id="trip-dlg-close" aria-label="Close">×</button>
+  </div>
+  <div class="trip-dialog-body">
+   <div>
+    <div class="trip-summary-grid">
+     <div class="trip-sum-card"><div class="eyebrow">TRIP BUDGET</div><div class="val">${fmtEuro(st.budget)}</div><small>Principal ${fmtEuro(st.totalPrincipal)}</small></div>
+     <div class="trip-sum-card"><div class="eyebrow">PAID TO DATE</div><div class="val pink">${fmtEuro(st.paidTotal)}</div><small>${st.hasRata?`Committed: ${fmtEuro(st.committedTotal)}`:'All paid expenses'}</small></div>
+     <div class="trip-sum-card"><div class="eyebrow">${st.isOver?'OVER BUDGET':'REMAINING'}</div><div class="val ${st.isOver?'danger':'mint'}">${st.isOver?fmtEuro(st.overBy):fmtEuro(st.remaining)}</div><small>${st.isOver?'Over budget by this amount':'Available to spend'}</small></div>
+     <div class="trip-sum-card"><div class="eyebrow">BUDGET USED</div><div class="val ${st.isOver?'danger':'pink'}">${st.pctUsed}%</div><small>${st.interestAndFees>0?`+${fmtEuro(st.interestAndFees)} int/fees`:'No interest/fees'}</small></div>
+    </div>
+    <div class="travel-progress ${st.isOver?'over':''}" style="margin-top:10px;height:9px"><span style="width:${barWidth}%"></span></div>
+    ${st.isOver?`<div style="margin-top:7px"><span class="over-badge">⚠ Over budget by ${fmtEuro(st.overBy)} (${st.pctUsed}% used)</span></div>`:''}
+   </div>
+
+   <form class="panel" id="trip-meta-form" style="padding:15px">
+    <div class="panel-head"><h3>TRIP DETAILS &amp; BUDGET</h3><button type="button" class="mini-btn" id="trip-sync-now">Sync Money &amp; Plans</button></div>
+    <div class="grid grid-2">
+     <div><label class="eyebrow">DESTINATION</label><input class="field" id="trip-dest" required value="${esc(t.destination||'')}" style="margin-top:4px"></div>
+     <div><label class="eyebrow">COUNTRY</label><input class="field" id="trip-country" value="${esc(t.country||'')}" style="margin-top:4px"></div>
+     <div><label class="eyebrow">DEPARTURE DATE</label><input class="field" type="date" id="trip-start" value="${esc(t.start||'')}" style="margin-top:4px"></div>
+     <div><label class="eyebrow">RETURN DATE</label><input class="field" type="date" id="trip-end" value="${esc(t.end||'')}" style="margin-top:4px"></div>
+    </div>
+    <div style="margin-top:10px"><label class="eyebrow">TRIP BUDGET (€)</label><input class="field" type="number" step="0.01" min="0" id="trip-budget" value="${Number(t.budget||0)}" style="margin-top:4px"></div>
+    <div style="margin-top:10px"><label class="eyebrow">NOTES &amp; ITINERARY</label><textarea class="field" id="trip-notes" rows="3" style="margin-top:4px">${esc(t.notes||'')}</textarea></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="submit" class="primary-btn">Save trip details</button></div>
+   </form>
+
+   <section class="panel" style="padding:15px">
+    <div class="panel-head"><h3>${editExp?'EDIT EXPENSE':'ADD EXPENSE &amp; RATA'}</h3>${editExp?'<button type="button" class="mini-btn" id="exp-cancel-edit">Cancel edit</button>':''}</div>
+    <form id="trip-expense-form">
+     <div class="grid grid-2">
+      <div><label class="eyebrow">DESCRIPTION</label><input class="field" id="exp-name" required placeholder="Flight, hotel, train, dinner…" value="${esc(editExp?.name||'')}" style="margin-top:4px"></div>
+      <div><label class="eyebrow">CATEGORY</label><select class="field" id="exp-cat" style="margin-top:4px">${EXPENSE_CATEGORIES.map(c=>`<option value="${c}" ${(editExp?.category||'Other')===c?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div><label class="eyebrow">AMOUNT (€)</label><input class="field" type="number" step="0.01" min="0.01" id="exp-amount" required value="${editExp?Number(editExp.principal??editExp.amount??0):''}" style="margin-top:4px"></div>
+      <div><label class="eyebrow">DATE</label><input class="field" type="date" id="exp-date" value="${esc(editExp?.date||t.start||todayKey())}" style="margin-top:4px"></div>
+     </div>
+     <div class="rata-box">
+      <div class="grid grid-2" style="margin-bottom:8px">
+       <div><label class="eyebrow">PAYMENT PROVIDER</label><select class="field" id="exp-provider" style="margin-top:4px"><option value="none" ${providerVal==='none'?'selected':''}>Cash / Card (no rata)</option><option value="paypal" ${providerVal==='paypal'?'selected':''}>PayPal Rata</option><option value="scalapay" ${providerVal==='scalapay'?'selected':''}>Scalapay Rata</option></select></div>
+       <div style="display:flex;align-items:flex-end;padding-bottom:4px"><label class="rata-toggle-label"><input type="checkbox" class="check" id="exp-sync-money" ${syncChecked?'checked':''}><span>Sync to Money &amp; Plans</span></label></div>
+      </div>
+      <label class="rata-toggle-label"><input type="checkbox" class="check" id="exp-is-rata" ${isRataChecked?'checked':''}><span>Pay in rata (installments)</span></label>
+      <div id="exp-rata-fields" class="${isRataChecked?'':'hidden'}" style="margin-top:11px">
+       <div><label class="eyebrow">NUMBER OF RATA (MONTHS)</label><input type="hidden" id="exp-rata-count" value="${rataCountVal}"><div class="rata-count-pills">${[3,6,12,24].map(n=>`<button type="button" class="rata-pill-btn ${rataCountVal===n?'active':''}" data-rata-choice="${n}">${n} rata</button>`).join('')}</div></div>
+       <div class="grid grid-4" style="margin-top:10px">
+        <div><label class="eyebrow">TAN / APR (%)</label><input class="field" type="number" step="0.01" min="0" max="99.99" id="exp-rata-rate" value="${rataRateVal}"></div>
+        <div><label class="eyebrow">MONTHLY FEE (€)</label><input class="field" type="number" step="0.01" min="0" max="999" id="exp-rata-fee" value="${rataFeeVal}"></div>
+        <div><label class="eyebrow">FIRST DUE DATE</label><input class="field" type="date" id="exp-rata-start" value="${esc(rataStartVal)}"></div>
+        <div><label class="eyebrow">ALREADY PAID</label><input class="field" type="number" min="0" max="24" id="exp-rata-paid" value="${rataPaidVal}"></div>
+       </div>
+       <div class="rata-preview-box" id="exp-rata-preview"></div>
+      </div>
+     </div>
+     <div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="submit" class="primary-btn">${editExp?'Update expense':'＋ Add expense'}</button></div>
+    </form>
+   </section>
+
+   <section class="panel" style="padding:15px">
+    <div class="panel-head"><h3>EXPENSES (${(t.expenses||[]).length})</h3><span class="pink serif">${fmtEuro(st.paidTotal)} paid</span></div>
+    <div class="expense-list">${expensesHtml}</div>
+   </section>
+  </div>`;
+
+ dlg.querySelector('#trip-dlg-close').onclick=()=>dlg.close();
+ dlg.querySelector('#trip-sync-now').onclick=()=>{syncTripToMoneyAndPlans(t,{pushUnpaidToTasks:true});render();toast('Synced with Money & Plans.');};
+
+ dlg.querySelector('#trip-meta-form').onsubmit=(ev)=>{
+  ev.preventDefault();
+  t.destination=document.getElementById('trip-dest').value.trim()||t.destination;
+  t.country=document.getElementById('trip-country').value.trim();
+  t.start=document.getElementById('trip-start').value;
+  t.end=document.getElementById('trip-end').value;
+  t.budget=Math.max(0,Number(document.getElementById('trip-budget').value||0));
+  t.notes=document.getElementById('trip-notes').value;
+  syncTripCalendarDates(t);
+  calcTripStats(t);
+  syncTripToMoneyAndPlans(t,{pushUnpaidToTasks:true});
+  renderTripDialogContent();
+  render();
+  toast('Trip details saved.');
+ };
+
+ const providerEl=document.getElementById('exp-provider');
+ const isRataEl=document.getElementById('exp-is-rata');
+ const rataFields=document.getElementById('exp-rata-fields');
+ const rataCountEl=document.getElementById('exp-rata-count');
+ const rataRateEl=document.getElementById('exp-rata-rate');
+ const rataFeeEl=document.getElementById('exp-rata-fee');
+ const updateRataPreview=()=>{
+  const amt=Number(document.getElementById('exp-amount').value||0);
+  const cnt=Number(rataCountEl.value||3);
+  const rate=Number(rataRateEl.value||0);
+  const fee=Number(rataFeeEl.value||0);
+  const prov=providerEl.value==='scalapay'?'Scalapay':'PayPal';
+  const preview=document.getElementById('exp-rata-preview');
+  if(!preview)return;
+  const am=calcRataSchedule(amt,cnt,rate,fee,document.getElementById('exp-rata-start').value||todayKey());
+  const intFee=Number((am.totalInterest+am.totalFees).toFixed(2));
+  preview.innerHTML=`<div class="eyebrow">${prov.toUpperCase()} RATA PREVIEW</div><div class="rata-preview-row"><span>Principal:</span><strong>${fmtEuro(am.principal)}</strong></div><div class="rata-preview-row"><span>Interest &amp; Fees:</span><strong style="color:${intFee>0?'var(--gold)':'var(--mint)'}">+${fmtEuro(intFee)} (${am.aprPct}% APR${am.monthlyFee>0?' + '+fmtEuro(am.monthlyFee)+'/mo':''})</strong></div><div class="rata-preview-row total"><span>Total Payable:</span><span>${fmtEuro(am.totalPayable)}</span></div><div class="rata-preview-row"><span>Per Rata:</span><strong class="pink">${fmtEuro(am.monthlyPayment)} / month × ${am.count} rata</strong></div>`;
+ };
+
+ providerEl.onchange=()=>{
+  const p=providerEl.value;
+  if(p==='paypal'||p==='scalapay'){
+   isRataEl.checked=true;rataFields.classList.remove('hidden');
+   const cnt=Number(rataCountEl.value||3),preset=RATA_PRESETS[p];
+   rataRateEl.value=String(preset[cnt]??0);rataFeeEl.value=String(preset.feeMonthly??0);
+  }
+  updateRataPreview();
+ };
+ dlg.querySelectorAll('[data-rata-choice]').forEach(btn=>{
+  btn.onclick=()=>{
+   const n=Number(btn.dataset.rataChoice);
+   rataCountEl.value=String(n);
+   dlg.querySelectorAll('[data-rata-choice]').forEach(x=>x.classList.toggle('active',x===btn));
+   const p=providerEl.value==='scalapay'?'scalapay':'paypal';
+   rataRateEl.value=String(RATA_PRESETS[p][n]??0);
+   updateRataPreview();
+  };
+ });
+ isRataEl.onchange=()=>{rataFields.classList.toggle('hidden',!isRataEl.checked);updateRataPreview();};
+ ['exp-amount','exp-rata-rate','exp-rata-fee','exp-rata-start'].forEach(id=>{
+  const el=document.getElementById(id);if(el)el.addEventListener('input',updateRataPreview);
+ });
+ updateRataPreview();
+
+ const cancelEdit=document.getElementById('exp-cancel-edit');
+ if(cancelEdit)cancelEdit.onclick=()=>{editingExpenseId=null;renderTripDialogContent();};
+
+ document.getElementById('trip-expense-form').onsubmit=(ev)=>{
+  ev.preventDefault();
+  const name=document.getElementById('exp-name').value.trim();
+  const category=document.getElementById('exp-cat').value;
+  const principal=Number(document.getElementById('exp-amount').value);
+  const date=document.getElementById('exp-date').value||todayKey();
+  const provider=providerEl.value||'none';
+  const syncToMoney=document.getElementById('exp-sync-money').checked;
+  const isRata=document.getElementById('exp-is-rata').checked;
+  if(!name||!Number.isFinite(principal)||principal<=0)return toast('Please enter a valid description and amount.');
+
+  let installments=[],aprPct=0,monthlyFee=0,totalInterest=0,totalFees=0,totalWithInterest=Number(principal.toFixed(2));
+  if(isRata){
+   const count=Number(rataCountEl.value||3);
+   aprPct=Math.max(0,Number(rataRateEl.value||0));
+   monthlyFee=Math.max(0,Number(rataFeeEl.value||0));
+   const startDate=document.getElementById('exp-rata-start').value||date;
+   const paidCount=Math.max(0,Math.min(count,Math.floor(Number(document.getElementById('exp-rata-paid').value||0))));
+   const sched=calcRataSchedule(principal,count,aprPct,monthlyFee,startDate);
+   totalInterest=sched.totalInterest;totalFees=sched.totalFees;totalWithInterest=sched.totalPayable;
+   installments=sched.installments.map((item,idx)=>({...item,paid:idx<paidCount}));
+  }
+
+  const record={name,category,provider,syncToMoney,principal:Number(principal.toFixed(2)),amount:totalWithInterest,aprPct,interestRate:aprPct,monthlyFee,totalInterest,totalFees,totalWithInterest,date,isRata,installments};
+  t.expenses=t.expenses||[];
+  if(editingExpenseId){
+   const idx=t.expenses.findIndex(x=>x.id===editingExpenseId);
+   if(idx>-1)t.expenses[idx]={...t.expenses[idx],...record};
+   editingExpenseId=null;toast('Expense updated.');
+  }else{
+   t.expenses.push({id:'exp_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),...record});
+   toast('Expense added.');
+  }
+  calcTripStats(t);
+  syncTripToMoneyAndPlans(t,{pushUnpaidToTasks:true});
+  renderTripDialogContent();
+  render();
+ };
+
+ dlg.querySelectorAll('[data-trip-rata-toggle]').forEach(cb=>{
+  cb.onchange=()=>{
+   const exp=(t.expenses||[]).find(x=>x.id===cb.dataset.tripRataToggle);
+   const ri=Number(cb.dataset.rataIndex);
+   if(exp&&exp.installments&&exp.installments[ri]){
+    exp.installments[ri].paid=cb.checked;
+    calcTripStats(t);syncTripToMoneyAndPlans(t,{pushUnpaidToTasks:true});
+    renderTripDialogContent();render();
+   }
+  };
+ });
+ dlg.querySelectorAll('[data-trip-exp-edit]').forEach(btn=>{
+  btn.onclick=()=>{editingExpenseId=btn.dataset.tripExpEdit;renderTripDialogContent();document.getElementById('exp-name')?.scrollIntoView({behavior:'smooth',block:'center'});};
+ });
+ dlg.querySelectorAll('[data-trip-exp-del]').forEach(btn=>{
+  btn.onclick=()=>{
+   const id=btn.dataset.tripExpDel;
+   t.expenses=(t.expenses||[]).filter(x=>x.id!==id);
+   if(editingExpenseId===id)editingExpenseId=null;
+   calcTripStats(t);syncTripToMoneyAndPlans(t,{pushUnpaidToTasks:true});
+   renderTripDialogContent();render();toast('Expense removed.');
+  };
+ });
+
+ if(focusExpense)setTimeout(()=>document.getElementById('exp-name')?.focus(),50);
+}
+
+function travelPage(){
+ const trips=S.trips||[];
+ const statsArr=trips.map(t=>calcTripStats(t));
+ const totalSpent=statsArr.reduce((a,s)=>a+s.paidTotal,0);
+ const totalBudget=statsArr.reduce((a,s)=>a+s.budget,0);
+ const totalOver=statsArr.filter(s=>s.isOver).reduce((a,s)=>a+s.overBy,0);
+ const totalCommittedRata=statsArr.reduce((a,s)=>a+s.unpaidRataTotal,0);
+ const syncedCount=(S.expenses||[]).filter(e=>e.tripTag).length;
+
+ const tripCards=trips.map((t,i)=>{
+  const st=statsArr[i];
+  const barWidth=Math.min(100,Math.max(0,st.pctUsed));
+  return `<article class="travel-trip-card ${st.isOver?'over-budget':''}" data-trip-open="${i}">
+   <div class="travel-trip-art"><span class="travel-stamp">✈</span><span class="travel-trip-country">${esc(t.country||'A place to discover')}</span></div>
+   <div class="travel-trip-body">
+    <div class="input-row" style="justify-content:space-between"><h3>${esc(t.destination)}</h3><button class="remove" data-trip-delete="${i}" aria-label="Delete trip" title="Delete trip">×</button></div>
+    <div class="muted" style="font-size:9px">${esc(t.start||'Date not set')}${t.end?' — '+esc(t.end):''}</div>
+    <div class="travel-trip-meta"><span>Budget <strong>${fmtEuro(st.budget)}</strong></span><span>Paid <strong>${fmtEuro(st.paidTotal)}</strong></span></div>
+    <div class="travel-progress ${st.isOver?'over':''}"><span style="width:${barWidth}%"></span></div>
+    <div class="travel-budget-status"><span class="pct-pill ${st.isOver?'over':''}">${st.pctUsed}% used</span>${st.isOver?`<span class="over-badge">Over budget by ${fmtEuro(st.overBy)}</span>`:`<span class="ok-badge">${fmtEuro(st.remaining)} remaining</span>`}</div>
+    ${st.interestAndFees>0?`<div class="muted" style="font-size:8.5px;margin-top:4px">Principal ${fmtEuro(st.totalPrincipal)} · Interest &amp; fees +${fmtEuro(st.interestAndFees)}</div>`:''}
+    ${st.hasRata && st.unpaidRataTotal>0?`<div class="muted" style="font-size:8.5px;margin-top:2px">Committed w/ unpaid rata: ${fmtEuro(st.committedTotal)} (${st.unpaidRataCount} left)</div>`:''}
+    <div class="input-row" style="margin-top:11px;flex-wrap:wrap"><button class="soft-btn" data-trip-open="${i}">Open trip →</button><button class="mini-btn" data-trip-spend="${i}">＋ Expense</button><button class="mini-btn" data-trip-done="${i}">${t.done?'Upcoming':'Completed'}</button></div>
+   </div>
+  </article>`;
+ }).join('');
+
+ const packing=(S.travelPacking||[]).map((x,i)=>`<label class="travel-pack-item">${check(!!(S.travelPacked||{})[i],`data-travel-pack="${i}"`)}<span>${esc(x)}</span></label>`).join('');
+
+ return `${head('Collect moments, not just places','Travel <em>studio</em>','A home for your dream destinations, real trips, itineraries, budgets, rata payments and little memories.',`<button class="primary-btn" data-trip-add>＋ Plan a trip</button>`)}
+ <div class="sync-banner"><div><b>Money &amp; Plans Sync:</b> ${syncedCount} trip expense(s) linked to Money · ${fmtEuro(totalCommittedRata)} unpaid rata scheduled in Plans &amp; Calendar.</div><div class="input-row"><button class="mini-btn" data-trip-sync-all>Sync all trips</button><button class="mini-btn" data-page="money">Open Money →</button></div></div>
+ <div class="travel-hero"><div class="travel-hero-copy"><div class="eyebrow">YOUR NEXT CHAPTER IS OUT THERE</div><h2 class="serif">Somewhere new<br><em>is calling.</em></h2><p>Tap any trip to edit its budget, log expenses, set up PayPal or Scalapay rata installments, and sync straight to Money &amp; Plans.</p><button class="primary-btn" data-trip-add>Plan my next trip ↗</button></div><div class="travel-globe" aria-hidden="true">✈<span>✦</span><i>◌</i></div></div>
+ <div class="grid grid-3" style="margin:13px 0">${stat(trips.length,'Trips planned','Every journey starts somewhere','var(--lav)')}${stat(fmtEuro(totalBudget),'Total trip budgets','Across your saved trips','var(--gold)')}${stat(fmtEuro(totalSpent),'Travel spending',totalOver>0?`Over budget by ${fmtEuro(totalOver)}`:'Paid expenses & rata',totalOver>0?'var(--danger)':'var(--pink)')}</div>
+ <section class="panel"><div class="panel-head"><div><h3>MY JOURNEYS</h3><div class="eyebrow" style="margin-top:4px">Tap a trip card to open its full budget &amp; expense editor</div></div><button class="mini-link" data-trip-add>＋ Add destination</button></div>${tripCards?`<div class="travel-trip-grid">${tripCards}</div>`:'<div class="travel-empty"><span>✧</span><b>Your first adventure belongs here.</b><p>Add a destination to start building your travel collection.</p><button class="primary-btn" data-trip-add>＋ Create my first trip</button></div>'}</section>
+ <div class="grid grid-2" style="margin-top:13px"><section class="panel"><div class="panel-head"><div><h3>TRAVEL WISHLIST</h3></div><button class="mini-link" data-wish-add>＋ Add place</button></div>${(S.travelWishlist||[]).map((w,i)=>`<div class="task-row"><div class="task-copy"><b>${esc(w.place)}</b><div class="muted">${esc(w.note||'On my someday list')}</div></div><button class="mini-btn" data-wish-plan="${i}">Plan trip</button><button class="remove" data-wish-delete="${i}">×</button></div>`).join('')||'<div class="empty">Keep a list of places you would love to see.</div>'}</section><section class="panel"><div class="panel-head"><div><h3>PACKING CHECKLIST</h3></div><button class="mini-link" data-pack-add>＋ Add</button></div><div class="travel-packing">${packing}</div><button class="mini-btn" data-pack-reset style="margin-top:10px">Reset checklist</button></section></div>
+ <section class="panel" style="margin-top:13px"><div class="panel-head"><div><h3>TRAVEL NOTES &amp; DOCUMENTS</h3></div></div><div class="grid grid-2"><div><label class="eyebrow">DOCUMENTS TO CHECK</label>${['Passport validity','Entry / visa requirements for destination','Travel insurance','Accommodation confirmation','Transport tickets','Emergency contacts'].map((x,i)=>`<label class="travel-pack-item">${check(!!(S.travelDocs||{})[i],`data-travel-doc="${i}"`)}<span>${x}</span></label>`).join('')}</div><div><label class="eyebrow">GENERAL TRAVEL NOTES</label><textarea class="field" rows="7" data-travel-notes placeholder="Booking references, places to visit, useful information…">${esc(S.travelNotes||'')}</textarea></div></div></section>
+ <div class="travel-footnote">✦ Your trip dates and unpaid rata due dates sync automatically with Money, Weekly Plans, and the Monthly Calendar.</div>`;
+}
+
+function addTrip(){
+ const destination=askText('Where are you going?');if(!destination)return;
+ const country=askText('Country (optional)','')||'';
+ const start=askText('Departure date (YYYY-MM-DD)',todayKey())||'';
+ const end=askText('Return date (YYYY-MM-DD)',start)||'';
+ const budget=Number(askText('Trip budget in euros','500')||'0');
+ S.trips=S.trips||[];
+ const trip={destination,country,start,end,budget:Number.isFinite(budget)?budget:0,spent:0,done:false,notes:'',itinerary:[],expenses:[]};
+ S.trips.push(trip);
+ syncTripCalendarDates(trip);
+ save();render();
+ openTripDialog(S.trips.length-1,false);
+}
+
+/* ===== MONTHLY MONEY TRACKER & CHARTS ===== */
+function destroyMoneyCharts(){
+ if(moneyChartInstances.bar){moneyChartInstances.bar.destroy();moneyChartInstances.bar=null;}
+ if(moneyChartInstances.donut){moneyChartInstances.donut.destroy();moneyChartInstances.donut=null;}
+}
+
+function calcMoneySummary(ym=moneyMonthCursor){
+ const mm=ensureMoneyMonth(ym);
+ const bankIn=mm.income.bank.reduce((a,x)=>a+Number(x.amount||0),0);
+ const paypalIn=mm.income.paypal.reduce((a,x)=>a+Number(x.amount||0),0);
+ const salaryIn=[...mm.income.bank,...mm.income.paypal].filter(x=>x.category==='Salary').reduce((a,x)=>a+Number(x.amount||0),0);
+ const totalIn=Number((bankIn+paypalIn).toFixed(2));
+
+ const stdOut=mm.expenses.standard.reduce((a,x)=>a+Number(x.amount||0),0);
+ const paypalOut=mm.expenses.paypal.reduce((a,x)=>a+Number(x.amount||0),0);
+
+ let spMonthTotal=0,spMonthPaid=0,spMonthUnpaid=0,spAllUnpaid=0;
+ Object.entries(S.moneyMonths||{}).forEach(([k,mData])=>{
+  (mData?.expenses?.scalapay||[]).forEach(plan=>{
+   (plan.slices||[]).forEach(sl=>{
+    const amt=Number(sl.amount||0);
+    const dueYM=(sl.dueDate||plan.date||k).slice(0,7);
+    if(dueYM===ym){
+     spMonthTotal+=amt;
+     if(sl.paid)spMonthPaid+=amt;
+     else spMonthUnpaid+=amt;
+    }
+    if(!sl.paid && dueYM>=ym)spAllUnpaid+=amt;
+   });
+  });
+ });
+
+ const savedThisMonth=Number((S.savings||[]).reduce((sum,g)=>{
+  const hist=Array.isArray(g.history)?g.history:[];
+  return sum+hist.filter(h=>(h.date||'').slice(0,7)===ym).reduce((a,h)=>a+Number(h.amount||0),0);
+ },0).toFixed(2));
+ const rawOut=Number((stdOut+paypalOut+spMonthTotal).toFixed(2));
+ const totalOut=Number(Math.max(0,rawOut-savedThisMonth).toFixed(2));
+ const taxOut=[...mm.expenses.standard,...mm.expenses.paypal].filter(x=>['Taxes','Tax','Taxes & fees'].includes(x.category)).reduce((a,x)=>a+Number(x.amount||0),0);
+ const net=Number((totalIn-totalOut).toFixed(2));
+ return {bankIn,paypalIn,salaryIn,taxOut,totalIn,stdOut,paypalOut,spMonthTotal,spMonthPaid,spMonthUnpaid,spAllUnpaid,savedThisMonth,rawOut,totalOut,net};
+}
+
+function mountMoneyCharts(ym=moneyMonthCursor){
+ destroyMoneyCharts();
+ if(typeof Chart==='undefined')return;
+ const barEl=document.getElementById('money-bar-canvas');
+ const donutEl=document.getElementById('money-donut-canvas');
+ if(!barEl||!donutEl)return;
+ const st=calcMoneySummary(ym);
+ const cs=getComputedStyle(document.documentElement);
+ const textC=cs.getPropertyValue('--text').trim()||'#332833';
+ const mutedC=cs.getPropertyValue('--muted').trim()||'#776a75';
+ const lineC=cs.getPropertyValue('--line').trim()||'rgba(83,55,72,.13)';
+ const mintC=cs.getPropertyValue('--mint').trim()||'#83a991';
+ const lavC=cs.getPropertyValue('--lav').trim()||'#a997c8';
+ const peachC=cs.getPropertyValue('--peach').trim()||'#d99482';
+ const blueC=cs.getPropertyValue('--blue').trim()||'#8ba9ca';
+ const pinkC=cs.getPropertyValue('--pink').trim()||'#b66e89';
+
+ try{
+  moneyChartInstances.bar=new Chart(barEl.getContext('2d'),{
+   type:'bar',
+   data:{
+    labels:['Bank/Cash In','PayPal In','Salary In','Taxes','Standard Out','PayPal Out','Scalapay (mo)'],
+    datasets:[{label:'EUR (€)',data:[st.bankIn,st.paypalIn,st.salaryIn,st.taxOut,st.stdOut,st.paypalOut,st.spMonthTotal],backgroundColor:[mintC,lavC,'#d7c3ec','#e4c38e',peachC,blueC,pinkC],borderRadius:8,maxBarThickness:46}]
+   },
+   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:mutedC,font:{size:10}},grid:{display:false}},y:{ticks:{color:mutedC,font:{size:10},callback:v=>'€'+v},grid:{color:lineC}}}}
+  });
+  moneyChartInstances.donut=new Chart(donutEl.getContext('2d'),{
+   type:'doughnut',
+   data:{
+    labels:['Standard Out','PayPal Out','Scalapay (mo)'],
+    datasets:[{data:[st.stdOut,st.paypalOut,st.spMonthTotal],backgroundColor:[peachC,blueC,pinkC],borderWidth:0}]
+   },
+   options:{responsive:true,maintainAspectRatio:false,cutout:'64%',plugins:{legend:{position:'bottom',labels:{color:textC,boxWidth:10,font:{size:10}}}}}
+  });
+ }catch(e){
+  destroyMoneyCharts();
+ }
+}
+
+function removeMoneyItemById(id,preferredYM=moneyMonthCursor){
+ if(!id)return null;
+ const months=Object.keys(S.moneyMonths||{});
+ const ordered=[preferredYM,...months.filter(m=>m!==preferredYM)];
+ for(const ym of ordered){
+  const mm=S.moneyMonths?.[ym];
+  if(!mm)continue;
+  for(const bucket of ['bank','paypal']){
+   const arr=mm.income?.[bucket];
+   if(!Array.isArray(arr))continue;
+   const idx=arr.findIndex(x=>x&&x.id===id);
+   if(idx!==-1)return arr.splice(idx,1)[0];
+  }
+  for(const bucket of ['standard','paypal']){
+   const arr=mm.expenses?.[bucket];
+   if(!Array.isArray(arr))continue;
+   const idx=arr.findIndex(x=>x&&x.id===id);
+   if(idx!==-1)return arr.splice(idx,1)[0];
+  }
+  const sp=mm.expenses?.scalapay;
+  if(Array.isArray(sp)){
+   const idx=sp.findIndex(x=>x&&x.id===id);
+   if(idx!==-1)return sp.splice(idx,1)[0];
+  }
+ }
+ return null;
+}
+function moneyPage(){
+ const mm=ensureMoneyMonth(moneyMonthCursor);
+ const st=calcMoneySummary(moneyMonthCursor);
+ const maxBar=Math.max(1,st.totalIn,st.totalOut);
+
+ const plans=[];
+ Object.entries(S.moneyMonths||{}).forEach(([ym,mData])=>{
+  (mData?.expenses?.scalapay||[]).forEach((p,pi)=>{
+   const touchesMonth=(p.slices||[]).some(sl=>(sl.dueDate||p.date||ym).slice(0,7)===moneyMonthCursor);
+   if(ym===moneyMonthCursor||touchesMonth)plans.push({...p,_ym:ym,_index:pi});
+  });
+ });
+
+ const ledger=[
+  ...mm.income.bank.map((x,i)=>({...x,kind:'in',channel:'bank',bucket:'bank',index:i})),
+  ...mm.income.paypal.map((x,i)=>({...x,kind:'in',channel:'paypal',bucket:'paypal',index:i})),
+  ...mm.expenses.standard.map((x,i)=>({...x,kind:'out',channel:'bank',bucket:'standard',index:i})),
+  ...mm.expenses.paypal.map((x,i)=>({...x,kind:'out',channel:'paypal',bucket:'paypal',index:i})),
+  ...mm.expenses.scalapay.map((x,i)=>({...x,kind:'out',channel:'scalapay',bucket:'scalapay',index:i}))
+ ].filter(x=>moneyChannelFilter==='all'||x.channel===moneyChannelFilter).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+
+ const plansHtml=plans.length?plans.map(p=>{
+  const slices=p.slices||[];
+  const sum=calcPlanSummary(p);
+  const badgeCls=p.provider==='paypal'?'paypal':'scalapay';
+  const label=p.planLabel||(p.provider==='paypal'?`PayPal in ${sum.instalmentCount} instalments`:`Scalapay in ${sum.instalmentCount} instalments`);
+  const nextDates=sum.upcomingDates.length?sum.upcomingDates.join(', '):'All paid ✓';
+  return `<div class="sp-plan"><div class="money-split-top"><div><b>${esc(p.name)}</b> <span class="ch-badge ${badgeCls}">${esc(label)}</span> <span class="interest-badge">${Number(p.interestRate||0).toFixed(2)}%</span><div class="muted" style="font-size:8.5px;margin-top:4px">${esc(p.category||'General')} · Original: <b>${fmtEuro(sum.originalAmount)}</b> · Interest: <b>${fmtEuro(sum.interestAmount)}</b> · Total to repay: <b>${fmtEuro(sum.totalToRepay)}</b> · Per instalment: <b>${fmtEuro(sum.amountPerInstalment)}</b> · Instalments: <b>${sum.instalmentCount}</b> · Remaining: <b class="${sum.remainingBalance>0?'danger':'mint'}">${fmtEuro(sum.remainingBalance)}</b></div><div class="muted" style="font-size:8.5px;margin-top:2px">Upcoming payment dates: <b>${esc(nextDates)}</b></div></div><button class="remove" data-money-del-plan="${esc(p._ym)}" data-index="${p._index}" title="Delete plan">×</button></div><div class="sp-slices">${slices.map((sl,si)=>{
+   const inMonth=(sl.dueDate||p.date||p._ym).slice(0,7)===moneyMonthCursor;
+   return `<label class="sp-slice ${sl.paid?'paid':''}">${check(!!sl.paid,`data-scalapay-toggle="${esc(p._ym)}" data-plan-index="${p._index}" data-slice-index="${si}"`)}<span class="sp-slice-lbl"><b>${sl.number}/${sum.instalmentCount}</b> · ${fmtEuro(sl.amount)}<span class="muted" style="display:block;font-size:8px">Due ${esc(sl.dueDate||'—')}${inMonth?' · active month':''}</span></span></label>`;
+  }).join('')}</div></div>`;
+ }).join(''):'<div class="empty">No PayPal or Scalapay instalment plans for this month.</div>';
+
+ const ledgerHtml=ledger.length?ledger.map(x=>{
+  const lbl=x.channel==='paypal'?'PayPal':x.channel==='scalapay'?'Scalapay 3×':'Bank / Cash';
+  return `<div class="ledger-item"><div><b>${esc(x.name)}</b><div class="ledger-tags"><span class="ch-badge ${x.channel}">${lbl}</span><span>${esc(x.category||'General')}</span><span>${esc(x.date||moneyMonthCursor)}</span>${x.tripTag?`<span>${esc(x.tripTag)}</span>`:''}</div></div><div style="display:flex;align-items:center;gap:8px"><b class="${x.kind==='in'?'mint':'danger'}" style="font-size:11px">${x.kind==='in'?'+':'−'}${fmtEuro(x.amount)}</b><button class="remove" data-money-del-id="${esc(x.id||'')}" data-money-ym="${esc(moneyMonthCursor)}" title="Delete entry">×</button></div></div>`;
+ }).join(''):`<div class="empty">No entries for ${esc(formatYM(moneyMonthCursor))}.</div>`;
+
+ return `${head('Small steps towards independence','Money &amp; <em>plans</em>','Strict monthly isolation with Bank/Cash, PayPal, and Scalapay 3-slice installments.')}
+ <div class="panel money-bar-head">
+  <div class="money-month-ctrl">
+   <button class="icon-btn" data-money-month="-1" aria-label="Previous month">‹</button>
+   <span class="money-month-title">${esc(formatYM(moneyMonthCursor))}</span>
+   <button class="icon-btn" data-money-month="1" aria-label="Next month">›</button>
+   ${moneyMonthCursor!=='2027-01'?'<button class="soft-btn" data-money-jump-2027>Jan 2027</button>':''}
+  </div>
+  <div class="input-row">
+   <button class="mini-btn" data-trip-sync-all>Sync trips</button>
+   <button class="mini-btn" data-page="travel">Travel studio →</button>
+   ${!moneyResetArmed?`<button class="mini-btn" data-money-reset-arm style="color:var(--danger)">Reset month</button>`:`<span class="reset-confirm-pill"><span>Clear ${esc(moneyMonthCursor)}?</span><button class="mini-btn" data-money-reset-do style="color:var(--danger);font-weight:700">Confirm</button><button class="mini-btn" data-money-reset-cancel>Cancel</button></span>`}
+  </div>
+ </div>
+
+ <div class="grid grid-4" style="margin-bottom:13px">
+  ${stat(fmtEuro(st.totalIn),'Monthly Income',`Salary ${fmtEuro(st.salaryIn)} · PayPal ${fmtEuro(st.paypalIn)}`,'var(--mint)')}
+  ${stat(fmtEuro(st.totalOut),'Monthly Expenses',`Paid Sp ${fmtEuro(st.spMonthPaid)} · Unpaid Sp ${fmtEuro(st.spMonthUnpaid)}`,'var(--peach)')}
+  ${stat((st.net>=0?'+':'−')+fmtEuro(Math.abs(st.net)),'Net Balance',st.net>=0?'Surplus this month':'Deficit this month',st.net>=0?'var(--mint)':'var(--danger)')}
+  ${stat(fmtEuro(st.spAllUnpaid),'Unpaid Scalapay',`Upcoming slices from ${moneyMonthCursor}`,'var(--pink)')}
+ </div>
+
+ <section class="panel" style="margin-bottom:13px">
+  <div class="panel-head"><div><h3>ADD ENTRY</h3><div class="eyebrow" style="margin-top:4px">Scalapay expenses automatically create 3 monthly slices</div></div></div>
+  <form id="money-entry-form" class="money-form-grid">
+   <div><label class="eyebrow">KIND</label><select class="field" id="m-kind" style="margin-top:4px"><option value="out">Expense</option><option value="in">Income</option></select></div>
+   <div class="span-2"><label class="eyebrow">PAYMENT / INSTALMENT OPTION</label><select class="field" id="m-channel" style="margin-top:4px">
+    <option value="bank">Bank / Cash</option>
+    <option value="paypal">PayPal (one-time)</option>
+    <option value="paypal_3">PayPal in 3 instalments</option>
+    <option value="paypal_6">PayPal in 6 instalments</option>
+    <option value="paypal_12">PayPal in 12 instalments</option>
+    <option value="paypal_24">PayPal in 24 instalments</option>
+    <option value="scalapay_3">Scalapay in 3 instalments</option>
+    <option value="scalapay_4">Scalapay in 4 instalments</option>
+   </select></div>
+   <div><label class="eyebrow">INTEREST RATE (%)</label><input class="field" id="m-interest-rate" type="number" step="0.01" min="0" max="99.99" value="0" placeholder="0.00" style="margin-top:4px"></div>
+   <div><label class="eyebrow">SOURCE / CATEGORY</label><select class="field" id="m-category" style="margin-top:4px"><option value="General">General</option><option value="Salary">Salary</option><option value="Freelance">Freelance</option><option value="Other income">Other income</option><option value="Taxes & fees">Taxes &amp; fees</option><option value="Travel">Travel</option></select></div>
+   <div><label class="eyebrow">DATE</label><input class="field" id="m-date" type="date" value="${moneyMonthCursor}-01" style="margin-top:4px"></div>
+   <div class="span-2"><label class="eyebrow">DESCRIPTION</label><input class="field" id="m-name" required placeholder="Groceries, Vinted payout, jacket…" style="margin-top:4px"></div>
+   <div><label class="eyebrow">ORIGINAL AMOUNT (€)</label><input class="field" id="m-amount" type="number" step="0.01" min="0.01" required placeholder="0.00" style="margin-top:4px"></div>
+   <div class="span-2" id="m-instalment-preview" style="padding:8px 11px;border-radius:10px;border:1px dashed var(--line2);background:var(--panel2);font-size:9.5px;color:var(--muted)">Select an instalment plan to preview interest, total repayment, and per-instalment amount.</div>
+   <div style="display:flex;justify-content:flex-end"><button type="submit" class="primary-btn">＋ Save to ${esc(moneyMonthCursor)}</button></div>
+  </form>
+ </section>
+
+ <div class="money-grid-2">
+  <section class="panel">
+   <div class="panel-head"><h3>INCOME SPLIT</h3><span class="mint serif">${fmtEuro(st.totalIn)}</span></div>
+   <div class="money-split-item"><div class="money-split-top"><span>Bank / Cash Incoming</span><b>${fmtEuro(st.bankIn)}</b></div><div class="money-meter"><span style="width:${pct(st.bankIn,maxBar)}%;background:var(--mint)"></span></div></div>
+   <div class="money-split-item"><div class="money-split-top"><span>PayPal Incoming</span><b>${fmtEuro(st.paypalIn)}</b></div><div class="money-meter"><span style="width:${pct(st.paypalIn,maxBar)}%;background:var(--lav)"></span></div></div><div class="money-split-item"><div class="money-split-top"><span>Salary (bank or PayPal)</span><b>${fmtEuro(st.salaryIn)}</b></div><div class="money-meter"><span style="width:${pct(st.salaryIn,maxBar)}%;background:var(--pink)"></span></div></div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><h3>EXPENSES SPLIT</h3><span class="danger serif">${fmtEuro(st.totalOut)}</span></div>
+   <div class="money-split-item"><div class="money-split-top"><span>Standard (Bank/Cash/Card)</span><b>${fmtEuro(st.stdOut)}</b></div><div class="money-meter"><span style="width:${pct(st.stdOut,maxBar)}%;background:var(--peach)"></span></div></div>
+   <div class="money-split-item"><div class="money-split-top"><span>PayPal Outgoing</span><b>${fmtEuro(st.paypalOut)}</b></div><div class="money-meter"><span style="width:${pct(st.paypalOut,maxBar)}%;background:var(--blue)"></span></div></div>
+   <div class="money-split-item"><div class="money-split-top"><span>Scalapay Installments (this month)</span><b>${fmtEuro(st.spMonthTotal)}</b></div><div class="money-meter"><span style="width:${pct(st.spMonthTotal,maxBar)}%;background:var(--pink)"></span></div></div>
+  </section>
+ </div>
+
+ <div class="money-charts-grid">
+  <section class="panel"><div class="panel-head"><h3>INCOME VS EXPENSES</h3><span class="eyebrow">${esc(moneyMonthCursor)}</span></div><div class="money-chart-box"><canvas id="money-bar-canvas"></canvas></div></section>
+  <section class="panel"><div class="panel-head"><h3>OBLIGATIONS &amp; SHARE</h3><span class="eyebrow">EXPENSES</span></div><div class="money-chart-box"><canvas id="money-donut-canvas"></canvas></div></section>
+ </div>
+
+ <section class="panel" style="margin-bottom:13px">
+  <div class="panel-head"><div><h3>SCALAPAY 3-SLICE SCHEDULE</h3><div class="eyebrow" style="margin-top:4px">Toggle individual slices paid or unpaid</div></div><span class="pink serif">${plans.length} plans</span></div>
+  ${plansHtml}
+ </section>
+
+ <section class="panel" style="margin-bottom:13px">
+  <div class="panel-head">
+   <div><h3>SAVINGS &amp; MONEY OBJECTIVES</h3><div class="eyebrow" style="margin-top:4px">Money put into a savings goal is removed from monthly expenses (not counted as spending)</div></div>
+   <div class="input-row">
+    <span class="mint serif" style="font-size:15px">${fmtEuro(st.savedThisMonth)} saved in ${esc(moneyMonthCursor)}</span>
+    <button class="primary-btn" data-savings-add>＋ New objective</button>
+   </div>
+  </div>
+  <div class="savings-grid">
+   ${(S.savings||[]).map((g,gi)=>{
+    const target=Math.max(0,Number(g.target||0));
+    const saved=Math.max(0,Number(g.saved||0));
+    const p=target>0?Math.min(100,Math.round((saved/target)*100)):0;
+    const hist=Array.isArray(g.history)?g.history.slice(-3).reverse():[];
+    return `<div class="savings-card">
+     <div class="savings-card-top">
+      <div><b>${esc(g.name||'Savings goal')}</b><div class="muted" style="font-size:9px">${fmtEuro(saved)} of ${target>0?fmtEuro(target):'open target'} · ${target>0?p+'%':'ongoing'}</div></div>
+      <button class="remove" data-savings-del="${gi}" title="Remove objective">×</button>
+     </div>
+     <div class="savings-bar"><span style="width:${p}%"></span></div>
+     <div class="savings-actions">
+      <input class="field small" type="number" step="0.01" min="0.01" placeholder="€ amount" data-savings-amt="${gi}" style="max-width:105px">
+      <button class="soft-btn" data-savings-deposit="${gi}">＋ Save (off expenses)</button>
+      <button class="mini-btn" data-savings-target="${gi}">Target</button>
+     </div>
+     ${hist.length?`<div class="savings-log">${hist.map(h=>`<div>+${fmtEuro(h.amount)} · ${esc(h.date||'')}</div>`).join('')}</div>`:''}
+    </div>`;
+   }).join('')||'<div class="empty">Create your first savings objective to start putting money aside without counting it as an expense.</div>'}
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="panel-head"><div><h3>MONTHLY LEDGER</h3><div class="eyebrow" style="margin-top:4px">${esc(formatYM(moneyMonthCursor))}</div></div><div class="chip-row" style="margin:0">${[['all','All'],['bank','Bank/Cash'],['paypal','PayPal'],['scalapay','Scalapay']].map(([k,l])=>`<button class="chip ${moneyChannelFilter===k?'active':''}" data-money-filter="${k}">${l}</button>`).join('')}</div></div>
+  ${ledgerHtml}
+ </section>`;
+}
+
+function settingsPage(){return `${head('Make the space feel like yours','Your <em>settings</em>','Personalise your planner and keep a backup of your year.')}<div class="grid grid-2"><section class="panel"><h3>YOUR YEAR</h3><label class="eyebrow" style="display:block;margin:12px 0 5px">PLANNER TITLE</label><input class="field" data-setting="title" value="${esc(S.title)}"><label class="eyebrow" style="display:block;margin:12px 0 5px">WORD OF THE YEAR</label><input class="field" data-setting="word" value="${esc(S.word)}"><label class="eyebrow" style="display:block;margin:12px 0 5px">YOUR VISION</label><textarea class="field" data-setting="vision">${esc(S.vision)}</textarea><label class="eyebrow" style="display:block;margin:12px 0 5px">AFFIRMATION</label><textarea class="field" data-setting="affirmation">${esc(S.affirmation)}</textarea></section><section class="panel"><h3>APPEARANCE STUDIO</h3><div class="appearance-options"><button class="appearance-choice" data-appearance="light">☼ Light mode ${S.settings.appearance==='light'?'✓':''}</button><button class="appearance-choice" data-appearance="dark">☾ Dark mode ${S.settings.appearance==='dark'?'✓':''}</button></div><div class="eyebrow" style="margin:14px 0 8px">CHOOSE A COLOUR WORLD</div><div class="palette-grid"><button class="palette-choice" data-palette="rose"><i class="swatch rose"></i>Rose quartz ${S.settings.palette==='rose'?'✓':''}</button><button class="palette-choice" data-palette="lavender"><i class="swatch lavender"></i>Lavender ${S.settings.palette==='lavender'?'✓':''}</button><button class="palette-choice" data-palette="sage"><i class="swatch sage"></i>Sage garden ${S.settings.palette==='sage'?'✓':''}</button><button class="palette-choice" data-palette="blue"><i class="swatch blue"></i>Powder blue ${S.settings.palette==='blue'?'✓':''}</button><button class="palette-choice" data-palette="peach"><i class="swatch peach"></i>Peach cream ${S.settings.palette==='peach'?'✓':''}</button><button class="palette-choice" data-palette="midnight"><i class="swatch midnight"></i>Midnight plum ${S.settings.palette==='midnight'?'✓':''}</button></div></section><section class="panel"><h3>BACKUP &amp; RESTORE</h3><button class="primary-btn" data-export>↓ Export my planner</button><div class="divider"></div><input type="file" class="field" id="import-file" accept="application/json,.json"><button class="soft-btn" data-import style="margin-top:8px">Restore backup</button><div class="divider"></div><button class="mini-btn" data-reset>Reset all planner data</button></section></div>`}
+
+function applyAppearance(){const root=document.documentElement;root.dataset.appearance=S.settings.appearance||'light';root.dataset.palette=S.settings.palette||'rose';}
+function render(){
+ destroyMoneyCharts();
+ const savedScroll=window.scrollY;
+ applyAppearance();
+ nav();
+ const views={home:wheel,dashboard,today:todayPage,goals:goalsPage,habits:habitsPage,plans:plansPage,month:monthPage,timetable:timetablePage,vision:visionPage,journal:journalPage,study:studyPage,reading:readingPage,travel:travelPage,money:moneyPage,settings:settingsPage};
+ document.getElementById('view').innerHTML=(views[page]||wheel)();
+ const brand=document.getElementById('brand-name');
+ if(brand)brand.textContent=S.title||'2027 Bloom';
+ document.title=(S.title||'2027 Bloom')+' — Vision & Life Planner';
+ if(page==='money')mountMoneyCharts(moneyMonthCursor);
+ requestAnimationFrame(()=>window.scrollTo({top:savedScroll,behavior:'instant'}));
+}
+function askText(message,placeholder=''){const v=prompt(message,placeholder);return v===null?null:v.trim()}
+function addTask(part,day=todayKey()){const text=askText(`Add a ${part.toLowerCase()} task`);if(!text)return;getTasks(day,part).push({text,done:false,time:''});save();render()}
+function addGoal(){const name=askText('What is your goal?');if(!name)return;const target=askText('Why does this goal matter to you?','A small step towards the life I want.');if(target===null)return;const category=askText('Choose a category: Body, Mind, Love, Work, Money or Joy','Mind')||'Mind';S.goals.push({id:'goal'+Date.now(),name,category,target,steps:['Choose the first small step'],done:[]});save();goalFilter='All';render()}
+function goalEdit(id){const g=S.goals.find(x=>x.id===id);if(!g)return;const name=askText('Edit goal name',g.name);if(!name)return;const target=askText('Edit what this goal means to you',g.target);if(target===null)return;g.name=name;g.target=target;save();render()}
+function addHabit(){const h=askText('What habit would you like to track?');if(!h)return;S.habits.push(h);save();render()}
+function addTest(){const subject=askText('Which subject?','Economia Aziendale');if(!subject)return;const name=askText('What is the test or deadline?');if(!name)return;const date=askText('Date (YYYY-MM-DD)','2027-02-01');if(date===null)return;S.tests.push({subject,name,date});save();render()}
+function saveQuick(){const k=todayKey();S.quickNotes=S.quickNotes||{};S.quickNotes[k]=document.querySelector('[data-journal-quick]')?.value||'';S.journal.push({date:dateLabel(),title:'Daily check-in',body:S.quickNotes[k]});save();toast('Saved in your journal.');render()}
+function nextPrompt(){const a=['What am I proud of myself for today?','What do I want to make more room for?','What did I learn about myself this week?','What would I tell the version of me from one year ago?'];document.getElementById('prompt-text').textContent=a[Math.floor(Math.random()*a.length)]}
+function timerTick(){if(!timer.running)return;timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));const el=document.getElementById('timer-display');if(el)el.textContent=fmtTime(timer.left);if(timer.left<=0){timer.running=false;toast('Your study session is complete.');save();render()}}
+
+function runClick(e){
+ const b=e.target.closest('button,[data-page],path.orbit-seg,[data-trip-open]');
+ if(!b)return;
+ const d=b.dataset;
+ if(d.tripDelete!==undefined){e.stopPropagation();if(confirm('Remove this trip?')){const t=S.trips[+d.tripDelete];if(t){const tag=`[Trip: ${t.destination}]`;S.expenses=(S.expenses||[]).filter(x=>x.tripTag!==tag);Object.keys(S.moneyMonths||{}).forEach(ym=>{const mm=ensureMoneyMonth(ym);mm.expenses.standard=mm.expenses.standard.filter(x=>x.tripTag!==tag);mm.expenses.paypal=mm.expenses.paypal.filter(x=>x.tripTag!==tag);mm.expenses.scalapay=(mm.expenses.scalapay||[]).filter(x=>x.tripTag!==tag);});S.calendarEvents=(S.calendarEvents||[]).filter(x=>!String(x.id||'').includes(t.destination));S.trips.splice(+d.tripDelete,1);save();render()}}return}
+ if(d.tripSpend!==undefined){e.stopPropagation();openTripDialog(+d.tripSpend,true);return}
+ if(d.tripDone!==undefined){e.stopPropagation();const t=S.trips[+d.tripDone];if(t){t.done=!t.done;save();render()}return}
+ if(d.tripOpen!==undefined){openTripDialog(+d.tripOpen,false);return}
+ if(d.tripSyncAll!==undefined){(S.trips||[]).forEach(t=>{syncTripCalendarDates(t);syncTripToMoneyAndPlans(t,{pushUnpaidToTasks:true});});render();toast('All trips synced with Money, Plans & Calendar.');return}
+ if(d.page){page=d.page;moneyResetArmed=false;window.scrollTo({top:0,behavior:'instant'});render();return}
+ if(d.quickAdd!==undefined){page='month';render();setTimeout(openCalendarEventDialog,0);return}
+ if(d.openDate){selectedDate=d.openDate;page='today';render();return}
+ if(d.calendarAdd!==undefined){openCalendarEventDialog();return}
+ if(d.weekAdd){const part=askText('When should this task happen? Morning, Afternoon or Evening','Afternoon');if(part)addTask(part,d.weekAdd);return}
+ if(d.appearance){S.settings.appearance=d.appearance;save();applyAppearance();render();return}
+ if(d.palette){S.settings.palette=d.palette;save();applyAppearance();render();return}
+ if(d.filter){goalFilter=d.filter;render();return}
+ if(d.week!==undefined){S.weeklyMarks[d.week]=!S.weeklyMarks[d.week];save();render();return}
+ if(d.addTask){addTask(d.addTask);return}
+ if(d.delTask){const day=d.taskDay||todayKey();getTasks(day,d.delTask).splice(+d.index,1);save();render();return}
+ if(d.goalStep){const g=S.goals.find(x=>x.id===d.goalStep);if(g){g.done[+d.step]=!g.done[+d.step];save();render()}return}
+ if(d.addGoal!==undefined){addGoal();return}
+ if(d.goalAddStep){const g=S.goals.find(x=>x.id===d.goalAddStep);if(g){const step=askText('What is the next small step?');if(step){g.steps.push(step);g.done.push(false);save();render()}}return}
+ if(d.goalEdit){goalEdit(d.goalEdit);return}
+ if(d.addHabit!==undefined){addHabit();return}
+ if(d.removeHabit!==undefined){if(confirm('Remove this habit from your tracker?')){S.habits.splice(+d.removeHabit,1);save();render()}return}
+ if(d.habitDay){const i=+d.habitIndex;S.dailyHabits[d.habitDay]=S.dailyHabits[d.habitDay]||{};S.dailyHabits[d.habitDay][i]=!S.dailyHabits[d.habitDay][i];save();render();return}
+ if(d.journalPrompt){nextPrompt();return}
+ if(d.saveQuick!==undefined){saveQuick();return}
+ if(d.mood){S.moods[todayKey()]=d.mood;save();render();return}
+ if(d.water!==undefined){const k=todayKey(),n=+d.water;S.water[k]=(S.water[k]||0)>=n?n-1:n;save();render();return}
+ if(d.journalSave!==undefined){const title=document.getElementById('journal-title').value,body=document.getElementById('journal-body').value;if(!body.trim())return toast('Write a few words before saving.');S.journal.push({date:dateLabel(),title,body});save();toast('Journal entry saved.');render();return}
+ if(d.journalDelete!==undefined){if(confirm('Delete this journal entry?')){S.journal.splice(+d.journalDelete,1);save();render()}return}
+ if(d.month){monthCursor.setMonth(monthCursor.getMonth()+Number(d.month));render();return}
+ if(d.timerMode){timer.mode=d.timerMode;timer.left=d.timerMode==='Focus'?25*60:5*60;timer.running=false;render();return}
+ if(d.timerToggle!==undefined){if(timer.running){timer.running=false;clearInterval(timerHandle)}else{timer.end=Date.now()+timer.left*1000;timer.running=true;clearInterval(timerHandle);timerHandle=setInterval(timerTick,250)}render();return}
+ if(d.timerReset!==undefined){timer.running=false;clearInterval(timerHandle);timer.left=timer.mode==='Focus'?25*60:5*60;render();return}
+ if(d.readMin){readingTimer.running=false;clearInterval(readingHandle);readingTimer.total=+d.readMin*60;readingTimer.left=readingTimer.total;render();return}
+ if(d.readToggle!==undefined){if(readingTimer.running){readingTimer.running=false;clearInterval(readingHandle)}else{readingTimer.end=Date.now()+readingTimer.left*1000;readingTimer.running=true;clearInterval(readingHandle);readingHandle=setInterval(()=>{readingTimer.left=Math.max(0,Math.ceil((readingTimer.end-Date.now())/1000));const el=document.getElementById('reading-clock');if(el)el.textContent=fmtTime(readingTimer.left);const bar=document.getElementById('reading-bar');if(bar)bar.style.width=(100-readingTimer.left/readingTimer.total*100)+'%';if(readingTimer.left<=0){readingTimer.running=false;clearInterval(readingHandle);const mins=Math.round(readingTimer.total/60),book=document.getElementById('reading-book-select')?.value||'Reading session';S.readingSessions=S.readingSessions||[];S.readingSessions.push({book,date:todayKey(),minutes:mins});save();toast('Reading session complete.');render()}},250)}render();return}
+ if(d.readReset!==undefined){readingTimer.running=false;clearInterval(readingHandle);readingTimer.left=readingTimer.total;render();return}
+ if(d.searchBooks!==undefined){searchBooks();return}
+ if(d.addSearchBook!==undefined){const b=bookSearchResults[+d.addSearchBook];if(!b)return;S.books=S.books||[];if(S.books.some(x=>x.key&&x.key===b.key))return toast('That book is already on your shelf.');S.books.push({key:b.key,title:b.title||'Untitled',author:(b.author_name||[]).slice(0,2).join(', '),cover:b.cover_i||0,start:todayKey(),end:'',shelf:0});save();render();toast('Added to your bookshelf.');return}
+ if(d.bookAdd!==undefined){const title=document.getElementById('book-title').value.trim();if(!title)return toast('Add the book title first.');S.books=S.books||[];S.books.push({title,author:document.getElementById('book-author').value.trim(),start:document.getElementById('book-start').value||todayKey(),end:'',cover:0,shelf:0});save();render();return}
+ if(d.bookFinish!==undefined){const b=S.books[+d.bookFinish];if(b){const date=askText('Finished date (YYYY-MM-DD)',todayKey());if(date){b.end=date;save();render()}}return}
+ if(d.bookDelete!==undefined){S.books.splice(+d.bookDelete,1);save();render();return}
+ if(d.readLog!==undefined){const book=document.getElementById('manual-read-book').value.trim(),date=document.getElementById('manual-read-date').value||todayKey(),minutes=+document.getElementById('manual-read-min').value;if(!book||minutes<1)return toast('Add a book title and the minutes read.');S.readingSessions=S.readingSessions||[];S.readingSessions.push({book,date,minutes});save();render();return}
+ if(d.tripAdd!==undefined){addTrip();return}
+ if(d.wishAdd!==undefined){const place=askText('Which place is on your travel wishlist?');if(place){const note=askText('A note (optional)','');S.travelWishlist=S.travelWishlist||[];S.travelWishlist.push({place,note});save();render()}return}
+ if(d.wishDelete!==undefined){S.travelWishlist.splice(+d.wishDelete,1);save();render();return}
+ if(d.wishPlan!==undefined){const w=S.travelWishlist[+d.wishPlan];if(w){const country=askText('Country (optional)','')||'';const start=askText('Departure date (YYYY-MM-DD)',todayKey())||'';const end=askText('Return date (YYYY-MM-DD)',start)||'';const trip={destination:w.place,country,start,end,budget:0,spent:0,done:false,notes:'',itinerary:[],expenses:[]};S.trips.push(trip);S.travelWishlist.splice(+d.wishPlan,1);syncTripCalendarDates(trip);save();render();openTripDialog(S.trips.length-1,false)}return}
+ if(d.packAdd!==undefined){const item=askText('What should be on your packing list?');if(item){S.travelPacking.push(item);save();render()}return}
+ if(d.packReset!==undefined){S.travelPacked={};save();render();return}
+ if(d.showerNotify!==undefined){showerNotify();return}
+ if(d.flashFlip!==undefined){cardFlipped=!cardFlipped;render();return}
+ if(d.flashNext!==undefined){cardIndex++;cardFlipped=false;render();return}
+ if(d.flashPrev!==undefined){cardIndex=Math.max(0,cardIndex-1);cardFlipped=false;render();return}
+ if(d.flashDelete!==undefined){if(S.flashcards.length){S.flashcards.splice(cardIndex%S.flashcards.length,1);cardIndex=0;cardFlipped=false;save();render()}return}
+ if(d.flashAdd!==undefined){const q=document.getElementById('flash-q').value.trim(),a=document.getElementById('flash-a').value.trim();if(!q||!a)return toast('Add both a question and an answer.');S.flashcards.push([q,a]);save();render();return}
+ if(d.addTest!==undefined){addTest();return}
+ if(d.testDelete!==undefined){S.tests.splice(+d.testDelete,1);save();render();return}
+ if(d.savingsAdd!==undefined){
+  const name=askText('Savings objective name (e.g. Galway 2028, Emergency fund)');if(!name)return;
+  const target=Math.max(0,Number(askText('Target amount in € (0 for open-ended)','500')||'0'));
+  S.savings=S.savings||[];
+  S.savings.push({name,target:Number.isFinite(target)?target:0,saved:0,history:[]});
+  save();render();toast('Savings objective created.');return;
+ }
+ if(d.savingsDeposit!==undefined){
+  const gi=+d.savingsDeposit,g=S.savings?.[gi];if(!g)return;
+  const inp=document.querySelector(`[data-savings-amt="${gi}"]`);
+  let amt=Number(inp?.value||0);
+  if(!amt||amt<=0){const raw=askText(`How much € to put into "${g.name}"? (Removed from ${moneyMonthCursor} expenses)`,'25');amt=Number(raw||0);}
+  if(!Number.isFinite(amt)||amt<=0)return toast('Enter a valid amount.');
+  g.saved=Number((Number(g.saved||0)+amt).toFixed(2));
+  g.history=Array.isArray(g.history)?g.history:[];
+  g.history.push({date:`${moneyMonthCursor}-01`,amount:Number(amt.toFixed(2))});
+  save();render();toast(`Saved ${fmtEuro(amt)} to ${g.name} — removed from ${moneyMonthCursor} expenses.`);return;
+ }
+ if(d.savingsTarget!==undefined){
+  const gi=+d.savingsTarget,g=S.savings?.[gi];if(!g)return;
+  const raw=askText('New target amount in €',String(g.target||0));if(raw===null)return;
+  const t=Number(raw);if(!Number.isFinite(t)||t<0)return;
+  g.target=Number(t.toFixed(2));save();render();toast('Target updated.');return;
+ }
+ if(d.savingsDel!==undefined){
+  const gi=+d.savingsDel;
+  if(confirm('Remove this savings objective?')){S.savings.splice(gi,1);save();render();toast('Objective removed.');}return;
+ }
+ if(d.moneyMonth!==undefined){moneyMonthCursor=shiftYM(moneyMonthCursor,Number(d.moneyMonth));moneyResetArmed=false;render();return}
+ if(d.moneyJump2027!==undefined){moneyMonthCursor='2027-01';moneyResetArmed=false;render();return}
+ if(d.moneyFilter){moneyChannelFilter=d.moneyFilter;render();return}
+ if(d.moneyResetArm!==undefined){moneyResetArmed=true;render();return}
+ if(d.moneyResetCancel!==undefined){moneyResetArmed=false;render();return}
+ if(d.moneyResetDo!==undefined){delete S.moneyMonths[moneyMonthCursor];moneyResetArmed=false;save();render();toast(`Cleared ${moneyMonthCursor}.`);return}
+ if(d.moneyDelId!==undefined){
+  const removed=removeMoneyItemById(d.moneyDelId,d.moneyYm||moneyMonthCursor);
+  if(removed?.tripTag)S.expenses=(S.expenses||[]).filter(e=>!(e.tripTag===removed.tripTag&&e.name===removed.name&&Number(e.amount)===Number(removed.amount)));
+  save();render();toast(removed?'Entry removed.':'Entry not found.');
+  return;
+ }
+ if(d.moneyDelEntry!==undefined){
+  const mm=ensureMoneyMonth(d.moneyDelEntry);
+  const bucket=mm.income?.[d.bucket]||mm.expenses?.[d.bucket];
+  if(Array.isArray(bucket)){
+   const removed=bucket.splice(+d.index,1)[0];
+   if(removed?.tripTag)S.expenses=(S.expenses||[]).filter(e=>!(e.tripTag===removed.tripTag&&e.name===removed.name&&Number(e.amount)===Number(removed.amount)));
+   save();render();toast('Entry removed.');
+  }
+  return;
+ }
+ if(d.moneyDelPlan!==undefined){
+  const mm=ensureMoneyMonth(d.moneyDelPlan);
+  mm.expenses.scalapay.splice(+d.index,1);
+  save();render();toast('Scalapay plan removed.');
+  return;
+ }
+ if(d.export!==undefined){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='2027-bloom-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exported.');return}
+ if(d.import!==undefined){const f=document.getElementById('import-file').files[0];if(!f)return toast('Choose a backup file first.');const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);const base=cloneDefaultState();S={...base,...x,settings:{...base.settings,...(x.settings||{})}};S.trips=(S.trips||[]).map(migrateTrip);save();render();toast('Your backup has been restored.')}catch(e){toast('That file is not a valid planner backup.')}};r.readAsText(f);return}
+ if(d.reset!==undefined){if(confirm('This will permanently clear your saved 2027 planner data in this browser. Continue?')){localStorage.removeItem(KEY);S=cloneDefaultState();save();page='home';render();toast('Planner reset.')}return}
+}
+document.addEventListener('click',runClick);
+
+document.addEventListener('submit',e=>{
+ if(e.target?.id==='money-entry-form'){
+  e.preventDefault();
+  const kind=document.getElementById('m-kind').value;
+  const channel=document.getElementById('m-channel').value;
+  const name=document.getElementById('m-name').value.trim();
+  const amount=Number(document.getElementById('m-amount').value);
+  const date=document.getElementById('m-date').value||`${moneyMonthCursor}-01`;
+  const category=document.getElementById('m-category').value||'General';
+  if(!name||!Number.isFinite(amount)||amount<=0)return toast('Enter a valid description and amount.');
+  const ym=date.slice(0,7)||moneyMonthCursor;
+  moneyMonthCursor=ym;
+  const mm=ensureMoneyMonth(ym);
+  const entry={id:'m_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),name,category,amount:Number(amount.toFixed(2)),date};
+  const ratePct=Math.max(0,Number(document.getElementById('m-interest-rate')?.value||0));
+  const instMatch=channel.match(/^(paypal|scalapay)_(3|4|6|12|24)$/);
+  if(kind==='in'){
+   (channel==='paypal'?mm.income.paypal:mm.income.bank).push(entry);
+  }else if(instMatch){
+   const calc=calcInstalmentPlan(amount,channel,ratePct,date);
+   mm.expenses.scalapay.push({
+    ...entry,
+    provider:calc.provider,
+    planId:calc.planId,
+    planLabel:calc.planLabel,
+    instalmentCount:calc.instalmentCount,
+    interestRate:calc.interestRate,
+    originalAmount:calc.originalAmount,
+    interestAmount:calc.interestAmount,
+    totalToRepay:calc.totalToRepay,
+    amountPerInstalment:calc.amountPerInstalment,
+    amount:calc.totalToRepay,
+    slices:calc.slices
+   });
+  }else{
+   (channel==='paypal'?mm.expenses.paypal:mm.expenses.standard).push({...entry,interestRate:ratePct});
+  }
+  save();render();toast(`Saved to ${ym}.`);
+ }
+});
+
+let draggedBookIndex=null;
+document.addEventListener('dragstart',e=>{const el=e.target.closest('[data-book-index]');if(!el)return;draggedBookIndex=+el.dataset.bookIndex;el.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(draggedBookIndex))});
+document.addEventListener('dragend',e=>{e.target.closest('[data-book-index]')?.classList.remove('dragging');draggedBookIndex=null});
+document.addEventListener('dragover',e=>{if(e.target.closest('[data-shelf-drop]'))e.preventDefault()});
+document.addEventListener('drop',e=>{const zone=e.target.closest('[data-shelf-drop]');if(!zone)return;e.preventDefault();const from=draggedBookIndex??Number(e.dataTransfer.getData('text/plain'));if(!Number.isInteger(from)||!S.books[from])return;const [group,tierRaw]=zone.dataset.shelfDrop.split('|'),tier=Number(tierRaw),book=S.books[from];if(group==='finished'&&!book.end)book.end=todayKey();if(group==='active')book.end='';book.shelf=Number.isFinite(tier)?tier:0;save();render();toast('Your bookshelf has been rearranged.');draggedBookIndex=null});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='book-search'){e.preventDefault();searchBooks()}});
+
+document.addEventListener('change',e=>{
+ const t=e.target,d=t.dataset;
+ if(d.scalapayToggle!==undefined){
+  const mm=ensureMoneyMonth(d.scalapayToggle);
+  const plan=mm.expenses.scalapay[+d.planIndex];
+  if(plan&&plan.slices&&plan.slices[+d.sliceIndex]){
+   plan.slices[+d.sliceIndex].paid=t.checked;
+   save();render();
+  }
+  return;
+ }
+ if(d.taskCheck!==undefined){const day=d.taskDay||todayKey(),part=d.taskCheck,arr=getTasks(day,part);if(arr[+d.index])arr[+d.index].done=t.checked;save();render();return}
+ if(d.dailyHabit!==undefined){const k=todayKey(),i=d.dailyHabit;S.dailyHabits[k]=S.dailyHabits[k]||{};S.dailyHabits[k][i]=t.checked;save();render();return}
+ if(d.goalStep!==undefined){const g=S.goals.find(x=>x.id===d.goalStep);if(g){g.done[+d.step]=t.checked;save();render()}return}
+ if(d.energy!==undefined){S.energy[todayKey()]=+t.value;save();const n=t.parentElement.querySelector('.energy-value');if(n)n.textContent=['','Low','Gentle','Okay','Good','Great'][+t.value];return}
+ if(d.mood){S.moods[todayKey()]=d.mood;save();render();return}
+ if(d.water!==undefined){const k=todayKey(),n=+d.water;S.water[k]=(S.water[k]||0)>=n?n-1:n;save();render();return}
+ if(d.examDate!==undefined){S.settings.examDate=t.value;save();render();return}
+ if(d.cambridgeDate!==undefined){S.settings.cambridgeDate=t.value;save();render();return}
+ if(d.travelPack!==undefined){S.travelPacked=S.travelPacked||{};S.travelPacked[+d.travelPack]=t.checked;save();return}
+ if(d.travelDoc!==undefined){S.travelDocs=S.travelDocs||{};S.travelDocs[+d.travelDoc]=t.checked;save();return}
+ if(d.bookShelf!==undefined){const b=S.books[+d.bookShelf];if(b){b.shelf=+t.value;save();render();toast('Shelf arrangement saved.')}return}
+ if(d.grade!==undefined){const i=+d.grade,j=+d.gradeIndex;S.grades[i]=S.grades[i]||[];S.grades[i][j]=t.value;save();render();return}
+ if(t.dataset.boardImage!==undefined&&t.files?.[0]){const index=+t.dataset.boardImage,file=t.files[0];if(!file.type.startsWith('image/'))return toast('Please choose an image file.');const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);S.boardImages=S.boardImages||{};S.boardImages[index]=canvas.toDataURL('image/jpeg',.72);save();render();toast('Picture added to your vision board.')};img.src=reader.result};reader.readAsDataURL(file)}
+});
+
+document.addEventListener('input',e=>{
+ const t=e.target,d=t.dataset;
+ if(d.setting){S[d.setting]=t.value;save();return}
+ if(d.weekNote!==undefined){S.weekNotes[weekStart()]=t.value;save();return}
+ if(t.matches('[data-school-notes]')){S.schoolNotes=t.value;save();return}
+ if(t.matches('[data-travel-notes]')){S.travelNotes=t.value;save();return}
+ if(d.boardTitle!==undefined){S.boardTiles[+d.boardTitle].title=t.value;save();return}
+ if(d.boardCaption!==undefined){S.boardTiles[+d.boardCaption].caption=t.value;save();return}
+ if(d.top3!==undefined){const k=weekStart();S.top3[k]=S.top3[k]||{};S.top3[k][d.top3]=t.value;save();return}
+ if(d.journalQuick!==undefined){S.quickNotes=S.quickNotes||{};S.quickNotes[todayKey()]=t.value;save();return}
+});
+
+render();
+setInterval(checkShowerReminder,15000);
+</script>
+</body>
+</html>
