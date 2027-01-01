@@ -282,7 +282,6 @@ dialog.trip-dialog::backdrop{background:rgba(24,14,32,.62);backdrop-filter:blur(
 .rata-row.paid span{text-decoration:line-through;color:var(--muted)}
 .rata-amt{font-weight:700;white-space:nowrap}
 
-
 .savings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
 .savings-card{padding:14px;border-radius:15px;border:1px solid var(--line);background:var(--panel2);display:grid;gap:8px}
 .savings-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -323,6 +322,70 @@ dialog.trip-dialog::backdrop{background:rgba(24,14,32,.62);backdrop-filter:blur(
 @media(max-width:980px){.money-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.money-form-grid .span-2{grid-column:span 2}.money-charts-grid{grid-template-columns:1fr}}
 @media(max-width:720px){.money-grid-2{grid-template-columns:1fr}.sp-slices{grid-template-columns:1fr}.trip-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-hero{min-height:185px}.travel-globe{width:95px;height:95px;font-size:36px}.travel-globe i{font-size:55px}.travel-globe span{font-size:16px;transform:translate(28px,-28px)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* BLOOM BOOKSHELF UPGRADE V3 (STACKING, SPINES, UNIFORM SIZES, ORDERING, FREE-MOVE DECOR, DETAIL MODAL, RECEIPT) */
+.shelf-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:15px;border:1px solid var(--line);background:var(--panel2);margin-bottom:12px}
+.shelf-toolbar-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bookshelf-scene{overflow:visible!important}
+.bookshelf-scene.backdrop-walnut{background:linear-gradient(180deg,#2c1e1b,#191210)}
+.bookshelf-scene.backdrop-cream{background:linear-gradient(180deg,#f6ede6,#e6d5c9);border-color:#d5c1b2}
+.bookshelf-scene.backdrop-midnight{background:radial-gradient(ellipse at 50% 0%,#2a2446,#141124 70%)}
+.shelf-lights{position:relative;z-index:2;display:flex;justify-content:space-around;padding:0 12px 8px;pointer-events:none}
+.shelf-lights span{width:8px;height:8px;border-radius:50%;background:#ffe7a3;box-shadow:0 0 10px #ffd875,0 0 20px rgba(255,216,117,.65);animation:twinkle 2.8s ease-in-out infinite alternate}
+.shelf-lights span:nth-child(2n){animation-delay:.9s}
+@keyframes twinkle{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.12)}}
+.bookshelf-scene.no-lights .shelf-lights{display:none}
+.bookshelf-scene.no-shadows .shelf-book,.bookshelf-scene.no-shadows .shelf-stack{box-shadow:none!important}
+.bookshelf-scene.backdrop-cream .bookshelf-row.stackable-shelf{border-bottom-color:#b69478;background:linear-gradient(180deg,transparent 0 90%,#d9be9f 90% 95%,#8d6f55 95%)}
+.bookshelf-scene.backdrop-cream .shelf-empty{color:#6a574d}
+.bookshelf-row.stackable-shelf{overflow:visible!important;z-index:2}
+.shelf-books-layer{display:flex;align-items:flex-end;gap:8px;flex:1;min-width:0;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.shelf-book{flex:0 0 64px!important;width:64px!important;height:142px!important}
+.shelf-book:nth-child(n){height:142px!important}
+.shelf-book.has-spine{flex:0 0 42px!important;width:42px!important;height:142px!important}
+.shelf-book .edge-strip{position:absolute;top:0;right:0;bottom:0;width:5px}
+.edge-sprayed{background:repeating-linear-gradient(180deg,#e6a9ce 0 4px,#c4a4e8 4px 8px)}
+.edge-gilded{background:linear-gradient(180deg,#f5dc98,#b78b36)}
+.edge-marbled{background:linear-gradient(180deg,#f8f4f9,#9b85a8,#e8c6d8)}
+.shelf-book.selected{outline:3px solid #ffd88a;outline-offset:2px;transform:translateY(-10px)}
+.shelf-order-controls{display:inline-flex;gap:2px;position:absolute;top:3px;right:3px;z-index:5;opacity:0;transition:opacity .15s}
+.shelf-book:hover .shelf-order-controls,.shelf-stack:hover .shelf-order-controls{opacity:1}
+.shelf-order-btn{width:17px;height:17px;padding:0;border-radius:5px;border:1px solid rgba(255,255,255,.35);background:rgba(24,14,32,.84);color:#fff;font-size:9px;line-height:1;display:grid;place-items:center}
+.shelf-order-btn:hover{background:var(--pink);color:#241326}
+.shelf-stack{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;padding:0 4px;cursor:pointer;flex:0 0 auto;position:relative}
+.stacked-book{position:relative;width:124px;height:26px;border-radius:4px;overflow:hidden;box-shadow:0 4px 8px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.16);background:linear-gradient(90deg,#7a4f69,#3b2e49);display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:#fff;font-size:9px;font-weight:600;transition:transform .18s}
+.stacked-book:nth-child(2){width:116px}.stacked-book:nth-child(3){width:130px}
+.stacked-book img.spine-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.stacked-book span{position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.stacked-book .edge-bar{position:relative;z-index:1;width:10px;height:100%;border-radius:2px;flex:none}
+.shelf-stack.selected .stacked-book{outline:2px solid #ffd88a}
+.shelf-stack:hover .stacked-book{transform:translateY(-2px)}
+.shelf-prop{position:relative;z-index:1;align-self:flex-end;font-size:28px;line-height:1;padding:0 4px 2px;cursor:pointer;filter:drop-shadow(0 5px 7px rgba(0,0,0,.55));user-select:none}
+.shelf-prop:hover::after{content:"×";position:absolute;top:-8px;right:-2px;font-size:11px;background:#2b1d3b;color:#fff;border-radius:999px;width:14px;height:14px;display:grid;place-items:center}
+.shelf-free-decor-layer{position:absolute;inset:0;z-index:12;pointer-events:none}
+.free-decor-item{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;transform-origin:center center;filter:drop-shadow(0 8px 12px rgba(0,0,0,.48))}
+.free-decor-item:active{cursor:grabbing;z-index:30}
+.free-decor-item.selected{outline:2px dashed #ffd88a;border-radius:10px;background:rgba(255,216,138,.08)}
+.free-decor-item img.decor-img{display:block;width:68px;height:68px;object-fit:contain;border-radius:10px;pointer-events:none}
+.free-decor-controls{position:absolute;top:-24px;left:50%;transform:translateX(-50%);display:none;gap:3px;background:rgba(25,15,34,.92);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:2px 6px;white-space:nowrap;z-index:40}
+.free-decor-item:hover .free-decor-controls,.free-decor-item.selected .free-decor-controls{display:flex}
+.free-decor-controls button{border:0;background:transparent;color:#fff;font-size:10px;padding:0 3px;line-height:1.2}
+.free-decor-controls button:hover{color:#ffd88a}
+.web-cover-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-top:8px;max-height:240px;overflow-y:auto;padding:4px}
+.web-cover-card{border:1px solid var(--line2);border-radius:10px;padding:6px;background:var(--panel2);cursor:pointer;text-align:center}
+.web-cover-card:hover,.web-cover-card.active{border-color:var(--pink);background:rgba(230,169,206,.16)}
+.web-cover-card img{width:100%;height:112px;object-fit:cover;border-radius:6px;display:block}
+dialog.bloom-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px);border:1px solid var(--line2);border-radius:22px;padding:0;background:var(--panel);color:var(--text);box-shadow:0 28px 90px rgba(20,10,28,.5);overflow:hidden}
+dialog.bloom-dialog::backdrop{background:rgba(24,14,32,.65);backdrop-filter:blur(5px)}
+.bloom-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.bloom-dialog-body{padding:18px 20px 24px;overflow-y:auto;max-height:calc(100vh - 108px);display:grid;gap:12px}
+.book-tri-preview{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:stretch;min-height:150px}
+.spine-crop-box{position:relative;border:2px dashed var(--pink);border-radius:8px;overflow:hidden;display:grid;place-items:center;background:var(--panel2);font-size:9px;color:var(--muted);text-align:center}
+.spine-crop-box img{width:100%;height:100%;object-fit:cover}
+.star-row{display:flex;gap:4px;font-size:18px}.star-btn{background:transparent;border:0;padding:0;color:var(--gold)}
+.receipt-paper{background:#fffdf9;color:#2f262c;border-radius:14px;padding:18px 20px;border:1px dashed #b9a7af;font-family:var(--sans)}
+.receipt-line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #d7cbd1;font-size:11px}
+.receipt-total{font:700 26px/1.1 var(--serif);color:#87445f;text-align:center;margin:6px 0 12px}
 </style>
 </head>
 <body>
@@ -361,6 +424,21 @@ const defaultState={
  tasks:{},dailyHabits:{},weeklyMarks:{},journal:[],events:{},grades:{},expenses:[],moneyMonths:{},
  savings:[{name:'Something I’m saving for',target:0,saved:0}],
  moods:{},energy:{},water:{},top3:{},weekNotes:{},flashcards:[],studyHours:0,tests:[],books:[],readingSessions:[],
+ shelfMeta:{
+  backdrop:'wood',
+  lights:true,
+  shadows:true,
+  usedEstimate:false,
+  freeDecor:[],
+  props:{
+   'active|0':['🪴','🕯️'],
+   'active|1':['✨'],
+   'active|2':['🐱'],
+   'finished|0':['🍂'],
+   'finished|1':[],
+   'finished|2':['🕯️']
+  }
+ },
  settings:{examDate:'2027-06-16',cambridgeDate:'',showerReminder:'19:30',appearance:'light',palette:'rose'},
  calendarEvents:[],trips:[],
  travelPacking:['Passport / ID','Travel documents','Tickets and bookings','Phone + charger','Medication / essentials','Everyday clothes','Toiletries'],
@@ -371,6 +449,7 @@ let bookSearchResults=[];
 let selectedDate=todayKey();
 let page='home',goalFilter='All',monthCursor=new Date(2027,0,1),timer={left:25*60,running:false,end:0,mode:'Focus'},timerHandle=null,readingTimer={left:20*60,running:false,end:0,total:20*60},readingHandle=null,cardIndex=0,cardFlipped=false;
 let activeTripIndex=null,editingExpenseId=null;
+let selectMode=false,selectedBooks=new Set();
 let moneyMonthCursor='2027-01',moneyChannelFilter='all',moneyResetArmed=false,moneyChartInstances={bar:null,donut:null};
 
 const RATA_PRESETS={
@@ -456,7 +535,6 @@ function calcPlanSummary(plan){
  return {originalAmount:orig,interestAmount:interest,totalToRepay:total,amountPerInstalment:perInst,instalmentCount:n,remainingBalance:remaining,paidAmount:Number(paidAmt.toFixed(2)),paidCount,upcomingDates};
 }
 
-
 function cloneDefaultState(){
  return JSON.parse(JSON.stringify(defaultState));
 }
@@ -474,7 +552,25 @@ function loadState(){
    state.expenses=Array.isArray(state.expenses)?state.expenses:[];
    state.moneyMonths=(state.moneyMonths && typeof state.moneyMonths==='object')?state.moneyMonths:{};
    state.travelPacking=Array.isArray(state.travelPacking)?state.travelPacking:base.travelPacking;
-   state.books.forEach((b,i)=>{if(!Number.isInteger(b.shelf))b.shelf=i%3});
+   state.shelfMeta={...base.shelfMeta,...(parsed.shelfMeta||{})};
+   state.shelfMeta.props={...base.shelfMeta.props,...(state.shelfMeta.props||{})};
+   state.shelfMeta.freeDecor=Array.isArray(state.shelfMeta.freeDecor)?state.shelfMeta.freeDecor:[];
+   state.books.forEach((b,i)=>{
+    if(!Number.isInteger(b.shelf))b.shelf=i%3;
+    if(!Number.isInteger(b.order))b.order=i;
+    if(!b.id)b.id='bk_'+i+'_'+Math.random().toString(36).slice(2,6);
+    if(b.rating===undefined)b.rating=0;
+    if(!b.status)b.status=b.end?'Finished':'Reading';
+    if(b.pagesTotal===undefined)b.pagesTotal=0;
+    if(b.pagesRead===undefined)b.pagesRead=0;
+    if(b.price===undefined)b.price=0;
+    if(b.priceChecked===undefined)b.priceChecked=true;
+    if(!b.edgeStyle)b.edgeStyle='none';
+    if(!b.spineImage)b.spineImage='';
+    if(!b.description)b.description='';
+    if(!b.notes)b.notes='';
+    if(!b.stackGroup)b.stackGroup='';
+   });
    return state;
   }
  }catch(e){}
@@ -586,7 +682,10 @@ function openCalendarEventDialog(){
   if(!title||!date)return;
   S.calendarEvents=S.calendarEvents||[];S.calendarEvents.push({id:'ev'+Date.now(),title,date,kind:document.getElementById('event-kind').value,detail:document.getElementById('event-note').value.trim()});
   save();dlg.close();dlg.remove();monthCursor=new Date(date+'T00:00:00');selectedDate=date;
-
+  render();toast('Your date has been added to the calendar.');
+ });
+ dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+}
 
 document.addEventListener('input',e=>{
  if(['m-channel','m-amount','m-interest-rate','m-date'].includes(e.target?.id)){
@@ -600,14 +699,11 @@ document.addEventListener('input',e=>{
   if(!match){box.textContent='One-time payment — no instalment schedule required.';return;}
   const calc=calcInstalmentPlan(amt,ch,rate,dt);
   const dates=calc.slices.map(s=>s.dueDate).join(', ');
-  const note=calc.feeOnFirst?' (fee added to 1st payment)':'';box.innerHTML=`<b>${esc(calc.planLabel)}</b> · Original: <b>${fmtEuro(calc.originalAmount)}</b> · Interest: <b>${fmtEuro(calc.interestAmount)}</b>${note} · Total: <b>${fmtEuro(calc.totalToRepay)}</b> · 1st/Per instalment: <b>${fmtEuro(calc.amountPerInstalment)}</b> · Dates: ${esc(dates)}`;
+  const note=calc.feeOnFirst?' (fee added to 1st payment)':'';
+  box.innerHTML=`<b>${esc(calc.planLabel)}</b> · Original: <b>${fmtEuro(calc.originalAmount)}</b> · Interest: <b>${fmtEuro(calc.interestAmount)}</b>${note} · Total: <b>${fmtEuro(calc.totalToRepay)}</b> · 1st/Per instalment: <b>${fmtEuro(calc.amountPerInstalment)}</b> · Dates: ${esc(dates)}`;
  }
 });
 
-render();toast('Your date has been added to the calendar.');
- });
- dlg.addEventListener('close',()=>dlg.remove(),{once:true});
-}
 function monthPage(){
  const y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;let cells='';
  for(let i=0;i<off;i++)cells+='<div class="cal-blank"></div>';
@@ -648,15 +744,85 @@ function plansPage(){const monday=new Date(weekStart()+'T00:00:00'),names=['Mond
 const schoolTimetable=[['8:00',['Economia Aziendale','Diritto / Economia Politica','Francese','Religione / Alternativa','Economia Aziendale']],['9:00',['Economia Aziendale','Diritto / Economia Politica','Inglese','Economia Aziendale','Economia Aziendale']],['10:00',['Italiano / Storia','Inglese','Matematica','Scienze Motorie e Sportive','Inglese']],['11:00',['Italiano / Storia','Francese','Italiano / Storia','Scienze Motorie e Sportive','Matematica']],['12:00',['Diritto / Economia Politica','Economia Aziendale','Italiano / Storia','Francese','Diritto / Economia Politica']],['13:00',['Matematica','Economia Aziendale','Economia Aziendale','Italiano / Storia','Diritto / Economia Politica']],['14:00',['—','—','Diritto / Economia Politica','Italiano / Storia','—']]];
 const teacherMap={'Economia Aziendale':'Contento M. · B03 Sede','Diritto / Economia Politica':'Caforio L. · B03 Sede','Francese':'Martini P. · B03 Sede','Inglese':'Limone M. · B03 Sede','Italiano / Storia':'Nati K. · B03 Sede','Matematica':'Evangelisti P. · B03 Sede','Scienze Motorie e Sportive':'Nacchia A. · Pal1–Pal2 rotazione','Religione / Alternativa':'Mastropasqua L. · B03 Sede'};
 function timetablePage(){const days=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì'];const colors={'Economia Aziendale':'blue','Diritto / Economia Politica':'lav','Francese':'pink','Inglese':'gold','Italiano / Storia':'peach','Matematica':'mint','Scienze Motorie e Sportive':'mint','Religione / Alternativa':'peach'};return `${head('IIS Paolo Dagomari · 5B AFM','My <em>school timetable</em>','5B AFM · Orario definitivo 2026/2027 · Docente coordinatore: Nacchia Alessandra')}<section class="panel"><div class="table-scroll"><table class="school-timetable"><thead><tr><th>Ora</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${schoolTimetable.map(([time,lessons],i)=>`<tr><th>${time}<small style="display:block;font-size:8px;font-weight:400;color:var(--muted)">${String(8+i).padStart(2,'0')}:00–${String(9+i).padStart(2,'0')}:00</small></th>${lessons.map(subject=>`<td>${subject==='—'?'<span class="muted">—</span>':`<div class="lesson ${colors[subject]||''}"><b>${subject}</b><small>${teacherMap[subject]}</small></div>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="timetable-foot"><b>5B AFM</b><span>Docente coordinatore · Nacchia Alessandra</span><span>Orario definitivo · 2026/2027</span></div></section><section class="panel" style="margin-top:13px"><h3>QUICK NOTES</h3><textarea class="field" data-school-notes placeholder="Room changes, homework reminders, things to remember…">${esc(S.schoolNotes||'')}</textarea></section>`}
+function bookCoverUrl(b){if(b.customCover)return b.customCover;return b.cover?`https://covers.openlibrary.org/b/id/${Number(b.cover)}-M.jpg`:''}
+function renderShelfBookNode(b,idx){
+ const sel=selectedBooks.has(b.id)?'selected':'';
+ const cover=bookCoverUrl(b);
+ const edgeCls=b.edgeStyle && b.edgeStyle!=='none'?`edge-${b.edgeStyle}`:'';
+ const ctrls=`<div class="shelf-order-controls"><button type="button" class="shelf-order-btn" data-v3-move="${esc(b.id)}" data-delta="-1" title="Move left">‹</button><button type="button" class="shelf-order-btn" data-v3-move="${esc(b.id)}" data-delta="1" title="Move right">›</button></div>`;
+ if(b.spineImage){
+  return `<div class="shelf-book has-spine ${sel}" draggable="true" data-book-id="${esc(b.id)}" data-book-index="${idx}" title="${esc(b.title)}">${ctrls}<img loading="lazy" src="${esc(b.spineImage)}" alt="Spine of ${esc(b.title)}">${edgeCls?`<div class="edge-strip ${edgeCls}"></div>`:''}<div class="shelf-meta">${esc(b.title)}</div></div>`;
+ }
+ return `<div class="shelf-book ${sel}" draggable="true" data-book-id="${esc(b.id)}" data-book-index="${idx}" title="${esc(b.title)}">${ctrls}${cover?`<img loading="lazy" src="${cover}" alt="Cover of ${esc(b.title)}" onerror="this.style.display='none'">`:`<div class="shelf-fallback">${esc(b.title)}</div>`}${edgeCls?`<div class="edge-strip ${edgeCls}"></div>`:''}<div class="shelf-meta">${esc(b.title)}</div></div>`;
+}
 function readingPage(){
- const books=S.books||[],sessions=S.readingSessions||[],finished=books.filter(b=>b.end).length;
+ const books=S.books||[],sessions=S.readingSessions||[],finished=books.filter(b=>b.end||b.status==='Finished').length;
  const fmt=sec=>`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
- const cover=(b)=>b.cover?`https://covers.openlibrary.org/b/id/${Number(b.cover)}-M.jpg`:'';
- const shelves=[['Currently reading',books.filter(b=>!b.end)],['Finished stories',books.filter(b=>b.end)]];
- const shelfHtml=shelves.map(([label,arr])=>{const tierHtml=[0,1,2].map(tier=>{const items=arr.filter((b,i)=>(Number.isInteger(b.shelf)?b.shelf:i%3)===tier);return `<div class="bookshelf-row stackable-shelf" data-shelf-drop="${label==='Currently reading'?'active':'finished'}|${tier}">${items.length?items.map(b=>`<div class="shelf-book" draggable="true" data-book-index="${books.indexOf(b)}" title="${esc(b.title)}">${b.cover?`<img loading="lazy" src="${cover(b)}" alt="Cover of ${esc(b.title)}" onerror="this.style.display='none'">`:`<div class="shelf-fallback">${esc(b.title)}</div>`}<div class="shelf-meta">${esc(b.title)}</div></div>`).join(''):`<div class="shelf-empty">${tier===0?'Place your next story here':'Drag books here to arrange your shelves'}</div>`}</div>`}).join('');return `<div class="panel-head" style="margin:18px 0 6px"><h3>${label.toUpperCase()}</h3><span class="pink serif">${arr.length}</span></div><div class="bookshelf-scene"><div class="shelf-vine vine-left">🌿</div><div class="shelf-vine vine-right">🌿</div>${tierHtml}<div class="shelf-candle">✦</div></div>`}).join('');
+ const sm=S.shelfMeta||cloneDefaultState().shelfMeta;
+ const sceneCls=`bookshelf-scene backdrop-${sm.backdrop||'wood'} ${sm.lights?'':'no-lights'} ${sm.shadows?'':'no-shadows'}`;
+ const shelves=[['Currently reading',books.filter(b=>!(b.end||b.status==='Finished')),'active'],['Finished stories',books.filter(b=>b.end||b.status==='Finished'),'finished']];
+ const shelfHtml=shelves.map(([label,arr,group])=>{
+  const tierHtml=[0,1,2].map(tier=>{
+   const tierKey=`${group}|${tier}`;
+   const tierBooks=arr.filter((b,i)=>(Number.isInteger(b.shelf)?b.shelf:i%3)===tier).sort((a,b)=>(a.order??0)-(b.order??0));
+   const stacks=new Map(),nodes=[];
+   tierBooks.forEach(b=>{
+    if(b.stackGroup){if(!stacks.has(b.stackGroup))stacks.set(b.stackGroup,[]);stacks.get(b.stackGroup).push(b)}
+    else nodes.push({type:'single',book:b});
+   });
+   stacks.forEach((groupBooks,gid)=>nodes.push({type:'stack',gid,books:groupBooks}));
+   const props=(sm.props?.[tierKey]||[]).map((emoji,pi)=>`<span class="shelf-prop" data-prop-del="${esc(tierKey)}|${pi}" title="Click to remove decor">${esc(emoji)}</span>`).join('');
+   const content=nodes.map(item=>{
+    if(item.type==='stack'){
+     const anySel=item.books.some(x=>selectedBooks.has(x.id));
+     return `<div class="shelf-stack ${anySel?'selected':''}" data-stack-group="${esc(item.gid)}" title="Tap to inspect or unstack">${item.books.map(b=>{
+      const edgeCls=b.edgeStyle && b.edgeStyle!=='none'?`edge-${b.edgeStyle}`:'';
+      return `<div class="stacked-book" data-book-id="${esc(b.id)}">${b.spineImage?`<img class="spine-bg" src="${esc(b.spineImage)}" alt="">`:''}<span>${esc(b.title)}</span>${edgeCls?`<div class="edge-bar ${edgeCls}"></div>`:''}</div>`;
+     }).join('')}</div>`;
+    }
+    return renderShelfBookNode(item.book,books.indexOf(item.book));
+   }).join('');
+   return `<div class="bookshelf-row stackable-shelf" data-shelf-drop="${tierKey}"><div class="shelf-books-layer">${content||`<div class="shelf-empty">${tier===0?'Place your next story here':'Drag books or decorations here'}</div>`}</div>${props}</div>`;
+  }).join('');
+  return `<div class="panel-head" style="margin:18px 0 6px"><h3>${label.toUpperCase()}</h3><span class="pink serif">${arr.length}</span></div><div class="${sceneCls}"><div class="shelf-lights"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="shelf-vine vine-left">🌿</div><div class="shelf-vine vine-right">🌿</div>${tierHtml}</div>`;
+ }).join('');
+ const totalVal=books.filter(b=>b.priceChecked!==false).reduce((a,b)=>a+Number(b.price||0),0);
  const logs=sessions.slice().reverse().slice(0,12).map(x=>`<div class="task-row"><div class="task-copy"><b>${esc(x.book)}</b><div class="muted" style="font-size:9px">${esc(x.date)} · ${x.minutes} min</div></div><span class="pink serif">+${x.minutes}m</span></div>`).join('')||'<div class="empty">Your reading sessions will appear here.</div>';
  const searchResults=bookSearchResults.length?`<div class="book-search-grid">${bookSearchResults.map((b,i)=>`<div class="book-search-result">${b.cover_i?`<img loading="lazy" src="https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg" alt="Book cover">`:`<div class="book-record-cover fallback" style="margin:0 auto 8px">✧</div>`}<b>${esc(b.title||'Untitled')}</b><small>${esc((b.author_name||[]).slice(0,2).join(', ')||'Author unknown')}${b.first_publish_year?' · '+b.first_publish_year:''}</small><button class="soft-btn" data-add-search-book="${i}">＋ Add to shelf</button></div>`).join('')}</div>`:'<div class="muted" style="font-size:10px;margin-top:10px">Search a title or author to find real book covers and editions.</div>';
- return `${head('A little corner for stories','The reading <em>room</em>','A cosy library for the books you love, the stories you finish and the time you make to read.')}<div class="reading-hero"><div class="eyebrow">Your reading ritual</div><h2 class="serif" style="font-size:27px;font-weight:500;margin:5px 0">Just one more chapter.</h2><p class="muted" style="font-size:10px">Pick a book, set your timer and disappear into a story for a little while.</p><div style="max-width:360px;margin:12px auto 0"><label class="eyebrow" for="reading-book-select">I'M READING</label><select class="field" id="reading-book-select" style="width:100%;margin-top:5px"><option value="">Choose from my bookshelf</option>${books.filter(b=>!b.end).map(b=>`<option value="${esc(b.title)}">${esc(b.title)}</option>`).join('')}</select></div><div class="reading-clock" id="reading-clock">${fmt(readingTimer.left)}</div><div class="reading-progress" style="--read-p:${100-readingTimer.left/readingTimer.total*100}%"><span id="reading-bar"></span></div><div class="input-row" style="justify-content:center;flex-wrap:wrap"><button class="chip" data-read-min="15">15 min</button><button class="chip" data-read-min="20">20 min</button><button class="chip" data-read-min="30">30 min</button><button class="chip" data-read-min="45">45 min</button><button class="primary-btn" data-read-toggle>${readingTimer.running?'Pause reading':'Start reading'}</button><button class="soft-btn" data-read-reset>↻ Reset</button></div></div><div class="grid grid-2" style="margin-bottom:13px">${stat(books.length,'Books on your shelf','Every story has a place','var(--lav)')}${stat(finished,'Books finished','A little reading history','var(--mint)')}</div><section class="panel"><div class="panel-head"><div><h3>YOUR LITTLE LIBRARY</h3><div class="eyebrow" style="margin-top:4px">Three tiers · drag books between shelves to arrange your library</div></div><span class="pink serif">${books.length} books</span></div>${shelfHtml}</section><section class="panel" style="margin-top:13px"><div class="panel-head"><div><h3>FIND YOUR NEXT BOOK</h3></div><span class="muted" style="font-size:9px">Open Library</span></div><div class="input-row"><input class="field" id="book-search" placeholder="Search by book title or author…"><button class="primary-btn" data-search-books>Search</button></div><div id="book-search-results">${searchResults}</div><div class="divider"></div><div class="grid grid-2"><input class="field" id="book-title" placeholder="Book title"><input class="field" id="book-author" placeholder="Author"></div><div class="input-row" style="margin-top:8px"><label class="muted" style="font-size:9px;flex:1">Started reading on</label><input class="field" id="book-start" type="date" value="${todayKey()}"></div><button class="soft-btn" data-book-add style="margin-top:8px">＋ Add manually</button></section><div class="grid grid-2" style="margin-top:13px"><section class="panel"><div class="panel-head"><h3>READING JOURNEY</h3><span class="pink serif">${sessions.reduce((a,x)=>a+x.minutes,0)} min</span></div>${logs}<div class="divider"></div><input class="field" id="manual-read-book" placeholder="Book title"><div class="input-row" style="margin-top:7px"><input class="field" id="manual-read-date" type="date" value="${todayKey()}"><input class="field" id="manual-read-min" type="number" min="1" max="600" placeholder="Minutes"></div><button class="soft-btn" data-read-log style="margin-top:8px">Save session</button></section><section class="panel"><div class="panel-head"><h3>BOOK DETAILS</h3></div>${books.map((b,i)=>`<div class="book-record">${b.cover?`<img class="book-record-cover" loading="lazy" src="${cover(b)}" alt="Cover of ${esc(b.title)}">`:`<div class="book-record-cover fallback">✧</div>`}<div style="flex:1;min-width:0"><b>${esc(b.title)}</b><div class="muted" style="font-size:9px">${esc(b.author||'')}</div><div class="muted" style="font-size:9px;margin:5px 0">Started: ${esc(b.start||'—')}<br>${b.end?'Finished: '+esc(b.end):'Still reading'}</div><div class="input-row"><select class="book-shelf-select" data-book-shelf="${i}"><option value="0" ${b.shelf===0?'selected':''}>Shelf 1</option><option value="1" ${b.shelf===1?'selected':''}>Shelf 2</option><option value="2" ${b.shelf===2?'selected':''}>Shelf 3</option></select><button class="mini-btn" data-book-finish="${i}">${b.end?'Edit finish date':'Mark finished'}</button><button class="remove" data-book-delete="${i}">×</button></div></div></div>`).join('')||'<div class="empty">Add your first book to start your library.</div>'}</section></div>`;
+ return `${head('A little corner for stories','The reading <em>room</em>','A cosy library for the books you love, aesthetic shelf stacking, decor, and library value.')}<div class="reading-hero"><div class="eyebrow">Your reading ritual</div><h2 class="serif" style="font-size:27px;font-weight:500;margin:5px 0">Just one more chapter.</h2><p class="muted" style="font-size:10px">Pick a book, set your timer and disappear into a story for a little while.</p><div style="max-width:360px;margin:12px auto 0"><label class="eyebrow" for="reading-book-select">I'M READING</label><select class="field" id="reading-book-select" style="width:100%;margin-top:5px"><option value="">Choose from my bookshelf</option>${books.filter(b=>!b.end).map(b=>`<option value="${esc(b.title)}">${esc(b.title)}</option>`).join('')}</select></div><div class="reading-clock" id="reading-clock">${fmt(readingTimer.left)}</div><div class="reading-progress" style="--read-p:${100-readingTimer.left/readingTimer.total*100}%"><span id="reading-bar"></span></div><div class="input-row" style="justify-content:center;flex-wrap:wrap"><button class="chip" data-read-min="15">15 min</button><button class="chip" data-read-min="20">20 min</button><button class="chip" data-read-min="30">30 min</button><button class="chip" data-read-min="45">45 min</button><button class="primary-btn" data-read-toggle>${readingTimer.running?'Pause reading':'Start reading'}</button><button class="soft-btn" data-read-reset>↻ Reset</button></div></div><div class="grid grid-3" style="margin-bottom:13px">${stat(books.length,'Books on your shelf','Every story has a place','var(--lav)')}${stat(finished,'Books finished','A little reading history','var(--mint)')}${stat(fmtEuro(totalVal),'Checked library value','Tap Receipt to inspect','var(--gold)')}</div><section class="panel"><div class="panel-head"><div><h3>YOUR LITTLE LIBRARY</h3><div class="eyebrow" style="margin-top:4px">Tap any book for details · Hover to reorder ‹ › · Select 2+ books to stack horizontally · Add shelf decor</div></div><div class="shelf-toolbar-group"><button class="chip ${selectMode?'active':''}" data-toggle-select>${selectMode?'Done selecting':'Select to stack'}</button>${selectedBooks.size>=2?`<button class="primary-btn" data-stack-selected>Stack ${selectedBooks.size} books</button>`:''}${selectedBooks.size>=1?`<button class="mini-btn" data-unstack-selected>Unstack</button>`:''}<button class="soft-btn" data-open-receipt>🧾 Receipt &amp; Value</button></div></div><div class="shelf-toolbar"><div class="shelf-toolbar-group"><span class="eyebrow">Decor:</span>${['🪴','🕯️','🍂','🐱','✨','📖'].map(em=>`<button class="mini-btn" data-add-prop="${em}" title="Add ${em} to Shelf 1">＋ ${em}</button>`).join('')}<button class="mini-btn" data-v3-add-decor="plant">＋ Realistic Plant</button><button class="mini-btn" data-v3-add-decor="candle">＋ Realistic Candle</button><button class="mini-btn" data-v3-add-decor="cat">＋ Realistic Cat</button><button class="mini-btn" data-v3-add-decor="sparkles">＋ Crystal Star</button></div><div class="shelf-toolbar-group"><select class="book-shelf-select" style="max-width:120px" data-shelf-backdrop><option value="wood" ${sm.backdrop==='wood'?'selected':''}>Warm wood</option><option value="walnut" ${sm.backdrop==='walnut'?'selected':''}>Walnut</option><option value="cream" ${sm.backdrop==='cream'?'selected':''}>Cream</option><option value="midnight" ${sm.backdrop==='midnight'?'selected':''}>Midnight</option></select><button class="mini-btn" data-toggle-lights>${sm.lights?'Lights: On':'Lights: Off'}</button><button class="mini-btn" data-toggle-shadows>${sm.shadows?'Shadows: On':'Shadows: Off'}</button><button class="mini-btn" data-rebalance-shelves>Auto-fill shelves</button></div></div>${shelfHtml}</section><section class="panel" style="margin-top:13px"><div class="panel-head"><div><h3>FIND YOUR NEXT BOOK</h3></div><span class="muted" style="font-size:9px">Open Library</span></div><div class="input-row"><input class="field" id="book-search" placeholder="Search by book title or author…"><button class="primary-btn" data-search-books>Search</button></div><div id="book-search-results">${searchResults}</div><div class="divider"></div><div class="grid grid-3"><input class="field" id="book-title" placeholder="Book title"><input class="field" id="book-author" placeholder="Author"><input class="field" id="book-price" type="number" step="0.01" min="0" placeholder="Price € (optional)"></div><div class="input-row" style="margin-top:8px;flex-wrap:wrap"><label class="muted" style="font-size:9px;flex:1">Started reading on</label><input class="field" id="book-start" type="date" value="${todayKey()}"><input class="field" id="v3-cover-url" placeholder="Cover image URL (optional)" style="flex:2"><button type="button" class="mini-btn" id="v3-web-search">Search web covers</button><label class="mini-btn" style="cursor:pointer">Upload cover<input type="file" accept="image/*" id="v3-cover-file" hidden></label></div><div id="v3-web-results"></div><button class="soft-btn" data-book-add style="margin-top:8px">＋ Add manually</button></section><div class="grid grid-2" style="margin-top:13px"><section class="panel"><div class="panel-head"><h3>READING JOURNEY</h3><span class="pink serif">${sessions.reduce((a,x)=>a+x.minutes,0)} min</span></div>${logs}<div class="divider"></div><input class="field" id="manual-read-book" placeholder="Book title"><div class="input-row" style="margin-top:7px"><input class="field" id="manual-read-date" type="date" value="${todayKey()}"><input class="field" id="manual-read-min" type="number" min="1" max="600" placeholder="Minutes"></div><button class="soft-btn" data-read-log style="margin-top:8px">Save session</button></section><section class="panel"><div class="panel-head"><h3>BOOK DETAILS</h3></div>${books.map((b,i)=>{const cover=bookCoverUrl(b);return `<div class="book-record">${cover?`<img class="book-record-cover" loading="lazy" src="${cover}" alt="Cover of ${esc(b.title)}">`:`<div class="book-record-cover fallback" style="display:grid;place-items:center">✧</div>`}<div style="flex:1;min-width:0"><b>${esc(b.title)}</b><div class="muted" style="font-size:9px">${esc(b.author||'')} ${b.price?`· ${fmtEuro(b.price)}`:''}</div><div class="muted" style="font-size:9px;margin:5px 0">${esc(b.status||'Reading')} · ${b.pagesRead||0}/${b.pagesTotal||0} pp · ${'★'.repeat(b.rating||0)}</div><div class="input-row" style="flex-wrap:wrap"><select class="book-shelf-select" data-book-shelf="${i}"><option value="0" ${b.shelf===0?'selected':''}>Shelf 1</option><option value="1" ${b.shelf===1?'selected':''}>Shelf 2</option><option value="2" ${b.shelf===2?'selected':''}>Shelf 3</option></select><button class="mini-btn" data-open-book="${esc(b.id)}">Edit / Spine</button><button class="mini-btn" data-book-finish="${i}">${b.end?'Edit finish':'Finish'}</button><button class="remove" data-book-delete="${i}">×</button></div></div></div>`}).join('')||'<div class="empty">Add your first book to start your library.</div>'}</section></div>`;
+}
+function openBookModal(bookId){
+ const b=(S.books||[]).find(x=>x.id===bookId);if(!b)return;
+ const existing=document.getElementById('book-detail-dialog');if(existing)existing.remove();
+ const cover=bookCoverUrl(b);
+ const dlg=document.createElement('dialog');dlg.id='book-detail-dialog';dlg.className='bloom-dialog';
+ dlg.innerHTML=`<div class="bloom-dialog-head"><div><div class="eyebrow">BOOK DETAIL &amp; SPINE STUDIO</div><h2 class="serif" style="margin:2px 0 0;font-size:21px">${esc(b.title)}</h2></div><button type="button" class="icon-btn" id="bd-close">×</button></div><div class="bloom-dialog-body"><div class="book-tri-preview"><div class="spine-crop-box">${b.spineImage?`<img src="${esc(b.spineImage)}" alt="Spine">`:'<span>SPINE<br>GUIDE</span>'}</div><div class="spine-crop-box" style="border-style:solid">${cover?`<img src="${cover}" alt="Cover">`:'<span>FRONT COVER</span>'}</div><div class="spine-crop-box"><span>EDGE<br>${esc(b.edgeStyle||'plain')}</span></div></div><div class="star-row" id="bd-stars">${[1,2,3,4,5].map(n=>`<button type="button" class="star-btn" data-star="${n}">${n<=(b.rating||0)?'★':'☆'}</button>`).join('')}</div><div class="grid grid-2"><div><label class="eyebrow">STATUS</label><select class="field" id="bd-status" style="margin-top:4px">${['To Be Read','Reading','Finished'].map(st=>`<option value="${st}" ${b.status===st?'selected':''}>${st}</option>`).join('')}</select></div><div><label class="eyebrow">EDGE STYLE</label><select class="field" id="bd-edge" style="margin-top:4px">${['none','sprayed','gilded','marbled'].map(ed=>`<option value="${ed}" ${b.edgeStyle===ed?'selected':''}>${ed}</option>`).join('')}</select></div><div><label class="eyebrow">PAGES READ</label><input class="field" type="number" min="0" id="bd-read" value="${Number(b.pagesRead||0)}" style="margin-top:4px"></div><div><label class="eyebrow">TOTAL PAGES</label><input class="field" type="number" min="0" id="bd-total" value="${Number(b.pagesTotal||0)}" style="margin-top:4px"></div><div><label class="eyebrow">PRICE (€)</label><input class="field" type="number" step="0.01" min="0" id="bd-price" value="${Number(b.price||0)}" style="margin-top:4px"></div><div><label class="eyebrow">UPLOAD SPINE PHOTO</label><input class="field" type="file" accept="image/*" id="bd-spine-file" style="margin-top:4px"></div></div><div><label class="eyebrow">DESCRIPTION</label><textarea class="field" id="bd-desc" rows="2" placeholder="Blurb, trope, why you picked it up…">${esc(b.description||'')}</textarea></div><div><label class="eyebrow">YOUR NOTES</label><textarea class="field" id="bd-notes" rows="2" placeholder="Quotes, reflections…">${esc(b.notes||'')}</textarea></div><div class="input-row" style="justify-content:space-between;flex-wrap:wrap"><div class="input-row">${b.spineImage?'<button type="button" class="mini-btn" id="bd-clear-spine">Remove spine</button>':''}${b.stackGroup?'<button type="button" class="mini-btn" id="bd-unstack">Remove from stack</button>':''}</div><div class="input-row"><button type="button" class="soft-btn" id="bd-session">Start session</button><button type="button" class="primary-btn" id="bd-save">Save book</button></div></div></div>`;
+ document.body.appendChild(dlg);dlg.showModal();
+ let currentRating=Number(b.rating||0),pendingSpine=b.spineImage||'';
+ dlg.querySelector('#bd-close').onclick=()=>dlg.close();
+ dlg.querySelectorAll('[data-star]').forEach(btn=>btn.onclick=()=>{currentRating=Number(btn.dataset.star);dlg.querySelectorAll('[data-star]').forEach((s,i)=>s.textContent=i<currentRating?'★':'☆')});
+ dlg.querySelector('#bd-spine-file').onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=180;c.height=540;const ctx=c.getContext('2d'),scale=Math.max(180/img.width,540/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(180-w)/2,(540-h)/2,w,h);pendingSpine=c.toDataURL('image/jpeg',.78);dlg.querySelector('.book-tri-preview .spine-crop-box').innerHTML=`<img src="${pendingSpine}" alt="Spine">`};img.src=r.result};r.readAsDataURL(file)};
+ const clearBtn=dlg.querySelector('#bd-clear-spine');if(clearBtn)clearBtn.onclick=()=>{pendingSpine='';dlg.querySelector('.book-tri-preview .spine-crop-box').innerHTML='<span>SPINE<br>GUIDE</span>'};
+ const unstackBtn=dlg.querySelector('#bd-unstack');if(unstackBtn)unstackBtn.onclick=()=>{b.stackGroup='';save();dlg.close();render();toast('Removed from stack.')};
+ dlg.querySelector('#bd-session').onclick=()=>{const sel=document.getElementById('reading-book-select');if(sel)sel.value=b.title;dlg.close();toast(`Ready to read ${b.title} — hit Start reading.`)};
+ dlg.querySelector('#bd-save').onclick=()=>{b.rating=currentRating;b.status=dlg.querySelector('#bd-status').value;b.edgeStyle=dlg.querySelector('#bd-edge').value;b.pagesRead=Math.max(0,Number(dlg.querySelector('#bd-read').value||0));b.pagesTotal=Math.max(0,Number(dlg.querySelector('#bd-total').value||0));b.price=Math.max(0,Number(dlg.querySelector('#bd-price').value||0));b.spineImage=pendingSpine;b.description=dlg.querySelector('#bd-desc').value;b.notes=dlg.querySelector('#bd-notes').value;if(b.status==='Finished'&&!b.end)b.end=todayKey();if(b.status!=='Finished')b.end='';save();dlg.close();render();toast('Book saved.')};
+ dlg.addEventListener('close',()=>dlg.remove(),{once:true});
+}
+function openReceiptModal(){
+ const books=S.books||[];const existing=document.getElementById('receipt-dialog');if(existing)existing.remove();
+ const dlg=document.createElement('dialog');dlg.id='receipt-dialog';dlg.className='bloom-dialog';
+ const renderBody=()=>{
+  const checked=books.filter(b=>b.priceChecked!==false),total=checked.reduce((a,b)=>a+Number(b.price||0),0),usedMult=S.shelfMeta?.usedEstimate?0.55:1,displayTotal=total*usedMult;
+  const mostExp=checked.reduce((best,b)=>Number(b.price||0)>Number(best?.price||0)?b:best,null);
+  dlg.innerHTML=`<div class="bloom-dialog-head"><div><div class="eyebrow">LIBRARY VALUE &amp; RECEIPT</div><h2 class="serif" style="margin:2px 0 0;font-size:21px">2027 Bloom Library</h2></div><button type="button" class="icon-btn" id="rc-close">×</button></div><div class="bloom-dialog-body"><div class="input-row" style="justify-content:space-between;flex-wrap:wrap"><label class="input-row" style="font-size:10px"><input type="checkbox" class="check" id="rc-used" ${S.shelfMeta?.usedEstimate?'checked':''}><span>Secondhand / used estimate (~55%)</span></label><div class="input-row"><button type="button" class="mini-btn" id="rc-all">Select all</button><button type="button" class="mini-btn" id="rc-none">Clear</button></div></div><div class="receipt-total">${fmtEuro(displayTotal)}</div><div class="receipt-paper"><div style="text-align:center;font:600 15px var(--serif);margin-bottom:8px">${esc(S.title||'2027 Bloom')} · RECEIPT</div>${books.length?books.map(b=>`<label class="receipt-line"><span class="input-row" style="gap:6px"><input type="checkbox" class="check" data-rc-id="${esc(b.id)}" ${b.priceChecked!==false?'checked':''}><span>${esc(b.title)}</span></span><b>${fmtEuro(Number(b.price||0)*usedMult)}</b></label>`).join(''):'<div class="muted" style="text-align:center">Add prices to books to build your receipt.</div>'}<div class="divider"></div><div class="receipt-line"><span>Books counted</span><b>${checked.length}</b></div><div class="receipt-line"><span>Most expensive</span><b>${mostExp?`${esc(mostExp.title)} (${fmtEuro(Number(mostExp.price||0)*usedMult)})`:'—'}</b></div><div class="receipt-line"><span><b>Total</b></span><b>${fmtEuro(displayTotal)}</b></div></div><div class="input-row" style="justify-content:flex-end"><button type="button" class="primary-btn" id="rc-copy">Copy summary</button></div></div>`;
+  dlg.querySelector('#rc-close').onclick=()=>dlg.close();
+  dlg.querySelector('#rc-used').onchange=e=>{S.shelfMeta.usedEstimate=e.target.checked;save();renderBody();render()};
+  dlg.querySelector('#rc-all').onclick=()=>{books.forEach(b=>b.priceChecked=true);save();renderBody();render()};
+  dlg.querySelector('#rc-none').onclick=()=>{books.forEach(b=>b.priceChecked=false);save();renderBody();render()};
+  dlg.querySelectorAll('[data-rc-id]').forEach(cb=>cb.onchange=()=>{const bk=books.find(x=>x.id===cb.dataset.rcId);if(bk){bk.priceChecked=cb.checked;save();renderBody();render()}});
+  dlg.querySelector('#rc-copy').onclick=()=>{navigator.clipboard?.writeText(`${S.title} Library Receipt: ${checked.length} books · ${fmtEuro(displayTotal)}`).catch(()=>{});toast('Receipt summary copied.')};
+ };
+ document.body.appendChild(dlg);renderBody();dlg.showModal();dlg.addEventListener('close',()=>dlg.remove(),{once:true});
 }
 async function searchBooks(){
  const input=document.getElementById('book-search'),q=input?.value.trim();
@@ -1380,308 +1546,359 @@ function moneyPage(){
    <div><label class="eyebrow">DATE</label><input class="field" id="m-date" type="date" value="${moneyMonthCursor}-01" style="margin-top:4px"></div>
    <div class="span-2"><label class="eyebrow">DESCRIPTION</label><input class="field" id="m-name" required placeholder="Groceries, Vinted payout, jacket…" style="margin-top:4px"></div>
    <div><label class="eyebrow">ORIGINAL AMOUNT (€)</label><input class="field" id="m-amount" type="number" step="0.01" min="0.01" required placeholder="0.00" style="margin-top:4px"></div>
-   <div class="span-2" id="m-instalment-preview" style="padding:8px 11px;border-radius:10px;border:1px dashed var(--line2);background:var(--panel2);font-size:9.5px;color:var(--muted)">Select an instalment plan to preview interest, total repayment, and per-instalment amount.</div>
-   <div style="display:flex;justify-content:flex-end"><button type="submit" class="primary-btn">＋ Save to ${esc(moneyMonthCursor)}</button></div>
+   <div class="span-2" id="m-instalment-preview" style="padding:8px 10px;border-radius:10px;border:1px dashed var(--line2);background:var(--panel2);font-size:10px;color:var(--muted)">One-time payment — no instalment schedule required.</div>
+   <div style="display:flex;justify-content:flex-end"><button type="submit" class="primary-btn" style="width:100%">＋ Add entry</button></div>
   </form>
  </section>
 
  <div class="money-grid-2">
-  <section class="panel">
-   <div class="panel-head"><h3>INCOME SPLIT</h3><span class="mint serif">${fmtEuro(st.totalIn)}</span></div>
-   <div class="money-split-item"><div class="money-split-top"><span>Bank / Cash Incoming</span><b>${fmtEuro(st.bankIn)}</b></div><div class="money-meter"><span style="width:${pct(st.bankIn,maxBar)}%;background:var(--mint)"></span></div></div>
-   <div class="money-split-item"><div class="money-split-top"><span>PayPal Incoming</span><b>${fmtEuro(st.paypalIn)}</b></div><div class="money-meter"><span style="width:${pct(st.paypalIn,maxBar)}%;background:var(--lav)"></span></div></div><div class="money-split-item"><div class="money-split-top"><span>Salary (bank or PayPal)</span><b>${fmtEuro(st.salaryIn)}</b></div><div class="money-meter"><span style="width:${pct(st.salaryIn,maxBar)}%;background:var(--pink)"></span></div></div>
+  <section class="panel"><div class="panel-head"><h3>INCOME BREAKDOWN</h3><span class="mint serif">${fmtEuro(st.totalIn)}</span></div>
+   <div class="money-split-item"><div class="money-split-top"><span>Bank / Cash In</span><b>${fmtEuro(st.bankIn)}</b></div><div class="money-meter"><span style="width:${Math.round(st.bankIn/maxBar*100)}%;background:var(--mint)"></span></div></div>
+   <div class="money-split-item"><div class="money-split-top"><span>PayPal In</span><b>${fmtEuro(st.paypalIn)}</b></div><div class="money-meter"><span style="width:${Math.round(st.paypalIn/maxBar*100)}%;background:var(--lav)"></span></div></div>
   </section>
-  <section class="panel">
-   <div class="panel-head"><h3>EXPENSES SPLIT</h3><span class="danger serif">${fmtEuro(st.totalOut)}</span></div>
-   <div class="money-split-item"><div class="money-split-top"><span>Standard (Bank/Cash/Card)</span><b>${fmtEuro(st.stdOut)}</b></div><div class="money-meter"><span style="width:${pct(st.stdOut,maxBar)}%;background:var(--peach)"></span></div></div>
-   <div class="money-split-item"><div class="money-split-top"><span>PayPal Outgoing</span><b>${fmtEuro(st.paypalOut)}</b></div><div class="money-meter"><span style="width:${pct(st.paypalOut,maxBar)}%;background:var(--blue)"></span></div></div>
-   <div class="money-split-item"><div class="money-split-top"><span>Scalapay Installments (this month)</span><b>${fmtEuro(st.spMonthTotal)}</b></div><div class="money-meter"><span style="width:${pct(st.spMonthTotal,maxBar)}%;background:var(--pink)"></span></div></div>
+  <section class="panel"><div class="panel-head"><h3>EXPENSE BREAKDOWN</h3><span class="danger serif">${fmtEuro(st.totalOut)}</span></div>
+   <div class="money-split-item"><div class="money-split-top"><span>Standard Out (Bank / Cash)</span><b>${fmtEuro(st.stdOut)}</b></div><div class="money-meter"><span style="width:${Math.round(st.stdOut/maxBar*100)}%;background:var(--peach)"></span></div></div>
+   <div class="money-split-item"><div class="money-split-top"><span>PayPal Out</span><b>${fmtEuro(st.paypalOut)}</b></div><div class="money-meter"><span style="width:${Math.round(st.paypalOut/maxBar*100)}%;background:var(--blue)"></span></div></div>
+   <div class="money-split-item"><div class="money-split-top"><span>Scalapay (slices due in ${moneyMonthCursor})</span><b>${fmtEuro(st.spMonthTotal)}</b></div><div class="money-meter"><span style="width:${Math.round(st.spMonthTotal/maxBar*100)}%;background:var(--pink)"></span></div></div>
   </section>
  </div>
 
  <div class="money-charts-grid">
-  <section class="panel"><div class="panel-head"><h3>INCOME VS EXPENSES</h3><span class="eyebrow">${esc(moneyMonthCursor)}</span></div><div class="money-chart-box"><canvas id="money-bar-canvas"></canvas></div></section>
-  <section class="panel"><div class="panel-head"><h3>OBLIGATIONS &amp; SHARE</h3><span class="eyebrow">EXPENSES</span></div><div class="money-chart-box"><canvas id="money-donut-canvas"></canvas></div></section>
+  <section class="panel"><div class="panel-head"><h3>INCOME VS EXPENSE CHANNELS</h3><span class="muted" style="font-size:9px">${esc(formatYM(moneyMonthCursor))}</span></div><div class="money-chart-box"><canvas id="money-bar-canvas"></canvas></div></section>
+  <section class="panel"><div class="panel-head"><h3>SPENDING MIX</h3><span class="muted" style="font-size:9px">Standard · PayPal · Scalapay</span></div><div class="money-chart-box"><canvas id="money-donut-canvas"></canvas></div></section>
  </div>
 
- <section class="panel" style="margin-bottom:13px">
-  <div class="panel-head"><div><h3>SCALAPAY 3-SLICE SCHEDULE</h3><div class="eyebrow" style="margin-top:4px">Toggle individual slices paid or unpaid</div></div><span class="pink serif">${plans.length} plans</span></div>
-  ${plansHtml}
- </section>
+ <section class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h3>PAYPAL &amp; SCALAPAY INSTALMENT PLANS</h3><div class="eyebrow" style="margin-top:4px">Original amount, interest, total to repay, per instalment, remaining balance &amp; dates</div></div><span class="pink serif">${fmtEuro(st.spMonthUnpaid)} unpaid this month</span></div>${plansHtml}</section>
 
- <section class="panel" style="margin-bottom:13px">
-  <div class="panel-head">
-   <div><h3>SAVINGS &amp; MONEY OBJECTIVES</h3><div class="eyebrow" style="margin-top:4px">Money put into a savings goal is removed from monthly expenses (not counted as spending)</div></div>
-   <div class="input-row">
-    <span class="mint serif" style="font-size:15px">${fmtEuro(st.savedThisMonth)} saved in ${esc(moneyMonthCursor)}</span>
-    <button class="primary-btn" data-savings-add>＋ New objective</button>
-   </div>
-  </div>
-  <div class="savings-grid">
-   ${(S.savings||[]).map((g,gi)=>{
-    const target=Math.max(0,Number(g.target||0));
-    const saved=Math.max(0,Number(g.saved||0));
-    const p=target>0?Math.min(100,Math.round((saved/target)*100)):0;
-    const hist=Array.isArray(g.history)?g.history.slice(-3).reverse():[];
-    return `<div class="savings-card">
-     <div class="savings-card-top">
-      <div><b>${esc(g.name||'Savings goal')}</b><div class="muted" style="font-size:9px">${fmtEuro(saved)} of ${target>0?fmtEuro(target):'open target'} · ${target>0?p+'%':'ongoing'}</div></div>
-      <button class="remove" data-savings-del="${gi}" title="Remove objective">×</button>
-     </div>
-     <div class="savings-bar"><span style="width:${p}%"></span></div>
-     <div class="savings-actions">
-      <input class="field small" type="number" step="0.01" min="0.01" placeholder="€ amount" data-savings-amt="${gi}" style="max-width:105px">
-      <button class="soft-btn" data-savings-deposit="${gi}">＋ Save (off expenses)</button>
-      <button class="mini-btn" data-savings-target="${gi}">Target</button>
-     </div>
-     ${hist.length?`<div class="savings-log">${hist.map(h=>`<div>+${fmtEuro(h.amount)} · ${esc(h.date||'')}</div>`).join('')}</div>`:''}
-    </div>`;
-   }).join('')||'<div class="empty">Create your first savings objective to start putting money aside without counting it as an expense.</div>'}
-  </div>
- </section>
-
- <section class="panel">
-  <div class="panel-head"><div><h3>MONTHLY LEDGER</h3><div class="eyebrow" style="margin-top:4px">${esc(formatYM(moneyMonthCursor))}</div></div><div class="chip-row" style="margin:0">${[['all','All'],['bank','Bank/Cash'],['paypal','PayPal'],['scalapay','Scalapay']].map(([k,l])=>`<button class="chip ${moneyChannelFilter===k?'active':''}" data-money-filter="${k}">${l}</button>`).join('')}</div></div>
-  ${ledgerHtml}
- </section>`;
+ <div class="grid grid-2">
+  <section class="panel"><div class="panel-head"><h3>LEDGER (${ledger.length})</h3><div class="chip-row" style="margin:0"><button class="chip ${moneyChannelFilter==='all'?'active':''}" data-money-filter="all">All</button><button class="chip ${moneyChannelFilter==='bank'?'active':''}" data-money-filter="bank">Bank</button><button class="chip ${moneyChannelFilter==='paypal'?'active':''}" data-money-filter="paypal">PayPal</button><button class="chip ${moneyChannelFilter==='scalapay'?'active':''}" data-money-filter="scalapay">Scalapay</button></div></div>${ledgerHtml}</section>
+  <section class="panel"><div class="panel-head"><h3>SAVINGS GOALS</h3><button class="mini-link" data-saving-add>＋ Add goal</button></div>${(S.savings||[]).length?`<div class="savings-grid">${S.savings.map((x,i)=>{const tgt=Number(x.target||0),svd=Number(x.saved||0),pc=tgt>0?Math.min(100,Math.round(svd/tgt*100)):0,rem=Math.max(0,tgt-svd),hist=Array.isArray(x.history)?x.history:[];return `<div class="savings-card"><div class="savings-card-top"><div><b>${esc(x.name)}</b><span class="muted" style="font-size:9px">${fmtEuro(svd)} saved of ${fmtEuro(tgt)} (${pc}%)</span></div><button class="remove" data-saving-del="${i}" title="Delete goal">×</button></div><div class="savings-bar"><span style="width:${pc}%"></span></div><div class="muted" style="font-size:9px">${rem>0?`${fmtEuro(rem)} left to reach goal`:'Goal reached! 🎉'}</div><div class="savings-actions"><input class="field" type="number" step="0.01" min="0.01" id="sav-add-${i}" placeholder="€ amount" style="width:92px"><button class="primary-btn" data-saving-deposit="${i}" style="padding:6px 11px;font-size:10px">＋ Save</button><button class="soft-btn" data-saving-edit="${i}" style="padding:6px 10px;font-size:10px">Edit</button></div>${hist.length?`<div class="savings-log">${hist.slice(-3).reverse().map(h=>`<div>+${fmtEuro(h.amount)} · ${esc(h.date||'')}</div>`).join('')}</div>`:''}</div>`}).join('')}</div>`:'<div class="empty">Create a savings goal to track deposits (deposits reduce your monthly expenses).</div>'}</section>
+ </div>`;
 }
 
-function settingsPage(){return `${head('Make the space feel like yours','Your <em>settings</em>','Personalise your planner and keep a backup of your year.')}<div class="grid grid-2"><section class="panel"><h3>YOUR YEAR</h3><label class="eyebrow" style="display:block;margin:12px 0 5px">PLANNER TITLE</label><input class="field" data-setting="title" value="${esc(S.title)}"><label class="eyebrow" style="display:block;margin:12px 0 5px">WORD OF THE YEAR</label><input class="field" data-setting="word" value="${esc(S.word)}"><label class="eyebrow" style="display:block;margin:12px 0 5px">YOUR VISION</label><textarea class="field" data-setting="vision">${esc(S.vision)}</textarea><label class="eyebrow" style="display:block;margin:12px 0 5px">AFFIRMATION</label><textarea class="field" data-setting="affirmation">${esc(S.affirmation)}</textarea></section><section class="panel"><h3>APPEARANCE STUDIO</h3><div class="appearance-options"><button class="appearance-choice" data-appearance="light">☼ Light mode ${S.settings.appearance==='light'?'✓':''}</button><button class="appearance-choice" data-appearance="dark">☾ Dark mode ${S.settings.appearance==='dark'?'✓':''}</button></div><div class="eyebrow" style="margin:14px 0 8px">CHOOSE A COLOUR WORLD</div><div class="palette-grid"><button class="palette-choice" data-palette="rose"><i class="swatch rose"></i>Rose quartz ${S.settings.palette==='rose'?'✓':''}</button><button class="palette-choice" data-palette="lavender"><i class="swatch lavender"></i>Lavender ${S.settings.palette==='lavender'?'✓':''}</button><button class="palette-choice" data-palette="sage"><i class="swatch sage"></i>Sage garden ${S.settings.palette==='sage'?'✓':''}</button><button class="palette-choice" data-palette="blue"><i class="swatch blue"></i>Powder blue ${S.settings.palette==='blue'?'✓':''}</button><button class="palette-choice" data-palette="peach"><i class="swatch peach"></i>Peach cream ${S.settings.palette==='peach'?'✓':''}</button><button class="palette-choice" data-palette="midnight"><i class="swatch midnight"></i>Midnight plum ${S.settings.palette==='midnight'?'✓':''}</button></div></section><section class="panel"><h3>BACKUP &amp; RESTORE</h3><button class="primary-btn" data-export>↓ Export my planner</button><div class="divider"></div><input type="file" class="field" id="import-file" accept="application/json,.json"><button class="soft-btn" data-import style="margin-top:8px">Restore backup</button><div class="divider"></div><button class="mini-btn" data-reset>Reset all planner data</button></section></div>`}
+function applyAppearance(){
+ const a=S.settings.appearance==='dark'?'dark':'light';
+ const p=S.settings.palette||'rose';
+ document.documentElement.dataset.appearance=a;
+ document.documentElement.dataset.palette=p;
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=a==='dark'?'#17131c':'#f7f3f0';
+}
+function settingsPage(){
+ const palettes=[['rose','Rose'],['lavender','Lavender'],['sage','Sage'],['blue','Sky'],['peach','Peach'],['midnight','Midnight']];
+ return `${head('Make it yours','Your <em>settings</em>','Choose your mood, colour palette, reminders and backups. Everything saves automatically in your browser.')}<div class="grid grid-2"><section class="panel"><h3>APPEARANCE &amp; PALETTE</h3><div class="eyebrow" style="margin-top:10px">MODE</div><div class="appearance-options"><button class="appearance-choice ${S.settings.appearance==='light'?'active':''}" data-appearance="light">☀ Light mode</button><button class="appearance-choice ${S.settings.appearance==='dark'?'active':''}" data-appearance="dark">☾ Dark mode</button></div><div class="eyebrow" style="margin:15px 0 8px">COLOUR PALETTE</div><div class="palette-grid">${palettes.map(([id,name])=>`<button class="palette-choice ${S.settings.palette===id?'active':''}" data-palette="${id}"><span class="swatch ${id}"></span><span>${name}</span></button>`).join('')}</div></section><section class="panel"><h3>PLANNER DETAILS</h3><label class="eyebrow" style="display:block;margin:10px 0 5px">TITLE</label><input class="field" id="set-title" value="${esc(S.title)}"><label class="eyebrow" style="display:block;margin:10px 0 5px">WORD OF THE YEAR</label><input class="field" id="set-word" value="${esc(S.word)}"><label class="eyebrow" style="display:block;margin:10px 0 5px">VISION STATEMENT</label><textarea class="field" id="set-vision" rows="2">${esc(S.vision)}</textarea><label class="eyebrow" style="display:block;margin:10px 0 5px">AFFIRMATION</label><textarea class="field" id="set-affirm" rows="2">${esc(S.affirmation)}</textarea><button class="primary-btn" data-save-settings style="margin-top:11px">Save changes</button></section></div><section class="panel" style="margin-top:13px"><h3>BACKUP &amp; DATA</h3><div class="input-row" style="flex-wrap:wrap;margin-top:10px"><button class="soft-btn" data-export>Export JSON backup</button><label class="soft-btn" style="cursor:pointer">Import JSON backup<input type="file" accept=".json" id="import-json" hidden></label><button class="mini-btn" data-reset style="color:var(--danger)">Reset planner</button></div></section>`;
+}
 
-function applyAppearance(){const root=document.documentElement;root.dataset.appearance=S.settings.appearance||'light';root.dataset.palette=S.settings.palette||'rose';}
 function render(){
- destroyMoneyCharts();
- const savedScroll=window.scrollY;
  applyAppearance();
+ document.getElementById('brand-name').textContent=S.title||'2027 Bloom';
  nav();
- const views={home:wheel,dashboard,today:todayPage,goals:goalsPage,habits:habitsPage,plans:plansPage,month:monthPage,timetable:timetablePage,vision:visionPage,journal:journalPage,study:studyPage,reading:readingPage,travel:travelPage,money:moneyPage,settings:settingsPage};
- document.getElementById('view').innerHTML=(views[page]||wheel)();
- const brand=document.getElementById('brand-name');
- if(brand)brand.textContent=S.title||'2027 Bloom';
- document.title=(S.title||'2027 Bloom')+' — Vision & Life Planner';
- if(page==='money')mountMoneyCharts(moneyMonthCursor);
- requestAnimationFrame(()=>window.scrollTo({top:savedScroll,behavior:'instant'}));
+ const view=document.getElementById('view');
+ destroyMoneyCharts();
+ const map={home:wheel,dashboard,today:todayPage,goals:goalsPage,habits:habitsPage,plans:plansPage,timetable:timetablePage,month:monthPage,vision:visionPage,journal:journalPage,study:studyPage,reading:readingPage,travel:travelPage,money:moneyPage,settings:settingsPage};
+ view.innerHTML=(map[page]||wheel)();
+ if(page==='money'){
+  setTimeout(()=>mountMoneyCharts(moneyMonthCursor),20);
+ }
 }
-function askText(message,placeholder=''){const v=prompt(message,placeholder);return v===null?null:v.trim()}
-function addTask(part,day=todayKey()){const text=askText(`Add a ${part.toLowerCase()} task`);if(!text)return;getTasks(day,part).push({text,done:false,time:''});save();render()}
-function addGoal(){const name=askText('What is your goal?');if(!name)return;const target=askText('Why does this goal matter to you?','A small step towards the life I want.');if(target===null)return;const category=askText('Choose a category: Body, Mind, Love, Work, Money or Joy','Mind')||'Mind';S.goals.push({id:'goal'+Date.now(),name,category,target,steps:['Choose the first small step'],done:[]});save();goalFilter='All';render()}
-function goalEdit(id){const g=S.goals.find(x=>x.id===id);if(!g)return;const name=askText('Edit goal name',g.name);if(!name)return;const target=askText('Edit what this goal means to you',g.target);if(target===null)return;g.name=name;g.target=target;save();render()}
-function addHabit(){const h=askText('What habit would you like to track?');if(!h)return;S.habits.push(h);save();render()}
-function addTest(){const subject=askText('Which subject?','Economia Aziendale');if(!subject)return;const name=askText('What is the test or deadline?');if(!name)return;const date=askText('Date (YYYY-MM-DD)','2027-02-01');if(date===null)return;S.tests.push({subject,name,date});save();render()}
-function saveQuick(){const k=todayKey();S.quickNotes=S.quickNotes||{};S.quickNotes[k]=document.querySelector('[data-journal-quick]')?.value||'';S.journal.push({date:dateLabel(),title:'Daily check-in',body:S.quickNotes[k]});save();toast('Saved in your journal.');render()}
-function nextPrompt(){const a=['What am I proud of myself for today?','What do I want to make more room for?','What did I learn about myself this week?','What would I tell the version of me from one year ago?'];document.getElementById('prompt-text').textContent=a[Math.floor(Math.random()*a.length)]}
-function timerTick(){if(!timer.running)return;timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));const el=document.getElementById('timer-display');if(el)el.textContent=fmtTime(timer.left);if(timer.left<=0){timer.running=false;toast('Your study session is complete.');save();render()}}
+function askText(label,fallback=''){const v=prompt(label,fallback);return v===null?null:v.trim()}
+function quickAdd(){const v=askText('Add a task for today:');if(!v)return;getTasks(todayKey(),'Morning').push({text:v,done:false,time:''});save();if(page==='today'||page==='plans')render();toast('Added to your day.')}
 
-function runClick(e){
- const b=e.target.closest('button,[data-page],path.orbit-seg,[data-trip-open]');
- if(!b)return;
- const d=b.dataset;
- if(d.tripDelete!==undefined){e.stopPropagation();if(confirm('Remove this trip?')){const t=S.trips[+d.tripDelete];if(t){const tag=`[Trip: ${t.destination}]`;S.expenses=(S.expenses||[]).filter(x=>x.tripTag!==tag);Object.keys(S.moneyMonths||{}).forEach(ym=>{const mm=ensureMoneyMonth(ym);mm.expenses.standard=mm.expenses.standard.filter(x=>x.tripTag!==tag);mm.expenses.paypal=mm.expenses.paypal.filter(x=>x.tripTag!==tag);mm.expenses.scalapay=(mm.expenses.scalapay||[]).filter(x=>x.tripTag!==tag);});S.calendarEvents=(S.calendarEvents||[]).filter(x=>!String(x.id||'').includes(t.destination));S.trips.splice(+d.tripDelete,1);save();render()}}return}
- if(d.tripSpend!==undefined){e.stopPropagation();openTripDialog(+d.tripSpend,true);return}
- if(d.tripDone!==undefined){e.stopPropagation();const t=S.trips[+d.tripDone];if(t){t.done=!t.done;save();render()}return}
- if(d.tripOpen!==undefined){openTripDialog(+d.tripOpen,false);return}
- if(d.tripSyncAll!==undefined){(S.trips||[]).forEach(t=>{syncTripCalendarDates(t);syncTripToMoneyAndPlans(t,{pushUnpaidToTasks:true});});render();toast('All trips synced with Money, Plans & Calendar.');return}
- if(d.page){page=d.page;moneyResetArmed=false;window.scrollTo({top:0,behavior:'instant'});render();return}
- if(d.quickAdd!==undefined){page='month';render();setTimeout(openCalendarEventDialog,0);return}
- if(d.openDate){selectedDate=d.openDate;page='today';render();return}
- if(d.calendarAdd!==undefined){openCalendarEventDialog();return}
- if(d.weekAdd){const part=askText('When should this task happen? Morning, Afternoon or Evening','Afternoon');if(part)addTask(part,d.weekAdd);return}
- if(d.appearance){S.settings.appearance=d.appearance;save();applyAppearance();render();return}
- if(d.palette){S.settings.palette=d.palette;save();applyAppearance();render();return}
- if(d.filter){goalFilter=d.filter;render();return}
- if(d.week!==undefined){S.weeklyMarks[d.week]=!S.weeklyMarks[d.week];save();render();return}
- if(d.addTask){addTask(d.addTask);return}
- if(d.delTask){const day=d.taskDay||todayKey();getTasks(day,d.delTask).splice(+d.index,1);save();render();return}
- if(d.goalStep){const g=S.goals.find(x=>x.id===d.goalStep);if(g){g.done[+d.step]=!g.done[+d.step];save();render()}return}
- if(d.addGoal!==undefined){addGoal();return}
- if(d.goalAddStep){const g=S.goals.find(x=>x.id===d.goalAddStep);if(g){const step=askText('What is the next small step?');if(step){g.steps.push(step);g.done.push(false);save();render()}}return}
- if(d.goalEdit){goalEdit(d.goalEdit);return}
- if(d.addHabit!==undefined){addHabit();return}
- if(d.removeHabit!==undefined){if(confirm('Remove this habit from your tracker?')){S.habits.splice(+d.removeHabit,1);save();render()}return}
- if(d.habitDay){const i=+d.habitIndex;S.dailyHabits[d.habitDay]=S.dailyHabits[d.habitDay]||{};S.dailyHabits[d.habitDay][i]=!S.dailyHabits[d.habitDay][i];save();render();return}
- if(d.journalPrompt){nextPrompt();return}
- if(d.saveQuick!==undefined){saveQuick();return}
- if(d.mood){S.moods[todayKey()]=d.mood;save();render();return}
- if(d.water!==undefined){const k=todayKey(),n=+d.water;S.water[k]=(S.water[k]||0)>=n?n-1:n;save();render();return}
- if(d.journalSave!==undefined){const title=document.getElementById('journal-title').value,body=document.getElementById('journal-body').value;if(!body.trim())return toast('Write a few words before saving.');S.journal.push({date:dateLabel(),title,body});save();toast('Journal entry saved.');render();return}
- if(d.journalDelete!==undefined){if(confirm('Delete this journal entry?')){S.journal.splice(+d.journalDelete,1);save();render()}return}
- if(d.month){monthCursor.setMonth(monthCursor.getMonth()+Number(d.month));render();return}
- if(d.timerMode){timer.mode=d.timerMode;timer.left=d.timerMode==='Focus'?25*60:5*60;timer.running=false;render();return}
- if(d.timerToggle!==undefined){if(timer.running){timer.running=false;clearInterval(timerHandle)}else{timer.end=Date.now()+timer.left*1000;timer.running=true;clearInterval(timerHandle);timerHandle=setInterval(timerTick,250)}render();return}
- if(d.timerReset!==undefined){timer.running=false;clearInterval(timerHandle);timer.left=timer.mode==='Focus'?25*60:5*60;render();return}
- if(d.readMin){readingTimer.running=false;clearInterval(readingHandle);readingTimer.total=+d.readMin*60;readingTimer.left=readingTimer.total;render();return}
- if(d.readToggle!==undefined){if(readingTimer.running){readingTimer.running=false;clearInterval(readingHandle)}else{readingTimer.end=Date.now()+readingTimer.left*1000;readingTimer.running=true;clearInterval(readingHandle);readingHandle=setInterval(()=>{readingTimer.left=Math.max(0,Math.ceil((readingTimer.end-Date.now())/1000));const el=document.getElementById('reading-clock');if(el)el.textContent=fmtTime(readingTimer.left);const bar=document.getElementById('reading-bar');if(bar)bar.style.width=(100-readingTimer.left/readingTimer.total*100)+'%';if(readingTimer.left<=0){readingTimer.running=false;clearInterval(readingHandle);const mins=Math.round(readingTimer.total/60),book=document.getElementById('reading-book-select')?.value||'Reading session';S.readingSessions=S.readingSessions||[];S.readingSessions.push({book,date:todayKey(),minutes:mins});save();toast('Reading session complete.');render()}},250)}render();return}
- if(d.readReset!==undefined){readingTimer.running=false;clearInterval(readingHandle);readingTimer.left=readingTimer.total;render();return}
- if(d.searchBooks!==undefined){searchBooks();return}
- if(d.addSearchBook!==undefined){const b=bookSearchResults[+d.addSearchBook];if(!b)return;S.books=S.books||[];if(S.books.some(x=>x.key&&x.key===b.key))return toast('That book is already on your shelf.');S.books.push({key:b.key,title:b.title||'Untitled',author:(b.author_name||[]).slice(0,2).join(', '),cover:b.cover_i||0,start:todayKey(),end:'',shelf:0});save();render();toast('Added to your bookshelf.');return}
- if(d.bookAdd!==undefined){const title=document.getElementById('book-title').value.trim();if(!title)return toast('Add the book title first.');S.books=S.books||[];S.books.push({title,author:document.getElementById('book-author').value.trim(),start:document.getElementById('book-start').value||todayKey(),end:'',cover:0,shelf:0});save();render();return}
- if(d.bookFinish!==undefined){const b=S.books[+d.bookFinish];if(b){const date=askText('Finished date (YYYY-MM-DD)',todayKey());if(date){b.end=date;save();render()}}return}
- if(d.bookDelete!==undefined){S.books.splice(+d.bookDelete,1);save();render();return}
- if(d.readLog!==undefined){const book=document.getElementById('manual-read-book').value.trim(),date=document.getElementById('manual-read-date').value||todayKey(),minutes=+document.getElementById('manual-read-min').value;if(!book||minutes<1)return toast('Add a book title and the minutes read.');S.readingSessions=S.readingSessions||[];S.readingSessions.push({book,date,minutes});save();render();return}
- if(d.tripAdd!==undefined){addTrip();return}
- if(d.wishAdd!==undefined){const place=askText('Which place is on your travel wishlist?');if(place){const note=askText('A note (optional)','');S.travelWishlist=S.travelWishlist||[];S.travelWishlist.push({place,note});save();render()}return}
- if(d.wishDelete!==undefined){S.travelWishlist.splice(+d.wishDelete,1);save();render();return}
- if(d.wishPlan!==undefined){const w=S.travelWishlist[+d.wishPlan];if(w){const country=askText('Country (optional)','')||'';const start=askText('Departure date (YYYY-MM-DD)',todayKey())||'';const end=askText('Return date (YYYY-MM-DD)',start)||'';const trip={destination:w.place,country,start,end,budget:0,spent:0,done:false,notes:'',itinerary:[],expenses:[]};S.trips.push(trip);S.travelWishlist.splice(+d.wishPlan,1);syncTripCalendarDates(trip);save();render();openTripDialog(S.trips.length-1,false)}return}
- if(d.packAdd!==undefined){const item=askText('What should be on your packing list?');if(item){S.travelPacking.push(item);save();render()}return}
- if(d.packReset!==undefined){S.travelPacked={};save();render();return}
- if(d.showerNotify!==undefined){showerNotify();return}
- if(d.flashFlip!==undefined){cardFlipped=!cardFlipped;render();return}
- if(d.flashNext!==undefined){cardIndex++;cardFlipped=false;render();return}
- if(d.flashPrev!==undefined){cardIndex=Math.max(0,cardIndex-1);cardFlipped=false;render();return}
- if(d.flashDelete!==undefined){if(S.flashcards.length){S.flashcards.splice(cardIndex%S.flashcards.length,1);cardIndex=0;cardFlipped=false;save();render()}return}
- if(d.flashAdd!==undefined){const q=document.getElementById('flash-q').value.trim(),a=document.getElementById('flash-a').value.trim();if(!q||!a)return toast('Add both a question and an answer.');S.flashcards.push([q,a]);save();render();return}
- if(d.addTest!==undefined){addTest();return}
- if(d.testDelete!==undefined){S.tests.splice(+d.testDelete,1);save();render();return}
- if(d.savingsAdd!==undefined){
-  const name=askText('Savings objective name (e.g. Galway 2028, Emergency fund)');if(!name)return;
-  const target=Math.max(0,Number(askText('Target amount in € (0 for open-ended)','500')||'0'));
-  S.savings=S.savings||[];
-  S.savings.push({name,target:Number.isFinite(target)?target:0,saved:0,history:[]});
-  save();render();toast('Savings objective created.');return;
- }
- if(d.savingsDeposit!==undefined){
-  const gi=+d.savingsDeposit,g=S.savings?.[gi];if(!g)return;
-  const inp=document.querySelector(`[data-savings-amt="${gi}"]`);
-  let amt=Number(inp?.value||0);
-  if(!amt||amt<=0){const raw=askText(`How much € to put into "${g.name}"? (Removed from ${moneyMonthCursor} expenses)`,'25');amt=Number(raw||0);}
-  if(!Number.isFinite(amt)||amt<=0)return toast('Enter a valid amount.');
-  g.saved=Number((Number(g.saved||0)+amt).toFixed(2));
-  g.history=Array.isArray(g.history)?g.history:[];
-  g.history.push({date:`${moneyMonthCursor}-01`,amount:Number(amt.toFixed(2))});
-  save();render();toast(`Saved ${fmtEuro(amt)} to ${g.name} — removed from ${moneyMonthCursor} expenses.`);return;
- }
- if(d.savingsTarget!==undefined){
-  const gi=+d.savingsTarget,g=S.savings?.[gi];if(!g)return;
-  const raw=askText('New target amount in €',String(g.target||0));if(raw===null)return;
-  const t=Number(raw);if(!Number.isFinite(t)||t<0)return;
-  g.target=Number(t.toFixed(2));save();render();toast('Target updated.');return;
- }
- if(d.savingsDel!==undefined){
-  const gi=+d.savingsDel;
-  if(confirm('Remove this savings objective?')){S.savings.splice(gi,1);save();render();toast('Objective removed.');}return;
- }
- if(d.moneyMonth!==undefined){moneyMonthCursor=shiftYM(moneyMonthCursor,Number(d.moneyMonth));moneyResetArmed=false;render();return}
- if(d.moneyJump2027!==undefined){moneyMonthCursor='2027-01';moneyResetArmed=false;render();return}
- if(d.moneyFilter){moneyChannelFilter=d.moneyFilter;render();return}
- if(d.moneyResetArm!==undefined){moneyResetArmed=true;render();return}
- if(d.moneyResetCancel!==undefined){moneyResetArmed=false;render();return}
- if(d.moneyResetDo!==undefined){delete S.moneyMonths[moneyMonthCursor];moneyResetArmed=false;save();render();toast(`Cleared ${moneyMonthCursor}.`);return}
- if(d.moneyDelId!==undefined){
-  const removed=removeMoneyItemById(d.moneyDelId,d.moneyYm||moneyMonthCursor);
-  if(removed?.tripTag)S.expenses=(S.expenses||[]).filter(e=>!(e.tripTag===removed.tripTag&&e.name===removed.name&&Number(e.amount)===Number(removed.amount)));
-  save();render();toast(removed?'Entry removed.':'Entry not found.');
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button,a,.orbit-seg,.travel-trip-card');
+ if(!el)return;
+ if(el.dataset.page){e.preventDefault();page=el.dataset.page;location.hash=page;render();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(el.hasAttribute('data-quick-add'))return quickAdd();
+ if(el.dataset.appearance){S.settings.appearance=el.dataset.appearance;save();render();return toast('Appearance updated.')}
+ if(el.dataset.palette){S.settings.palette=el.dataset.palette;save();render();return toast('Palette updated.')}
+ if(el.hasAttribute('data-calendar-add'))return openCalendarEventDialog();
+ if(el.dataset.openDate){selectedDate=el.dataset.openDate;page='today';render();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(el.dataset.month){monthCursor=new Date(monthCursor.getFullYear(),monthCursor.getMonth()+Number(el.dataset.month),1);render();return}
+ if(el.dataset.weekAdd){const k=el.dataset.weekAdd,text=askText('Add a task for '+k+':');if(!text)return;getTasks(k,'Morning').push({text,done:false,time:''});save();render();toast('Task added to your week.');return}
+ if(el.dataset.week!==undefined){S.weeklyMarks[el.dataset.week]=!S.weeklyMarks[el.dataset.week];save();render();return}
+ if(el.dataset.addTask){const t=askText('What would you like to add to '+el.dataset.addTask+'?');if(!t)return;getTasks(selectedDate||todayKey(),el.dataset.addTask).push({text:t,done:false,time:''});save();render();toast('Task added.');return}
+ if(el.dataset.delTask){getTasks(selectedDate||todayKey(),el.dataset.delTask).splice(Number(el.dataset.index),1);save();render();return}
+ if(el.dataset.mood){S.moods[selectedDate||todayKey()]=el.dataset.mood;save();render();return}
+ if(el.dataset.water){S.water[selectedDate||todayKey()]=Number(el.dataset.water);save();render();return}
+ if(el.hasAttribute('data-save-quick')){const t=document.querySelector('[data-journal-quick]').value.trim();if(!t)return toast('Write a line first.');S.journal.push({date:selectedDate||todayKey(),title:'Quick check-in',body:t});S.quickNotes=S.quickNotes||{};S.quickNotes[selectedDate||todayKey()]='';save();toast('Saved to your journal.');return}
+ if(el.dataset.filter){goalFilter=el.dataset.filter;render();return}
+ if(el.hasAttribute('data-add-goal')){const name=askText('What goal are you working towards?');if(!name)return;const cat=askText('Category (Body, Mind, Love, Work, Money, Joy):','Mind')||'Mind';const target=askText('What does success look like?','')||'';const step=askText('Your first small step:','')||'';S.goals.push({id:'g'+Date.now(),name,category:cat,target,steps:step?[step]:['Take the first small step'],done:[]});save();render();toast('Goal added.');return}
+ if(el.dataset.goalAddStep){const g=S.goals.find(x=>x.id===el.dataset.goalAddStep);const s=askText('Add a milestone step:');if(!g||!s)return;g.steps.push(s);save();render();return}
+ if(el.dataset.goalEdit){const g=S.goals.find(x=>x.id===el.dataset.goalEdit);if(!g)return;const name=askText('Edit goal name:',g.name);if(!name)return;g.name=name;g.target=askText('Edit description:',g.target)||g.target;save();render();return}
+ if(el.hasAttribute('data-add-habit')){const h=askText('New habit:');if(!h)return;S.habits.push(h);save();render();return}
+ if(el.dataset.removeHabit!==undefined){S.habits.splice(Number(el.dataset.removeHabit),1);save();render();return}
+ if(el.dataset.habitDay){S.dailyHabits[el.dataset.habitDay]=S.dailyHabits[el.dataset.habitDay]||{};S.dailyHabits[el.dataset.habitDay][el.dataset.habitIndex]=!S.dailyHabits[el.dataset.habitDay][el.dataset.habitIndex];save();render();return}
+ if(el.hasAttribute('data-journal-prompt')){const prompts=['What made today softer?','What is one small win I can celebrate?','What do I need less of right now?','What feels exciting about 2027?'];document.getElementById('prompt-text').textContent=prompts[Math.floor(Math.random()*prompts.length)];return}
+ if(el.hasAttribute('data-journal-save')){const body=document.getElementById('journal-body').value.trim();if(!body)return toast('Write a few words first.');S.journal.push({date:todayKey(),title:document.getElementById('journal-title').value.trim(),body});save();render();toast('Entry saved.');return}
+ if(el.dataset.journalDelete!==undefined){S.journal.splice(Number(el.dataset.journalDelete),1);save();render();return}
+ if(el.hasAttribute('data-add-test')){const subject=askText('Subject:'),name=askText('Test or deadline:'),date=askText('Date (YYYY-MM-DD):',todayKey());if(!subject||!name)return;S.tests.push({subject,name,date});save();render();return}
+ if(el.dataset.testDelete!==undefined){S.tests.splice(Number(el.dataset.testDelete),1);save();render();return}
+ if(el.hasAttribute('data-flash-add')){const q=document.getElementById('flash-q').value.trim(),a=document.getElementById('flash-a').value.trim();if(!q||!a)return;S.flashcards.push([q,a]);save();render();return}
+ if(el.hasAttribute('data-flash-flip')){cardFlipped=!cardFlipped;render();return}
+ if(el.hasAttribute('data-flash-prev')){cardIndex=Math.max(0,cardIndex-1);cardFlipped=false;render();return}
+ if(el.hasAttribute('data-flash-next')){cardIndex++;cardFlipped=false;render();return}
+ if(el.hasAttribute('data-flash-delete')){if(S.flashcards.length)S.flashcards.splice(cardIndex%S.flashcards.length,1);cardFlipped=false;save();render();return}
+ if(el.dataset.timerMode){timer.running=false;clearInterval(timerHandle);timer.mode=el.dataset.timerMode;timer.left=el.dataset.timerMode==='Focus'?1500:300;render();return}
+ if(el.hasAttribute('data-timer-toggle')){if(timer.running){timer.running=false;clearInterval(timerHandle)}else{timer.running=true;timer.end=Date.now()+timer.left*1000;timerHandle=setInterval(()=>{timer.left=Math.max(0,Math.ceil((timer.end-Date.now())/1000));const t=document.getElementById('timer-display');if(t)t.textContent=fmtTime(timer.left);if(timer.left<=0){clearInterval(timerHandle);timer.running=false;toast('Timer finished.');render()}},400)}render();return}
+ if(el.hasAttribute('data-timer-reset')){timer.running=false;clearInterval(timerHandle);timer.left=timer.mode==='Focus'?1500:300;render();return}
+ if(el.dataset.readMin){readingTimer.running=false;clearInterval(readingHandle);readingTimer.total=Number(el.dataset.readMin)*60;readingTimer.left=readingTimer.total;render();return}
+ if(el.hasAttribute('data-read-toggle')){if(readingTimer.running){readingTimer.running=false;clearInterval(readingHandle)}else{readingTimer.running=true;readingTimer.end=Date.now()+readingTimer.left*1000;readingHandle=setInterval(()=>{readingTimer.left=Math.max(0,Math.ceil((readingTimer.end-Date.now())/1000));const c=document.getElementById('reading-clock');if(c)c.textContent=`${String(Math.floor(readingTimer.left/60)).padStart(2,'0')}:${String(readingTimer.left%60).padStart(2,'0')}`;const bar=document.getElementById('reading-bar');if(bar)bar.parentElement.style.setProperty('--read-p',`${100-readingTimer.left/readingTimer.total*100}%`);if(readingTimer.left<=0){clearInterval(readingHandle);readingTimer.running=false;const bk=document.getElementById('reading-book-select')?.value||'Reading session';S.readingSessions.push({book:bk,date:todayKey(),minutes:Math.round(readingTimer.total/60)});save();toast('Reading session saved!');render()}},400)}render();return}
+ if(el.hasAttribute('data-read-reset')){readingTimer.running=false;clearInterval(readingHandle);readingTimer.left=readingTimer.total;render();return}
+ if(el.hasAttribute('data-search-books')){searchBooks();return}
+ if(el.dataset.addSearchBook!==undefined){const b=bookSearchResults[Number(el.dataset.addSearchBook)];if(!b)return;S.books=S.books||[];S.books.push({id:'bk_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),title:b.title||'Untitled',author:(b.author_name||[]).slice(0,2).join(', '),start:todayKey(),end:'',cover:b.cover_i||null,shelf:S.books.length%3,order:S.books.length,status:'Reading',rating:0,pagesRead:0,pagesTotal:0,price:0,priceChecked:true,edgeStyle:'none',spineImage:'',description:'',notes:'',stackGroup:''});save();render();toast('Book added to your shelf.');return}
+ if(el.hasAttribute('data-book-add')){const title=document.getElementById('book-title').value.trim();if(!title)return toast('Enter a book title first.');const price=Math.max(0,Number(document.getElementById('book-price')?.value||0));const coverUrl=document.getElementById('v3-cover-url')?.value.trim()||'';S.books=S.books||[];S.books.push({id:'bk_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),title,author:document.getElementById('book-author').value.trim(),start:document.getElementById('book-start').value,end:'',cover:null,customCover:coverUrl,shelf:S.books.length%3,order:S.books.length,status:'Reading',rating:0,pagesRead:0,pagesTotal:0,price,priceChecked:true,edgeStyle:'none',spineImage:'',description:'',notes:'',stackGroup:''});save();render();toast('Book added to your shelf.');return}
+ if(el.hasAttribute('data-toggle-select')){selectMode=!selectMode;if(!selectMode)selectedBooks.clear();render();return}
+ if(el.hasAttribute('data-stack-selected')){const ids=[...selectedBooks];if(ids.length<2)return toast('Select at least 2 books to stack.');const gid='stk_'+Date.now();const first=(S.books||[]).find(b=>b.id===ids[0]);const targetShelf=first?first.shelf:0;ids.forEach(id=>{const bk=(S.books||[]).find(b=>b.id===id);if(bk){bk.stackGroup=gid;bk.shelf=targetShelf}});selectedBooks.clear();selectMode=false;save();render();toast(`Stacked ${ids.length} books horizontally!`);return}
+ if(el.hasAttribute('data-unstack-selected')){[...selectedBooks].forEach(id=>{const bk=(S.books||[]).find(b=>b.id===id);if(bk)bk.stackGroup=''});selectedBooks.clear();selectMode=false;save();render();toast('Selected books unstacked.');return}
+ if(el.hasAttribute('data-open-receipt')){openReceiptModal();return}
+ if(el.dataset.openBook){openBookModal(el.dataset.openBook);return}
+ if(el.dataset.addProp){S.shelfMeta.props=S.shelfMeta.props||{};const k='active|0';S.shelfMeta.props[k]=S.shelfMeta.props[k]||[];S.shelfMeta.props[k].push(el.dataset.addProp);save();render();toast(`Added ${el.dataset.addProp} to Shelf 1.`);return}
+ if(el.hasAttribute('data-toggle-lights')){S.shelfMeta.lights=!S.shelfMeta.lights;save();render();return}
+ if(el.hasAttribute('data-toggle-shadows')){S.shelfMeta.shadows=!S.shelfMeta.shadows;save();render();return}
+ if(el.hasAttribute('data-rebalance-shelves')){(S.books||[]).forEach((b,i)=>{b.shelf=i%3;b.order=i});save();render();toast('Shelves auto-filled evenly.');return}
+ if(el.dataset.bookFinish!==undefined){const b=S.books[Number(el.dataset.bookFinish)];const d=askText('When did you finish this book? (YYYY-MM-DD)',b.end||todayKey());if(d!==null){b.end=d;b.status=d?'Finished':'Reading';save();render()}return}
+ if(el.dataset.bookDelete!==undefined){S.books.splice(Number(el.dataset.bookDelete),1);save();render();return}
+ if(el.hasAttribute('data-read-log')){const book=document.getElementById('manual-read-book').value.trim(),minutes=Number(document.getElementById('manual-read-min').value);if(!book||!minutes)return toast('Enter a book title and minutes.');S.readingSessions.push({book,date:document.getElementById('manual-read-date').value,minutes});save();render();toast('Reading session saved.');return}
+ if(el.hasAttribute('data-shower-notify')){showerNotify();return}
+
+ // Travel clicks
+ if(el.hasAttribute('data-trip-add')){addTrip();return}
+ if(el.hasAttribute('data-trip-sync-all')){(S.trips||[]).forEach(t=>syncTripToMoneyAndPlans(t,{pushUnpaidToTasks:true}));save();render();toast('All trips synced to Money & Plans.');return}
+ if(el.dataset.tripDelete!==undefined){e.stopPropagation();const t=S.trips[Number(el.dataset.tripDelete)];if(t){const tag=`[Trip: ${t.destination}]`;S.expenses=(S.expenses||[]).filter(ex=>ex.tripTag!==tag);Object.keys(S.moneyMonths||{}).forEach(ym=>{const mm=ensureMoneyMonth(ym);mm.expenses.standard=mm.expenses.standard.filter(ex=>ex.tripTag!==tag);mm.expenses.paypal=mm.expenses.paypal.filter(ex=>ex.tripTag!==tag)});S.calendarEvents=(S.calendarEvents||[]).filter(ev=>!String(ev.id||'').startsWith(`rata_${t.destination}_`)&&!String(ev.id||'').startsWith(`trip_dates_${t.destination}`));}S.trips.splice(Number(el.dataset.tripDelete),1);save();render();toast('Trip removed.');return}
+ if(el.dataset.tripSpend!==undefined){e.stopPropagation();openTripDialog(Number(el.dataset.tripSpend),true);return}
+ if(el.dataset.tripDone!==undefined){e.stopPropagation();const t=S.trips[Number(el.dataset.tripDone)];t.done=!t.done;save();render();return}
+ if(el.dataset.tripOpen!==undefined){openTripDialog(Number(el.dataset.tripOpen),false);return}
+ if(el.hasAttribute('data-wish-add')){const place=askText('Place to add to your wishlist:');if(!place)return;const note=askText('Short note (optional):','')||'';S.travelWishlist=S.travelWishlist||[];S.travelWishlist.push({place,note});save();render();return}
+ if(el.dataset.wishPlan!==undefined){const w=S.travelWishlist[Number(el.dataset.wishPlan)];const start=askText('Departure date (YYYY-MM-DD):',todayKey())||todayKey();const trip={destination:w.place,country:'',start,end:start,budget:0,spent:0,done:false,notes:w.note||'',itinerary:[],expenses:[]};S.trips=S.trips||[];S.trips.push(trip);syncTripCalendarDates(trip);save();render();openTripDialog(S.trips.length-1,false);return}
+ if(el.dataset.wishDelete!==undefined){S.travelWishlist.splice(Number(el.dataset.wishDelete),1);save();render();return}
+ if(el.hasAttribute('data-pack-add')){const item=askText('Add item to packing list:');if(!item)return;S.travelPacking.push(item);save();render();return}
+ if(el.hasAttribute('data-pack-reset')){S.travelPacked={};save();render();return}
+
+ // Money clicks
+ if(el.dataset.moneyMonth){moneyMonthCursor=shiftYM(moneyMonthCursor,Number(el.dataset.moneyMonth));moneyResetArmed=false;render();return}
+ if(el.hasAttribute('data-money-jump-2027')){moneyMonthCursor='2027-01';moneyResetArmed=false;render();return}
+ if(el.dataset.moneyFilter){moneyChannelFilter=el.dataset.moneyFilter;render();return}
+ if(el.hasAttribute('data-money-reset-arm')){moneyResetArmed=true;render();return}
+ if(el.hasAttribute('data-money-reset-cancel')){moneyResetArmed=false;render();return}
+ if(el.hasAttribute('data-money-reset-do')){S.moneyMonths[moneyMonthCursor]={income:{bank:[],paypal:[]},expenses:{standard:[],paypal:[],scalapay:[]}};moneyResetArmed=false;save();render();toast(`Cleared entries for ${moneyMonthCursor}.`);return}
+ if(el.dataset.moneyDelId){
+  const ym=el.dataset.moneyYm||moneyMonthCursor;
+  const removed=removeMoneyItemById(el.dataset.moneyDelId,ym);
+  if(removed){save();render();toast('Entry deleted.');}
+  else toast('Could not locate entry to delete.');
   return;
  }
- if(d.moneyDelEntry!==undefined){
-  const mm=ensureMoneyMonth(d.moneyDelEntry);
-  const bucket=mm.income?.[d.bucket]||mm.expenses?.[d.bucket];
-  if(Array.isArray(bucket)){
-   const removed=bucket.splice(+d.index,1)[0];
-   if(removed?.tripTag)S.expenses=(S.expenses||[]).filter(e=>!(e.tripTag===removed.tripTag&&e.name===removed.name&&Number(e.amount)===Number(removed.amount)));
-   save();render();toast('Entry removed.');
-  }
-  return;
+ if(el.dataset.moneyDelPlan!==undefined){
+  const ym=el.dataset.moneyDelPlan,idx=Number(el.dataset.index);
+  ensureMoneyMonth(ym).expenses.scalapay.splice(idx,1);
+  save();render();toast('Scalapay plan deleted.');return;
  }
- if(d.moneyDelPlan!==undefined){
-  const mm=ensureMoneyMonth(d.moneyDelPlan);
-  mm.expenses.scalapay.splice(+d.index,1);
-  save();render();toast('Scalapay plan removed.');
-  return;
- }
- if(d.export!==undefined){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='2027-bloom-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exported.');return}
- if(d.import!==undefined){const f=document.getElementById('import-file').files[0];if(!f)return toast('Choose a backup file first.');const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);const base=cloneDefaultState();S={...base,...x,settings:{...base.settings,...(x.settings||{})}};S.trips=(S.trips||[]).map(migrateTrip);save();render();toast('Your backup has been restored.')}catch(e){toast('That file is not a valid planner backup.')}};r.readAsText(f);return}
- if(d.reset!==undefined){if(confirm('This will permanently clear your saved 2027 planner data in this browser. Continue?')){localStorage.removeItem(KEY);S=cloneDefaultState();save();page='home';render();toast('Planner reset.')}return}
-}
-document.addEventListener('click',runClick);
+ if(el.hasAttribute('data-saving-add')){const name=askText('What are you saving for?');if(!name)return;const target=Math.max(0,Number(askText('Target amount in euros:','200')||0));S.savings.push({name,target,saved:0,history:[]});save();render();toast('Savings goal added.');return}
+ if(el.dataset.savingDeposit!==undefined){const idx=Number(el.dataset.savingDeposit),inp=document.getElementById('sav-add-'+idx),amt=Number(inp?.value||0);if(!Number.isFinite(amt)||amt<=0)return toast('Enter an amount to save.');const g=S.savings[idx];if(!g)return;g.saved=Number((Number(g.saved||0)+amt).toFixed(2));g.history=Array.isArray(g.history)?g.history:[];g.history.push({amount:Number(amt.toFixed(2)),date:todayKey()});save();render();toast(`Saved ${fmtEuro(amt)} towards ${g.name}!`);return}
+ if(el.dataset.savingEdit!==undefined){const idx=Number(el.dataset.savingEdit),g=S.savings[idx];if(!g)return;const name=askText('Goal name:',g.name);if(!name)return;const target=Math.max(0,Number(askText('Target amount (€):',String(g.target||0))||g.target||0));const saved=Math.max(0,Number(askText('Saved so far (€):',String(g.saved||0))||g.saved||0));g.name=name;g.target=target;g.saved=saved;save();render();toast('Savings goal updated.');return}
+ if(el.dataset.savingDel!==undefined){S.savings.splice(Number(el.dataset.savingDel),1);save();render();toast('Savings goal removed.');return}
+
+ // Settings
+ if(el.hasAttribute('data-save-settings')){S.title=document.getElementById('set-title').value.trim()||'2027 Bloom';S.word=document.getElementById('set-word').value.trim()||'Bloom';S.vision=document.getElementById('set-vision').value.trim();S.affirmation=document.getElementById('set-affirm').value.trim();save();render();toast('Settings saved.');return}
+ if(el.hasAttribute('data-export')){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='2027-bloom-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup downloaded.');return}
+ if(el.hasAttribute('data-reset')){if(confirm('Reset all planner data? Export a backup first if you want to keep it.')){localStorage.removeItem(KEY);S=cloneDefaultState();render();toast('Planner reset.')}}
+});
 
 document.addEventListener('submit',e=>{
- if(e.target?.id==='money-entry-form'){
+ if(e.target.id==='money-entry-form'){
   e.preventDefault();
   const kind=document.getElementById('m-kind').value;
   const channel=document.getElementById('m-channel').value;
+  const category=document.getElementById('m-category').value;
+  const date=document.getElementById('m-date').value||`${moneyMonthCursor}-01`;
   const name=document.getElementById('m-name').value.trim();
   const amount=Number(document.getElementById('m-amount').value);
-  const date=document.getElementById('m-date').value||`${moneyMonthCursor}-01`;
-  const category=document.getElementById('m-category').value||'General';
   if(!name||!Number.isFinite(amount)||amount<=0)return toast('Enter a valid description and amount.');
-  const ym=date.slice(0,7)||moneyMonthCursor;
-  moneyMonthCursor=ym;
-  const mm=ensureMoneyMonth(ym);
-  const entry={id:'m_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),name,category,amount:Number(amount.toFixed(2)),date};
-  const ratePct=Math.max(0,Number(document.getElementById('m-interest-rate')?.value||0));
-  const instMatch=channel.match(/^(paypal|scalapay)_(3|4|6|12|24)$/);
+  const targetYM=date.slice(0,7);
+  const mm=ensureMoneyMonth(targetYM);
+  const base={id:'m_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),name,category,date,amount:Number(amount.toFixed(2))};
   if(kind==='in'){
-   (channel==='paypal'?mm.income.paypal:mm.income.bank).push(entry);
-  }else if(instMatch){
-   const calc=calcInstalmentPlan(amount,channel,ratePct,date);
-   mm.expenses.scalapay.push({
-    ...entry,
-    provider:calc.provider,
-    planId:calc.planId,
-    planLabel:calc.planLabel,
-    instalmentCount:calc.instalmentCount,
-    interestRate:calc.interestRate,
-    originalAmount:calc.originalAmount,
-    interestAmount:calc.interestAmount,
-    totalToRepay:calc.totalToRepay,
-    amountPerInstalment:calc.amountPerInstalment,
-    amount:calc.totalToRepay,
-    slices:calc.slices
-   });
+   if(channel==='paypal')mm.income.paypal.push(base);
+   else mm.income.bank.push(base);
   }else{
-   (channel==='paypal'?mm.expenses.paypal:mm.expenses.standard).push({...entry,interestRate:ratePct});
+   const instMatch=channel.match(/^(paypal|scalapay)_(3|4|6|12|24)$/);
+   if(instMatch){
+    const rawRate=Number(document.getElementById('m-interest-rate')?.value||0);
+    const plan=calcInstalmentPlan(base.amount,channel,rawRate,date);
+    mm.expenses.scalapay.push({
+     ...base,
+     ...plan
+    });
+   }
+   else if(channel==='paypal')mm.expenses.paypal.push(base);
+   else mm.expenses.standard.push(base);
   }
-  save();render();toast(`Saved to ${ym}.`);
+  moneyMonthCursor=targetYM;
+  save();render();toast('Entry saved to '+formatYM(targetYM)+'.');
  }
 });
 
-let draggedBookIndex=null;
-document.addEventListener('dragstart',e=>{const el=e.target.closest('[data-book-index]');if(!el)return;draggedBookIndex=+el.dataset.bookIndex;el.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(draggedBookIndex))});
-document.addEventListener('dragend',e=>{e.target.closest('[data-book-index]')?.classList.remove('dragging');draggedBookIndex=null});
-document.addEventListener('dragover',e=>{if(e.target.closest('[data-shelf-drop]'))e.preventDefault()});
-document.addEventListener('drop',e=>{const zone=e.target.closest('[data-shelf-drop]');if(!zone)return;e.preventDefault();const from=draggedBookIndex??Number(e.dataTransfer.getData('text/plain'));if(!Number.isInteger(from)||!S.books[from])return;const [group,tierRaw]=zone.dataset.shelfDrop.split('|'),tier=Number(tierRaw),book=S.books[from];if(group==='finished'&&!book.end)book.end=todayKey();if(group==='active')book.end='';book.shelf=Number.isFinite(tier)?tier:0;save();render();toast('Your bookshelf has been rearranged.');draggedBookIndex=null});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='book-search'){e.preventDefault();searchBooks()}});
-
 document.addEventListener('change',e=>{
- const t=e.target,d=t.dataset;
- if(d.scalapayToggle!==undefined){
-  const mm=ensureMoneyMonth(d.scalapayToggle);
-  const plan=mm.expenses.scalapay[+d.planIndex];
-  if(plan&&plan.slices&&plan.slices[+d.sliceIndex]){
-   plan.slices[+d.sliceIndex].paid=t.checked;
-   save();render();
-  }
+ const el=e.target;
+ if(el.id==='m-channel'){
+  const selVal=el.value;
+  const rateInp=document.getElementById('m-interest-rate');
+  const opt=INSTALMENT_OPTIONS.find(o=>o.id===selVal);
+  if(rateInp)rateInp.value=opt?String(opt.defaultRate):'0';
+  document.getElementById('m-amount')?.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ if(el.dataset.scalapayToggle!==undefined){
+  const ym=el.dataset.scalapayToggle,pi=Number(el.dataset.planIndex),si=Number(el.dataset.sliceIndex);
+  const plan=ensureMoneyMonth(ym).expenses.scalapay[pi];
+  if(plan&&plan.slices&&plan.slices[si]){plan.slices[si].paid=el.checked;save();render();}
   return;
  }
- if(d.taskCheck!==undefined){const day=d.taskDay||todayKey(),part=d.taskCheck,arr=getTasks(day,part);if(arr[+d.index])arr[+d.index].done=t.checked;save();render();return}
- if(d.dailyHabit!==undefined){const k=todayKey(),i=d.dailyHabit;S.dailyHabits[k]=S.dailyHabits[k]||{};S.dailyHabits[k][i]=t.checked;save();render();return}
- if(d.goalStep!==undefined){const g=S.goals.find(x=>x.id===d.goalStep);if(g){g.done[+d.step]=t.checked;save();render()}return}
- if(d.energy!==undefined){S.energy[todayKey()]=+t.value;save();const n=t.parentElement.querySelector('.energy-value');if(n)n.textContent=['','Low','Gentle','Okay','Good','Great'][+t.value];return}
- if(d.mood){S.moods[todayKey()]=d.mood;save();render();return}
- if(d.water!==undefined){const k=todayKey(),n=+d.water;S.water[k]=(S.water[k]||0)>=n?n-1:n;save();render();return}
- if(d.examDate!==undefined){S.settings.examDate=t.value;save();render();return}
- if(d.cambridgeDate!==undefined){S.settings.cambridgeDate=t.value;save();render();return}
- if(d.travelPack!==undefined){S.travelPacked=S.travelPacked||{};S.travelPacked[+d.travelPack]=t.checked;save();return}
- if(d.travelDoc!==undefined){S.travelDocs=S.travelDocs||{};S.travelDocs[+d.travelDoc]=t.checked;save();return}
- if(d.bookShelf!==undefined){const b=S.books[+d.bookShelf];if(b){b.shelf=+t.value;save();render();toast('Shelf arrangement saved.')}return}
- if(d.grade!==undefined){const i=+d.grade,j=+d.gradeIndex;S.grades[i]=S.grades[i]||[];S.grades[i][j]=t.value;save();render();return}
- if(t.dataset.boardImage!==undefined&&t.files?.[0]){const index=+t.dataset.boardImage,file=t.files[0];if(!file.type.startsWith('image/'))return toast('Please choose an image file.');const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);S.boardImages=S.boardImages||{};S.boardImages[index]=canvas.toDataURL('image/jpeg',.72);save();render();toast('Picture added to your vision board.')};img.src=reader.result};reader.readAsDataURL(file)}
+ if(el.dataset.taskCheck){const k=el.dataset.taskDay||selectedDate||todayKey();getTasks(k,el.dataset.taskCheck)[Number(el.dataset.index)].done=el.checked;save();render();return}
+ if(el.dataset.dailyHabit!==undefined){const k=selectedDate||todayKey();S.dailyHabits[k]=S.dailyHabits[k]||{};S.dailyHabits[k][el.dataset.dailyHabit]=el.checked;save();render();return}
+ if(el.dataset.goalStep){const g=S.goals.find(x=>x.id===el.dataset.goalStep);g.done[Number(el.dataset.step)]=el.checked;save();render();return}
+ if(el.dataset.travelPack!==undefined){S.travelPacked=S.travelPacked||{};S.travelPacked[el.dataset.travelPack]=el.checked;save();return}
+ if(el.dataset.travelDoc!==undefined){S.travelDocs=S.travelDocs||{};S.travelDocs[el.dataset.travelDoc]=el.checked;save();return}
+ if(el.dataset.bookShelf!==undefined){const b=S.books[Number(el.dataset.bookShelf)];if(b){b.shelf=Number(el.value);b.stackGroup='';save();render();}return}
+ if(el.hasAttribute('data-shelf-backdrop')){S.shelfMeta.backdrop=el.value;save();render();return}
+ if(el.dataset.examDate!==undefined||el.hasAttribute('data-exam-date')){S.settings.examDate=el.value;save();render();return}
+ if(el.hasAttribute('data-cambridge-date')){S.settings.cambridgeDate=el.value;save();render();return}
+ if(el.dataset.boardImage!==undefined){const f=el.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.boardImages=S.boardImages||{};S.boardImages[el.dataset.boardImage]=r.result;save();render();toast('Picture saved to your board.')};r.readAsDataURL(f);return}
+ if(el.id==='import-json'){const f=el.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);S={...cloneDefaultState(),...d};S.trips=(S.trips||[]).map(migrateTrip);save();render();toast('Backup imported.')}catch{toast('That file could not be imported.')}};r.readAsText(f);return}
 });
 
 document.addEventListener('input',e=>{
- const t=e.target,d=t.dataset;
- if(d.setting){S[d.setting]=t.value;save();return}
- if(d.weekNote!==undefined){S.weekNotes[weekStart()]=t.value;save();return}
- if(t.matches('[data-school-notes]')){S.schoolNotes=t.value;save();return}
- if(t.matches('[data-travel-notes]')){S.travelNotes=t.value;save();return}
- if(d.boardTitle!==undefined){S.boardTiles[+d.boardTitle].title=t.value;save();return}
- if(d.boardCaption!==undefined){S.boardTiles[+d.boardCaption].caption=t.value;save();return}
- if(d.top3!==undefined){const k=weekStart();S.top3[k]=S.top3[k]||{};S.top3[k][d.top3]=t.value;save();return}
- if(d.journalQuick!==undefined){S.quickNotes=S.quickNotes||{};S.quickNotes[todayKey()]=t.value;save();return}
+ const el=e.target;
+ if(el.hasAttribute('data-energy')){S.energy[selectedDate||todayKey()]=Number(el.value);const v=el.parentElement.querySelector('.energy-value');if(v)v.textContent=['','Low','Gentle','Okay','Good','Great'][el.value];save();return}
+ if(el.hasAttribute('data-journal-quick')){S.quickNotes=S.quickNotes||{};S.quickNotes[selectedDate||todayKey()]=el.value;save();return}
+ if(el.dataset.boardTitle!==undefined){S.boardTiles[el.dataset.boardTitle].title=el.value;save();return}
+ if(el.dataset.boardCaption!==undefined){S.boardTiles[el.dataset.boardCaption].caption=el.value;save();return}
+ if(el.dataset.top3!==undefined){const w=weekStart();S.top3[w]=S.top3[w]||{};S.top3[w][el.dataset.top3]=el.value;save();return}
+ if(el.hasAttribute('data-week-note')){S.weekNotes[weekStart()]=el.value;save();return}
+ if(el.hasAttribute('data-school-notes')){S.schoolNotes=el.value;save();return}
+ if(el.hasAttribute('data-travel-notes')){S.travelNotes=el.value;save();return}
+ if(el.dataset.grade!==undefined){const i=el.dataset.grade,j=el.dataset.gradeIndex;S.grades[i]=S.grades[i]||[];S.grades[i][j]=el.value;save();const row=el.closest('.grade-row');if(row){const vals=S.grades[i].map(Number).filter(x=>x>=3&&x<=10);row.querySelector('.grade-average').textContent=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(2):'—'}return}
 });
 
-render();
+let draggedBook=null;
+document.addEventListener('click',e=>{
+ const propDel=e.target.closest('[data-prop-del]');
+ if(propDel){const [tierKey,idxStr]=propDel.dataset.propDel.split('|');const arr=S.shelfMeta?.props?.[tierKey];if(arr){arr.splice(Number(idxStr),1);save();render();toast('Decoration removed.')}return}
+ const bookEl=e.target.closest('.shelf-book[data-book-id]');
+ if(bookEl && page==='reading'){
+  const id=bookEl.dataset.bookId;
+  if(selectMode){if(selectedBooks.has(id))selectedBooks.delete(id);else selectedBooks.add(id);render();}
+  else openBookModal(id);
+  return;
+ }
+ const stackEl=e.target.closest('.shelf-stack[data-stack-group]');
+ if(stackEl && page==='reading'){
+  const gid=stackEl.dataset.stackGroup;
+  const sub=e.target.closest('.stacked-book[data-book-id]');
+  if(selectMode){const group=(S.books||[]).filter(b=>b.stackGroup===gid);const allSel=group.every(b=>selectedBooks.has(b.id));group.forEach(b=>allSel?selectedBooks.delete(b.id):selectedBooks.add(b.id));render();}
+  else if(sub)openBookModal(sub.dataset.bookId);
+  return;
+ }
+});
+document.addEventListener('dragstart',e=>{const b=e.target.closest('.shelf-book');if(!b)return;draggedBook=Number(b.dataset.bookIndex);b.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(draggedBook))}catch{}});
+document.addEventListener('dragend',e=>{const b=e.target.closest('.shelf-book');if(b)b.classList.remove('dragging');draggedBook=null});
+document.addEventListener('dragover',e=>{if(e.target.closest('[data-shelf-drop]'))e.preventDefault()});
+document.addEventListener('drop',e=>{const row=e.target.closest('[data-shelf-drop]');if(!row||draggedBook===null)return;e.preventDefault();const [group,tier]=row.dataset.shelfDrop.split('|');const b=S.books[draggedBook];if(!b)return;b.shelf=Number(tier);b.stackGroup='';b.end=group==='finished'?(b.end||todayKey()):'';b.status=group==='finished'?'Finished':'Reading';save();render();toast('Moved to shelf '+(Number(tier)+1)+'.')});
+
+const V3_DECOR_ART={
+ plant:'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="28" ry="8" fill="#000" opacity=".25"/><path d="M40 72h40l-6 34H46z" fill="#c98e75"/><path d="M36 68h48v9H36z" fill="#b4755d"/><path d="M60 70c-2-20-16-34-30-38 2 18 14 34 30 38z" fill="#5b8764"/><path d="M60 70c0-25 12-40 30-46-2 22-14 39-30 46z" fill="#6f9e79"/><path d="M60 70c-4-28-2-48 4-58 8 18 8 39-4 58z" fill="#4f7857"/></svg>`),
+ candle:'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><ellipse cx="60" cy="108" rx="24" ry="7" fill="#000" opacity=".25"/><rect x="40" y="48" width="40" height="58" rx="6" fill="#f7efe3"/><rect x="40" y="48" width="40" height="12" rx="6" fill="#fffaf2"/><path d="M60 22c9 10 9 20 0 24-9-4-9-14 0-24z" fill="#ffbe55"/><circle cx="60" cy="36" r="16" fill="#ffe082" opacity=".32"/></svg>`),
+ cat:'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><ellipse cx="60" cy="106" rx="34" ry="8" fill="#000" opacity=".25"/><path d="M36 96c0-24 10-42 24-42s24 18 24 42c0 8-8 10-24 10s-24-2-24-10z" fill="#3a2f3a"/><circle cx="60" cy="48" r="19" fill="#3a2f3a"/><path d="M44 37l-4-17 15 11zM76 37l4-17-15 11z" fill="#3a2f3a"/><circle cx="53" cy="46" r="3" fill="#ffd98a"/><circle cx="67" cy="46" r="3" fill="#ffd98a"/></svg>`),
+ sparkles:'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="38" fill="#ffe6a8" opacity=".18"/><path d="M60 12l10 34 34 10-34 10-10 34-10-34-34-10 34-10z" fill="#ffd875"/></svg>`)
+};
+function v3MountFreeDecor(){
+ if(page!=='reading')return;
+ document.querySelectorAll('.bookshelf-scene').forEach((scene,si)=>{
+  const group=si===0?'active':'finished';
+  let layer=scene.querySelector('.shelf-free-decor-layer');
+  if(!layer){layer=document.createElement('div');layer.className='shelf-free-decor-layer';scene.appendChild(layer)}
+  layer.innerHTML='';
+  (S.shelfMeta.freeDecor||[]).filter(d=>d.group===group).forEach(d=>{
+   const el=document.createElement('div');
+   el.className='free-decor-item';
+   el.style.left=d.x+'%';el.style.top=d.y+'%';
+   el.style.transform=`translate(-50%,-50%) scale(${d.scale||1}) rotate(${d.rot||0}deg)`;
+   el.innerHTML=`<div class="free-decor-controls"><button type="button" data-d-act="smaller">−</button><button type="button" data-d-act="bigger">＋</button><button type="button" data-d-act="rot">↻</button><button type="button" data-d-act="del">×</button></div>${d.img?`<img class="decor-img" src="${esc(d.img)}" alt="">`:`<span style="font-size:32px">${esc(d.emoji||'🪴')}</span>`}`;
+   el.querySelectorAll('[data-d-act]').forEach(btn=>btn.onclick=ev=>{
+    ev.stopPropagation();const act=btn.dataset.dAct;
+    if(act==='del')S.shelfMeta.freeDecor=S.shelfMeta.freeDecor.filter(x=>x.id!==d.id);
+    if(act==='smaller')d.scale=Math.max(.5,(d.scale||1)-.15);
+    if(act==='bigger')d.scale=Math.min(2.2,(d.scale||1)+.15);
+    if(act==='rot')d.rot=((d.rot||0)+15)%360;
+    save();v3MountFreeDecor();
+   });
+   el.onpointerdown=ev=>{
+    if(ev.target.closest('button'))return;
+    ev.preventDefault();el.setPointerCapture?.(ev.pointerId);
+    const rect=scene.getBoundingClientRect();
+    const move=me=>{
+     d.x=Math.max(2,Math.min(98,((me.clientX-rect.left)/rect.width)*100));
+     d.y=Math.max(4,Math.min(96,((me.clientY-rect.top)/rect.height)*100));
+     el.style.left=d.x+'%';el.style.top=d.y+'%';
+    };
+    const up=()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);save()};
+    el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);
+   };
+   layer.appendChild(el);
+  });
+ });
+}
+document.addEventListener('click',e=>{
+ const mv=e.target.closest('[data-v3-move]');
+ if(mv){
+  e.stopPropagation();
+  const id=mv.dataset.v3Move,delta=Number(mv.dataset.delta);
+  const b=(S.books||[]).find(x=>x.id===id);if(!b)return;
+  const peers=(S.books||[]).filter(x=>(Boolean(x.end)===Boolean(b.end))&&x.shelf===b.shelf).sort((a,c)=>(a.order??0)-(c.order??0));
+  const i=peers.findIndex(x=>x.id===id),ni=i+delta;
+  if(ni<0||ni>=peers.length)return;
+  [peers[i],peers[ni]]=[peers[ni],peers[i]];
+  peers.forEach((p,idx)=>p.order=idx);
+  save();render();v3MountFreeDecor();return;
+ }
+ const ad=e.target.closest('[data-v3-add-decor]');
+ if(ad){
+  const kind=ad.dataset.v3AddDecor;
+  S.shelfMeta.freeDecor=S.shelfMeta.freeDecor||[];
+  S.shelfMeta.freeDecor.push({id:'fd_'+Date.now(),group:'active',x:18+Math.random()*64,y:25+Math.random()*50,scale:1,rot:0,img:V3_DECOR_ART[kind]||''});
+  save();v3MountFreeDecor();toast('Drag your new realistic decoration anywhere on the shelf!');return;
+ }
+ if(e.target.closest('#v3-web-search')){
+  const title=document.getElementById('book-title')?.value.trim()||document.getElementById('book-search')?.value.trim()||'';
+  if(!title)return toast('Type a book title first.');
+  const box=document.getElementById('v3-web-results');if(box)box.innerHTML='<div class="muted" style="font-size:10px;padding:6px">Searching Open Library covers…</div>';
+  fetch('https://openlibrary.org/search.json?q='+encodeURIComponent(title)+'&limit=8&fields=title,author_name,cover_i')
+   .then(r=>r.json()).then(d=>{
+    const items=(d.docs||[]).filter(x=>x.cover_i);
+    if(!box)return;
+    box.innerHTML=items.length?`<div class="web-cover-grid">${items.map(x=>`<div class="web-cover-card" data-v3-pick="https://covers.openlibrary.org/b/id/${x.cover_i}-M.jpg"><img src="https://covers.openlibrary.org/b/id/${x.cover_i}-M.jpg" alt=""><small>${esc((x.title||'').slice(0,22))}</small></div>`).join('')}</div>`:'<div class="muted" style="font-size:10px">No covers found.</div>';
+   }).catch(()=>{if(box)box.innerHTML='<div class="muted" style="font-size:10px">Could not reach cover search.</div>'});
+  return;
+ }
+ const pick=e.target.closest('[data-v3-pick]');
+ if(pick){
+  const u=document.getElementById('v3-cover-url');if(u)u.value=pick.dataset.v3Pick;
+  document.querySelectorAll('.web-cover-card').forEach(c=>c.classList.toggle('active',c===pick));
+  toast('Cover selected!');
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='v3-cover-file'){
+  const f=e.target.files?.[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{const u=document.getElementById('v3-cover-url');if(u)u.value=r.result;toast('Cover uploaded!')};r.readAsDataURL(f);
+ }
+});
+const _origRender=render;
+render=function(){_origRender();if(page==='reading')setTimeout(v3MountFreeDecor,30)};
+
 setInterval(checkShowerReminder,15000);
+window.addEventListener('hashchange',()=>{const h=location.hash.replace('#','');if(h){page=h;render()}});
+page=(location.hash||'').replace('#','')||'home';
+render();
 </script>
 </body>
 </html>
